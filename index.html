@@ -557,6 +557,12 @@ body.allDone footer{background:rgba(8,24,16,.7)}
 @media (max-width:760px){.a2hs{display:block}}
 .fv-btn{font-family:'IM Fell English SC',serif;font-size:1rem;letter-spacing:.03em;color:#f7e7c0;background:linear-gradient(#3f5a43,#2f4734);border:0;border-radius:2px;padding:.5em 1.1em;cursor:pointer;box-shadow:0 0 0 2px var(--gold),0 3px 0 #1f3324}
 .fv-btn.on{background:transparent;color:var(--ok);box-shadow:inset 0 0 0 1.5px rgba(63,107,74,.5);cursor:default}
+/* „heute“-Schild: lila, größer, bleibt auch nach dem Öffnen */
+.door.today::after,.door.today:not(.open)::after{content:"heute";position:absolute;left:50%;top:-16px;transform:translateX(-50%);z-index:4;pointer-events:none;white-space:nowrap;
+ font-family:'IM Fell Double Pica','Young Serif',serif;font-style:italic;font-size:1.2rem;line-height:1.25;padding:.06em .8em .12em;
+ background:linear-gradient(#ab90cc,#7c5ea6);color:#fff7e6;border-radius:3px;text-shadow:0 1px 0 rgba(60,30,90,.45);
+ box-shadow:0 0 0 1.5px #e8c56f,0 0 0 3px rgba(124,94,166,.35),0 4px 10px rgba(40,20,60,.35)}
+@media (max-width:430px){.door.today::after,.door.today:not(.open)::after{font-size:1.05rem;top:-14px}}
 /* ---- Vollversion: Zugang, Laden ---- */
 .paywall .pw-img{display:block;width:100%;height:auto;border-radius:2px;box-shadow:0 0 0 1px rgba(156,47,42,.35),0 6px 16px rgba(59,42,26,.25);margin:0 0 14px}
 .pw-list{text-align:left;max-width:30em;margin:.4em auto .8em;padding-left:1.3em}
