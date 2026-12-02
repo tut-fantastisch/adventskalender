@@ -563,6 +563,17 @@ body.allDone footer{background:rgba(8,24,16,.7)}
  background:linear-gradient(#ab90cc,#7c5ea6);color:#fff7e6;border-radius:3px;text-shadow:0 1px 0 rgba(60,30,90,.45);
  box-shadow:0 0 0 1.5px #e8c56f,0 0 0 3px rgba(124,94,166,.35),0 4px 10px rgba(40,20,60,.35)}
 @media (max-width:430px){.door.today::after,.door.today:not(.open)::after{font-size:1.05rem;top:-14px}}
+.fullv{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px}
+.howto-btn{font-family:'IM Fell English SC',serif;font-size:1rem;color:var(--red2);background:none;border:0;padding:.35em .2em;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}
+.fv-btn{padding:.38em .95em!important;font-size:.95rem!important}
+.howto{list-style:none;padding:0;margin:8px 0 0}
+.howto li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed rgba(59,42,26,.2)}
+.howto li:last-child{border-bottom:0}
+.howto .ic{flex:0 0 1.8em;font-size:1.3rem;line-height:1.3;text-align:center}
+.howto b{color:var(--red2)}
+@media (max-width:430px){.hero .kx{display:none}.hero .sub{font-size:.95rem;margin-top:12px}.arch{width:min(300px,78%)}
+ .hero .divider{display:none}.status{font-size:1.05rem;margin-top:8px}.fullv{gap:4px 10px;margin-top:6px}.howto-btn{font-size:.95rem}.fv-btn{font-size:.9rem!important}
+ .board{margin-top:16px}}
 /* ---- Vollversion: Zugang, Laden ---- */
 .paywall .pw-img{display:block;width:100%;height:auto;border-radius:2px;box-shadow:0 0 0 1px rgba(156,47,42,.35),0 6px 16px rgba(59,42,26,.25);margin:0 0 14px}
 .pw-list{text-align:left;max-width:30em;margin:.4em auto .8em;padding-left:1.3em}
@@ -603,7 +614,7 @@ body.allDone footer{background:rgba(8,24,16,.7)}
   <article class="card">
     <svg class="orn tl" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 60V16Q5 5 16 5h44M11 50C11 27 27 11 50 11M18 30c0-8 4-12 12-12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="#c99a3e"/><path d="M30 18c3-5 8-6 11-3-4 0-6 2-7 5M18 30c-5 3-6 8-3 11 0-4 2-6 5-7" fill="#9c2f2a"/></svg><svg class="orn tr" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 60V16Q5 5 16 5h44M11 50C11 27 27 11 50 11M18 30c0-8 4-12 12-12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="#c99a3e"/><path d="M30 18c3-5 8-6 11-3-4 0-6 2-7 5M18 30c-5 3-6 8-3 11 0-4 2-6 5-7" fill="#9c2f2a"/></svg><svg class="orn bl" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 60V16Q5 5 16 5h44M11 50C11 27 27 11 50 11M18 30c0-8 4-12 12-12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="#c99a3e"/><path d="M30 18c3-5 8-6 11-3-4 0-6 2-7 5M18 30c-5 3-6 8-3 11 0-4 2-6 5-7" fill="#9c2f2a"/></svg><svg class="orn br" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 60V16Q5 5 16 5h44M11 50C11 27 27 11 50 11M18 30c0-8 4-12 12-12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="#c99a3e"/><path d="M30 18c3-5 8-6 11-3-4 0-6 2-7 5M18 30c-5 3-6 8-3 11 0-4 2-6 5-7" fill="#9c2f2a"/></svg>
   <header class="hero">
-    <p class="kicker">Anno 2026 · für Deutschlernende · Niveau A2–B1</p>
+    <p class="kicker">Anno 2026 · <span class="kx">für Deutschlernende · </span>Niveau A2–B1</p>
     <div class="arch"><canvas class="archsnow" aria-hidden="true"></canvas><div class="sky" id="sky" aria-label="Dein Sternenhimmel"></div>
       <svg class="scene" viewBox="0 0 300 285" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>
 <radialGradient id="glowH" cx="50%" cy="100%" r="65%"><stop offset="0" stop-color="#e9b773" stop-opacity=".55"/><stop offset="1" stop-color="#e9b773" stop-opacity="0"/></radialGradient>
@@ -616,12 +627,10 @@ body.allDone footer{background:rgba(8,24,16,.7)}
 <path d="M88 130l-9 10 6-1 4 4 5-5 5 2zM218 134l-9 9 6-1 3 4 5-4 6 2zM28 154l-6 6 5-1 3 3 3-3 4 1zM146 140l-6 7 5-1 3 3 4-4 4 1z" fill="#e3eaee"/>
 <path d="M0 196Q70 168 150 186T300 180V285H0z" fill="#b9c8d1"/><path d="M4 169l6.5 17h-12.9z" fill="#2f5145" opacity=".85"/><path d="M13 168l6.5 17h-12.9z" fill="#2f5145" opacity=".85"/><path d="M22 167l4.9 13h-9.9z" fill="#2f5145" opacity=".85"/><path d="M31 171l6.5 17h-12.9z" fill="#2f5145" opacity=".85"/><path d="M40 167l4.6 12h-9.1z" fill="#2f5145" opacity=".85"/><path d="M49 167l4.6 12h-9.1z" fill="#2f5145" opacity=".85"/><path d="M58 177l3.8 10h-7.6z" fill="#2f5145" opacity=".85"/><path d="M67 175l6.5 17h-12.9z" fill="#2f5145" opacity=".85"/><path d="M76 179l4.6 12h-9.1z" fill="#2f5145" opacity=".85"/><path d="M94 172l3.8 10h-7.6z" fill="#2f5145" opacity=".85"/><path d="M130 174l6.5 17h-12.9z" fill="#2f5145" opacity=".85"/><path d="M139 179l4.9 13h-9.9z" fill="#2f5145" opacity=".85"/><path d="M175 174l6.1 16h-12.2z" fill="#2f5145" opacity=".85"/><path d="M184 182l4.2 11h-8.4z" fill="#2f5145" opacity=".85"/><path d="M202 168l5.3 14h-10.6z" fill="#2f5145" opacity=".85"/><path d="M220 167l6.1 16h-12.2z" fill="#2f5145" opacity=".85"/><path d="M229 167l6.1 16h-12.2z" fill="#2f5145" opacity=".85"/><path d="M238 175l3.8 10h-7.6z" fill="#2f5145" opacity=".85"/><path d="M256 167l6.5 17h-12.9z" fill="#2f5145" opacity=".85"/><path d="M265 168l6.1 16h-12.2z" fill="#2f5145" opacity=".85"/><path d="M283 177l4.9 13h-9.9z" fill="#2f5145" opacity=".85"/><path d="M292 169l5.3 14h-10.6z" fill="#2f5145" opacity=".85"/><g stroke="#3b2a1a" stroke-width=".8" stroke-linejoin="round"><rect x="44.7" y="172.4" width="4" height="7.8" fill="#7a4a32"/><path d="M46.7 171.6c-4-5 4-8 0-13c-3-4 3-7 1-11" fill="none" stroke="#efe6d2" stroke-width="1.6" opacity=".55" class="smoke"/><rect x="27.0" y="182" width="26" height="26" fill="#e2cda6"/><path d="M27.0 191.9h26M40.0 182v9.9" fill="none" stroke="#7a4a32" stroke-width="1"/><path d="M24.0 182L40.0 167.7L56.0 182z" fill="#7a4a32"/><path d="M24.0 182L40.0 167.7L56.0 182" fill="none" stroke="#f4f1e8" stroke-width="2.2" opacity=".9"/><g class="win" data-i="19"><rect class="g" x="29.7" y="191.1" width="12" height="14" fill="#ffcf66" filter="url(#blurG)" stroke="none"/><rect class="w" x="32.7" y="194.1" width="6" height="8"/></g><g class="win" data-i="6"><rect class="g" x="38.3" y="191.1" width="12" height="14" fill="#ffcf66" filter="url(#blurG)" stroke="none"/><rect class="w" x="41.3" y="194.1" width="6" height="8"/></g><g class="win" data-i="21"><rect class="g" x="34.0" y="181.6" width="12" height="14" fill="#ffcf66" filter="url(#blurG)" stroke="none"/><rect class="w" x="37.0" y="184.6" width="6" height="8"/></g><rect x="57.0" y="186" width="22" height="22" fill="#eadcbe"/><path d="M57.0 194.1h22M68.0 186v8.1" fill="none" stroke="#7a4a32" stroke-width="1"/><path d="M54.0 186L68.0 173.9L82.0 186z" fill="#9c2f2a"/><path d="M54.0 186L68.0 173.9L82.0 186" fill="none" stroke="#f4f1e8" stroke-width="2.2" opacity=".9"/><g class="win" data-i="22"><rect class="g" x="58.8" y="192.9" width="11" height="13" fill="#ffcf66" filter="url(#blurG)" stroke="none"/><rect class="w" x="61.8" y="195.9" width="5" height="7"/></g><g class="win" data-i="5"><rect class="g" x="66.2" y="192.9" width="11" height="13" fill="#ffcf66" filter="url(#blurG)" stroke="none"/><rect class="w" x="69.2" y="195.9" width="5" height="7"/></g><g class="win" data-i="1"><rect class="g" x="62.5" y="185.2" width="11" height="13" fill="#ffcf66" filter="url(#blurG)" stroke="none"/><rect class="w" x="65.5" y="188.2" width="5" height="7"/></g><rect x="102.4" y="166.9" width="4" height="9.0" fill="#7a4a32"/><path d="M104.4 166.0c-4-5 4-8 0-13c-3-4 3-7 1-11" fill="none" stroke="#efe6d2" stroke-width="1.6" opacity=".55" class="smoke"/><rect x="82.0" y="178" width="30" height="30" fill="#e2cda6"/><path d="M82.0 189.7h30M97.0 178v11.7" fill="none" stroke="#7a4a32" stroke-width="1"/><path d="M79.0 178L97.0 161.5L115.0 178z" fill="#9c2f2a"/><path d="M79.0 178L97.0 161.5L115.0 178" fill="none" stroke="#f4f1e8" stroke-width="2.2" opacity=".9"/><g class="win" data-i="17"><rect class="g" x="85.6" y="189.3" width="12" height="14" fill="#ffcf66" filter="url(#blurG)" stroke="none"/><rect class="w" x="88.6" y="192.3" width="6" height="8"/></g><g class="win" data-i="11"><rect class="g" x="96.4" y="189.3" width="12" height="14" fill="#ffcf66" filter="url(#blurG)" stroke="none"/><rect class="w" x="99.4" y="192.3" width="6" height="8"/></g><g class="win" data-i="15"><rect class="g" x="91.0" y="178.1" width="12" height="14" fill="#ffcf66" filter="url(#blurG)" stroke="none"/><rect class="w" x="94.0" y="181.1" width="6" height="8"/></g><rect x="115.0" y="184" width="24" height="24" fill="#eadcbe"/><path d="M115.0 193.0h24M127.0 184v9.0" fill="none" stroke="#7a4a32" stroke-width="1"/><path d="M112.0 184L127.0 170.8L142.0 184z" fill="#7a4a32"/><path d="M112.0 184L127.0 170.8L142.0 184" fill="none" stroke="#f4f1e8" stroke-width="2.2" opacity=".9"/><g class="win" data-i="8"><rect class="g" x="117.3" y="192.0" width="11" height="13" fill="#ffcf66" filter="url(#blurG)" stroke="none"/><rect class="w" x="120.3" y="195.0" width="5" height="7"/></g><g class="win" data-i="23"><rect class="g" x="125.7" y="192.0" width="11" height="13" fill="#ffcf66" filter="url(#blurG)" stroke="none"/><rect class="w" x="128.7" y="195.0" width="5" height="7"/></g><g class="win" data-i="12"><rect class="g" x="121.5" y="183.4" width="11" height="13" fill="#ffcf66" filter="url(#blurG)" stroke="none"/><rect class="w" x="124.5" y="186.4" width="5" height="7"/></g><rect x="187.0" y="169.6" width="4" height="8.4" fill="#7a4a32"/><path d="M189.0 168.8c-4-5 4-8 0-13c-3-4 3-7 1-11" fill="none" stroke="#efe6d2" stroke-width="1.6" opacity=".55" class="smoke"/><rect x="168.0" y="180" width="28" height="28" fill="#e2cda6"/><path d="M168.0 190.8h28M182.0 180v10.8" fill="none" stroke="#7a4a32" stroke-width="1"/><path d="M165.0 180L182.0 164.6L199.0 180z" fill="#9c2f2a"/><path d="M165.0 180L182.0 164.6L199.0 180" fill="none" stroke="#f4f1e8" stroke-width="2.2" opacity=".9"/><g class="win" data-i="16"><rect class="g" x="171.2" y="190.2" width="12" height="14" fill="#ffcf66" filter="url(#blurG)" stroke="none"/><rect class="w" x="174.2" y="193.2" width="6" height="8"/></g><g class="win" data-i="14"><rect class="g" x="180.8" y="190.2" width="12" height="14" fill="#ffcf66" filter="url(#blurG)" stroke="none"/><rect class="w" x="183.8" y="193.2" width="6" height="8"/></g><g class="win" data-i="20"><rect class="g" x="176.0" y="179.9" width="12" height="14" fill="#ffcf66" filter="url(#blurG)" stroke="none"/><rect class="w" x="179.0" y="182.9" width="6" height="8"/></g><rect x="199.0" y="186" width="22" height="22" fill="#eadcbe"/><path d="M199.0 194.1h22M210.0 186v8.1" fill="none" stroke="#7a4a32" stroke-width="1"/><path d="M196.0 186L210.0 173.9L224.0 186z" fill="#9c2f2a"/><path d="M196.0 186L210.0 173.9L224.0 186" fill="none" stroke="#f4f1e8" stroke-width="2.2" opacity=".9"/><g class="win" data-i="18"><rect class="g" x="200.8" y="192.9" width="11" height="13" fill="#ffcf66" filter="url(#blurG)" stroke="none"/><rect class="w" x="203.8" y="195.9" width="5" height="7"/></g><g class="win" data-i="7"><rect class="g" x="208.2" y="192.9" width="11" height="13" fill="#ffcf66" filter="url(#blurG)" stroke="none"/><rect class="w" x="211.2" y="195.9" width="5" height="7"/></g><g class="win" data-i="4"><rect class="g" x="204.5" y="185.2" width="11" height="13" fill="#ffcf66" filter="url(#blurG)" stroke="none"/><rect class="w" x="207.5" y="188.2" width="5" height="7"/></g><rect x="243.4" y="168.9" width="4" height="9.0" fill="#7a4a32"/><path d="M245.4 168.0c-4-5 4-8 0-13c-3-4 3-7 1-11" fill="none" stroke="#efe6d2" stroke-width="1.6" opacity=".55" class="smoke"/><rect x="223.0" y="180" width="30" height="28" fill="#e2cda6"/><path d="M223.0 190.8h30M238.0 180v10.8" fill="none" stroke="#7a4a32" stroke-width="1"/><path d="M220.0 180L238.0 163.5L256.0 180z" fill="#7a4a32"/><path d="M220.0 180L238.0 163.5L256.0 180" fill="none" stroke="#f4f1e8" stroke-width="2.2" opacity=".9"/><g class="win" data-i="3"><rect class="g" x="226.6" y="190.2" width="12" height="14" fill="#ffcf66" filter="url(#blurG)" stroke="none"/><rect class="w" x="229.6" y="193.2" width="6" height="8"/></g><g class="win" data-i="13"><rect class="g" x="237.4" y="190.2" width="12" height="14" fill="#ffcf66" filter="url(#blurG)" stroke="none"/><rect class="w" x="240.4" y="193.2" width="6" height="8"/></g><g class="win" data-i="0"><rect class="g" x="232.0" y="179.9" width="12" height="14" fill="#ffcf66" filter="url(#blurG)" stroke="none"/><rect class="w" x="235.0" y="182.9" width="6" height="8"/></g><rect x="254.0" y="184" width="24" height="24" fill="#eadcbe"/><path d="M254.0 193.0h24M266.0 184v9.0" fill="none" stroke="#7a4a32" stroke-width="1"/><path d="M251.0 184L266.0 170.8L281.0 184z" fill="#9c2f2a"/><path d="M251.0 184L266.0 170.8L281.0 184" fill="none" stroke="#f4f1e8" stroke-width="2.2" opacity=".9"/><g class="win" data-i="10"><rect class="g" x="256.3" y="192.0" width="11" height="13" fill="#ffcf66" filter="url(#blurG)" stroke="none"/><rect class="w" x="259.3" y="195.0" width="5" height="7"/></g><g class="win" data-i="9"><rect class="g" x="264.7" y="192.0" width="11" height="13" fill="#ffcf66" filter="url(#blurG)" stroke="none"/><rect class="w" x="267.7" y="195.0" width="5" height="7"/></g><g class="win" data-i="2"><rect class="g" x="260.5" y="183.4" width="11" height="13" fill="#ffcf66" filter="url(#blurG)" stroke="none"/><rect class="w" x="263.5" y="186.4" width="5" height="7"/></g><rect x="141" y="168" width="22" height="40" fill="#e9dfc8"/><path d="M137 168l15-14 15 14z" fill="#33495a"/><rect x="146" y="142" width="12" height="26" fill="#e2d6bc"/><path d="M144 142l8-22 8 22z" fill="#33495a"/><path d="M144 142l8-22 8 22" fill="none" stroke="#f4f1e8" stroke-width="1.6"/><path d="M152 120v-6M149 117h6" stroke="#c99a3e" stroke-width="1.2"/><rect x="146" y="176" width="12" height="16" rx="6" fill="#ffcf66" filter="url(#blurG)" stroke="none" opacity=".8"/><rect x="147" y="177" width="10" height="15" rx="5" fill="#ffd77a"/><path d="M152 177v15M147 184h10" stroke="#9c2f2a" stroke-width=".8"/><circle cx="152" cy="153" r="3.4" fill="#f4ead3"/><path d="M152 153v-2.2M152 153l1.6 1" stroke="#3b2a1a" stroke-width=".7"/></g><path d="M0 214Q90 200 170 210T300 206V285H0z" fill="#e3eaed"/><path d="M0 240Q80 222 160 236T300 230V285H0z" fill="#eef1ef"/><path d="M128 285C140 262 112 246 150 214" fill="none" stroke="#d5cbb2" stroke-width="7" stroke-linecap="round"/><path d="M120 256v-14" stroke="#3b2a1a" stroke-width="1.2"/><circle cx="120" cy="241" r="6" fill="#ffcf66" filter="url(#blurG)" opacity=".9"/><rect x="118" y="238" width="4" height="5" fill="#ffe7a0" stroke="#3b2a1a" stroke-width=".6"/><path d="M136 232v-14" stroke="#3b2a1a" stroke-width="1.2"/><circle cx="136" cy="217" r="6" fill="#ffcf66" filter="url(#blurG)" opacity=".9"/><rect x="134" y="214" width="4" height="5" fill="#ffe7a0" stroke="#3b2a1a" stroke-width=".6"/><g transform="translate(196 236)" stroke="#3b2a1a" stroke-width=".8"><path d="M-10 6h20q4 0 5-3" fill="none" stroke-width="1.2"/><rect x="-8" y="1" width="16" height="4" fill="#9c2f2a"/><circle cx="0" cy="-9" r="3.2" fill="#f1c7a5"/><path d="M-3 -10q3-6 6 0z" fill="#9c2f2a"/><path d="M-4 1v-7q4-3 8 0v7z" fill="#2b4a6b"/><path d="M8 3l14-8" stroke-width="1"/></g><path d="M20 224.6L52.8 262.0H-12.8z" fill="#1f4a3a"/><path d="M-6.2 261.0q13.1 -3 26.2 0q13.1 -3 26.2 0" fill="none" stroke="#f4f1e8" stroke-width="2" stroke-linecap="round"/><path d="M20 201.2L46.5 238.6H-6.5z" fill="#1f4a3a"/><path d="M-1.2 237.6q10.6 -3 21.2 0q10.6 -3 21.2 0" fill="none" stroke="#f4f1e8" stroke-width="2" stroke-linecap="round"/><path d="M20 181.7L38.7 219.1H1.3z" fill="#1f4a3a"/><path d="M5.0 218.1q7.5 -3 15.0 0q7.5 -3 15.0 0" fill="none" stroke="#f4f1e8" stroke-width="2" stroke-linecap="round"/><rect x="17.5" y="262" width="5" height="7" fill="#4a3020"/><path d="M48 243.0L69.8 268.0H26.2z" fill="#26503f"/><path d="M30.5 267.0q8.7 -3 17.5 0q8.7 -3 17.5 0" fill="none" stroke="#f4f1e8" stroke-width="2" stroke-linecap="round"/><path d="M48 227.4L65.7 252.4H30.3z" fill="#26503f"/><path d="M33.9 251.4q7.1 -3 14.1 0q7.1 -3 14.1 0" fill="none" stroke="#f4f1e8" stroke-width="2" stroke-linecap="round"/><path d="M48 214.4L60.5 239.4H35.5z" fill="#26503f"/><path d="M38.0 238.4q5.0 -3 10.0 0q5.0 -3 10.0 0" fill="none" stroke="#f4f1e8" stroke-width="2" stroke-linecap="round"/><rect x="45.5" y="268" width="5" height="7" fill="#4a3020"/><path d="M282 217.7L317.3 258.0H246.7z" fill="#1f4a3a"/><path d="M253.8 257.0q14.1 -3 28.2 0q14.1 -3 28.2 0" fill="none" stroke="#f4f1e8" stroke-width="2" stroke-linecap="round"/><path d="M282 192.5L310.6 232.8H253.4z" fill="#1f4a3a"/><path d="M259.2 231.8q11.4 -3 22.8 0q11.4 -3 22.8 0" fill="none" stroke="#f4f1e8" stroke-width="2" stroke-linecap="round"/><path d="M282 171.5L302.2 211.8H261.8z" fill="#1f4a3a"/><path d="M265.9 210.8q8.1 -3 16.1 0q8.1 -3 16.1 0" fill="none" stroke="#f4f1e8" stroke-width="2" stroke-linecap="round"/><rect x="279.5" y="258" width="5" height="7" fill="#4a3020"/><path d="M254 242.0L275.0 266.0H233.0z" fill="#26503f"/><path d="M237.2 265.0q8.4 -3 16.8 0q8.4 -3 16.8 0" fill="none" stroke="#f4f1e8" stroke-width="2" stroke-linecap="round"/><path d="M254 227.0L271.0 251.0H237.0z" fill="#26503f"/><path d="M240.4 250.0q6.8 -3 13.6 0q6.8 -3 13.6 0" fill="none" stroke="#f4f1e8" stroke-width="2" stroke-linecap="round"/><path d="M254 214.5L266.0 238.5H242.0z" fill="#26503f"/><path d="M244.4 237.5q4.8 -3 9.6 0q4.8 -3 9.6 0" fill="none" stroke="#f4f1e8" stroke-width="2" stroke-linecap="round"/><rect x="251.5" y="266" width="5" height="7" fill="#4a3020"/><path d="M0 262Q100 248 200 258T300 254V285H0z" fill="#f8f6ee"/><rect width="300" height="285" fill="url(#ht)"/></svg></div>
     <div class="ribbon"><h1>Hinter dem <em>Türchen</em></h1></div>
-    <p class="sub">Jeden Tag im Dezember öffnet sich ein neues Türchen – keins davon früher als an seinem Tag: eine Geschichte zum Hören, ein Mini-Comic, ein Rätsel, ein Stück Weihnachten. Für jede gelöste Aufgabe leuchtet ein Stern an deinem Himmel – und im Dorf geht ein Fenster an.</p>
-    <p class="ua hero-ua" lang="uk">Щодня з 1 по 24 грудня відкривається одне нове віконце – не раніше своєї дати. Віконця, які ти пропустила/пропустив, залишаються відкритими.</p>
+    <p class="sub">Jeden Tag ein neues Türchen – bis Heiligabend. Für jede gelöste Aufgabe leuchtet ein Stern an deinem Himmel.</p>
     <p class="divider" aria-hidden="true">✦ ❦ ✦</p>
     <p class="status" id="status"></p>
-    <p class="fullv" id="fullv"><button type="button" class="fv-btn" id="fvBtn"></button></p>
-    <p class="a2hs" lang="uk">📱 Порада: додай календар на головний екран («Поділитися» → «На початковий екран» або меню браузера → «Додати на головний екран») – так віконце дня завжди під рукою.</p>
+    <p class="fullv" id="fullv"><button type="button" class="howto-btn" id="howBtn" lang="uk">ⓘ Як це працює?</button><button type="button" class="fv-btn" id="fvBtn"></button></p>
     <div class="testbar" role="group" aria-label="Testmodus">
       <b>🧪 Testmodus</b>
       <label>Datum: <select id="tbDay"></select></label>
@@ -857,6 +866,15 @@ function germanVoice(){try{const v=speechSynthesis.getVoices().filter(v=>/^de/i.
 const AUDIO_DIR='audio/';
 const AUDIO_INTRO=1.0, AUDIO_OUTRO=2.5; /* Musik vor/nach der Stimme (Sekunden) */
 const audioFile=d=>`${AUDIO_DIR}tuer-${String(d).padStart(2,'0')}.mp3`;
+const AUDIO_MEM={};
+function paidAudio(day){
+  if(AUDIO_MEM[day])return Promise.resolve(AUDIO_MEM[day]);
+  if(!ST.code)return Promise.reject(new Error('no_code'));
+  return api('audio',{code:ST.code,deviceId:deviceId(),day}).then(r=>{
+    if(!r.ok||!r.data)throw new Error(r.error||'no_audio');
+    const bin=atob(r.data),buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
+    return AUDIO_MEM[day]=URL.createObjectURL(new Blob([buf],{type:r.mime||'audio/mpeg'}));});
+}
 function story(sents,day){
   day=day||curDay;
   const w=h(`<div class="story"><div class="row"><button type="button" class="btn play">▶ Anhören</button><button type="button" class="btn ghost slow" aria-pressed="false">langsamer</button><button type="button" class="btn ghost txt">Text zeigen</button></div>
@@ -879,7 +897,10 @@ function story(sents,day){
   au.addEventListener('error',()=>{mode='tts';});
   au.addEventListener('timeupdate',()=>{if(mode==='audio'&&playing)mark(sentAt(au.currentTime));});
   au.addEventListener('ended',()=>{stop();mark(-1);});
-  if(day)au.src=audioFile(day);
+  if(day&&day<4)au.src=audioFile(day);
+  else if(day){play.disabled=true;play.innerHTML='⏳ Аудіо завантажується …';
+    paidAudio(day).then(url=>{au.src=url;}).catch(()=>{mode='tts';note.textContent='Аудіо зараз недоступне – слухай голос пристрою або читай текст.';})
+      .finally(()=>{play.disabled=false;play.innerHTML='▶ Anhören';});}
 
   /* --- Gerätestimme (Ersatz) --- */
   const has='speechSynthesis' in window;
@@ -1014,7 +1035,7 @@ const DAYS=[
    <g ${STROKE}><rect x="10" y="30" width="220" height="110" fill="#efcfc2"/><path d="M10 140l90-62M230 140l-90-62" fill="none"/>
    <path class="flap" d="M10 30l110 70 110-70z" fill="#e6b9a9"/><circle cx="120" cy="96" r="13" fill="#a8322a"/></g>
    <path d="M114 96h12M120 90v12" stroke="#f0cf7e" stroke-width="2.5" stroke-linecap="round"/></svg>
-  <div class="letter"><div class="hand">Hallo, du!<br><br>Ich bin Krümel, der Adventswichtel. Ich wohne hinter dem ersten Türchen, aber ich besuche auch die anderen 23.<br><br>Ab heute öffnest du jeden Tag ein Türchen. Dahinter wartet immer etwas Neues: eine Geschichte zum Hören, ein kleiner Comic, ein Rätsel oder ein Stück deutsche Weihnacht.<br><br>Für jede gelöste Aufgabe leuchtet ein Stern an deinem Himmel. Am 24. Dezember ist dein Himmel dann ganz hell.<br><br>Bist du bereit? Ich schon!<br>Dein Krümel</div></div><div class="after"></div></div>`);
+  <div class="letter"><div class="hand">Hallo, du!<br><br>Ich bin Krümel, der Adventswichtel. Ich wohne hinter dem ersten Türchen, aber ich besuche auch die anderen 23.<br><br>Ab heute öffnest du jeden Tag ein Türchen. Dahinter wartet immer etwas Neues: eine Geschichte zum Hören, ein kleiner Comic, ein Rätsel oder ein Stück deutsche Weihnacht.<br><br>Aber psst: Jedes Türchen öffnet sich erst an seinem Tag. Ich bin nämlich ein sehr pünktlicher Wichtel!<br><br>Für jede gelöste Aufgabe leuchtet ein Stern an deinem Himmel. Am 24. Dezember ist dein Himmel dann ganz hell.<br><br>Bist du bereit? Ich schon!<br>Dein Krümel</div></div><div class="after"></div></div>`);
   const env=$('.envelope',w),let_=$('.letter',w);
   const open=()=>{if(env.classList.contains('open'))return;env.classList.add('open');sfx('open');setTimeout(()=>{let_.classList.add('open');
     $('.after',w).append(fact('Wusstest du?','<p style="margin:0">Ein <b>Wichtel</b> ist ein kleines <span class="gl">Fabelwesen<span class="glua" lang="uk"> (казкова істота)</span></span>. In der Adventszeit spielen viele Familien, Klassen und Büros <b>„Wichteln“</b>: Jede Person zieht <span class="gl">heimlich<span class="glua" lang="uk"> (таємно)</span></span> einen Namen und macht dieser Person ein kleines Geschenk.</p>'),
@@ -1244,12 +1265,31 @@ function paywall(d,msg,reEnter){
 /* Knopf unter dem Status: Vollversion jederzeit erreichbar */
 function refreshFullBtn(){const b=$('#fvBtn');if(!b)return;
   if(ST.code){b.textContent='✦ Повна версія активна';b.classList.add('on');b.onclick=null;b.setAttribute('lang','uk');}
-  else{b.textContent='Віконця 1–3 безкоштовні · Повний доступ – 2,99 €';b.classList.remove('on');b.onclick=openAccess;b.setAttribute('lang','uk');}}
+  else{b.textContent='✦ Повна версія – 2,99 €';b.classList.remove('on');b.onclick=openAccess;b.setAttribute('lang','uk');}}
 function openAccess(){
   stopSpeech();curDay=null;const sh=$('#sheet');lastFocus=lastFocus||document.activeElement;sh.innerHTML='';sh.scrollTop=0;
   sh.append(h('<button type="button" class="close" aria-label="Schließen">×</button>'));
   sh.append(h('<div class="dayhead"><div class="meta"><span class="format">Hinter dem Türchen</span><h2 id="mTitle" lang="uk">Повна версія</h2></div></div>'));
   const pw=paywall(0);$('h3',pw).textContent='24 віконця замість трьох';sh.append(pw);
+  $('.close',sh).onclick=closeModal;$('#modal').classList.add('show');document.body.style.overflow='hidden';$('.close',sh).focus({preventScroll:true});
+}
+
+
+function openHowTo(){
+  stopSpeech();curDay=null;const sh=$('#sheet');lastFocus=lastFocus||document.activeElement;sh.innerHTML='';sh.scrollTop=0;
+  sh.append(h('<button type="button" class="close" aria-label="Schließen">×</button>'));
+  sh.append(h('<div class="dayhead"><div class="meta"><span class="format">Hinter dem Türchen · A2–B1</span><h2 id="mTitle" lang="uk">Як це працює</h2></div></div>'));
+  const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const w=h(`<ul class="howto" lang="uk">
+    <li><span class="ic">🗓</span><span><b>Щодня одне віконце.</b> З 1 по 24 грудня відкривається одне нове віконце – не раніше своєї дати (опівночі за київським часом). Пропущені віконця залишаються відкритими.</span></li>
+    <li><span class="ic">✦</span><span><b>Зірки й вікна.</b> За кожне виконане завдання на твоєму небі загоряється зірка, а в селі – вікно. На Святвечір небо засяє повністю.</span></li>
+    <li><span class="ic">🎁</span><span><b>Віконця 1–3 безкоштовні.</b> Повна версія з усіма 24 віконцями – 2,99 € за сезон 2026/27. <button type="button" class="howto-btn hb-full">Детальніше</button></span></li>
+    <li><span class="ic">🇺🇦</span><span><b>Українські підказки</b> вмикаються й вимикаються кнопкою «UA» вгорі, звук – кнопкою «♪ Klang».</span></li>
+    <li><span class="ic">📱</span><span><b>На головний екран:</b> ${ios?'«Поділитися» <span aria-hidden="true">⬆︎</span> → «На початковий екран».':'меню браузера ⋮ → «Додати на головний екран».'} Так віконце дня завжди під рукою.</span></li>
+    <li><span class="ic">💾</span><span><b>Твій прогрес</b> зберігається лише в цьому браузері на цьому пристрої.</span></li>
+  </ul>`);
+  sh.append(w);
+  const fb=$('.hb-full',w);if(ST.code)fb.parentNode.innerHTML='<b>Повна версія активна.</b> Дякую! ✦';else fb.onclick=openAccess;
   $('.close',sh).onclick=closeModal;$('#modal').classList.add('show');document.body.style.overflow='hidden';$('.close',sh).focus({preventScroll:true});
 }
 
@@ -1259,15 +1299,16 @@ async function claimPending(){
   let p=null;try{p=JSON.parse(localStorage.getItem(PENDING_KEY)||'null');}catch(e){}
   if(!p||!p.order)return;
   if(ST.code||Date.now()-p.t>2*864e5){try{localStorage.removeItem(PENDING_KEY);}catch(e){}return;}
-  if(claimBusy||claimTries>=12)return;claimBusy=true;claimTries++;
-  if(claimTries===1)toast('Перевіряємо оплату …');
+  const fresh=Date.now()-p.t<30*60*1000; // only right after returning from the payment page
+  if(claimBusy||claimTries>=(fresh?12:1))return;claimBusy=true;claimTries++;
+  if(fresh&&claimTries===2)toast('Перевіряємо оплату …');
   try{const r=await api('claim',{order:p.order,deviceId:deviceId()});
     if(r.ok&&r.code){ST.code=r.code;save();clearDoorCache();try{localStorage.removeItem(PENDING_KEY);}catch(e){}
       refreshFullBtn();sfx('star');toast('✦ Оплату отримано – усі віконця відкриті для тебе!');burst(innerWidth/2,innerHeight/3,30);
       if(curDay&&!dayData(curDay).render)openModal(curDay);claimBusy=false;return;}
     if(r.error==='not_found'){try{localStorage.removeItem(PENDING_KEY);}catch(e){}claimBusy=false;return;}
   }catch(e){}
-  claimBusy=false;setTimeout(claimPending,5000);
+  claimBusy=false;if(fresh)setTimeout(claimPending,5000);
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){claimTries=Math.min(claimTries,6);claimPending();}});
 
@@ -1282,7 +1323,10 @@ function openModal(d){
   const body=h('<div class="body"></div>');sh.append(body);
   const bar=h(`<div class="donebar${ST.done[d]?' show':''}"><span class="st">✦</span><span>${ST.done[d]?'Gelöst! Dein Stern leuchtet schon.':''}</span></div>`);
   const doneFn=()=>{if(ST.done[d]){return;}ST.done[d]=1;save();sfx('star');bar.querySelector('span:last-child').textContent='Wunderbar! Ein neuer Stern leuchtet an deinem Himmel.';bar.classList.add('show');
-    const r=bar.getBoundingClientRect();burst(r.left+30,r.top+20,22);litSky($('#sky svg'),d);refreshDoors();toast('✦ Ein neuer Stern leuchtet!');};
+    const r=bar.getBoundingClientRect();burst(r.left+30,r.top+20,22);litSky($('#sky svg'),d);refreshDoors();toast('✦ Ein neuer Stern leuchtet!');
+    if(!ST.a2hs&&Object.keys(ST.done).length===1&&matchMedia('(max-width:760px)').matches&&!matchMedia('(display-mode: standalone)').matches){ST.a2hs=1;save();
+      setTimeout(()=>toast(/iPhone|iPad|iPod/i.test(navigator.userAgent)?'📱 Додай календар на головний екран («Поділитися» → «На початковий екран») – і завтра відкриєш віконце одним дотиком ✦':'📱 Додай календар на головний екран (меню ⋮ → «Додати на головний екран») – і завтра відкриєш віконце одним дотиком ✦'),3200);}
+  };
   if(D.render){try{body.append(D.render(doneFn));}catch(e){body.append(h('<p>Hoppla, hier ist etwas schiefgelaufen. Bitte lade die Seite neu.</p>'));console.error(e);}}
   else loadPaid(d,body,doneFn);
   sh.append(bar);
@@ -1382,7 +1426,9 @@ window.addEventListener('hashchange',refreshDoors);
 /* ============ Init ============ */
 $('#sky').innerHTML=skySvg();
 applyToggles();buildGrid();claimPending();
+$('#howBtn').onclick=openHowTo;
 if(location.hash==='#zugang')setTimeout(openAccess,400);
+if(!ST.uaHint&&ST.ua&&location.hash!=='#zugang'){setTimeout(()=>{toast('UA-підказки можна вимкнути кнопкою «UA» вгорі ↗');ST.uaHint=1;save();},1800);}
 try{if(window.speechSynthesis)speechSynthesis.getVoices();}catch(e){}
 </script>
 </body>
