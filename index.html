@@ -20,7 +20,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<meta name="apple-mobile-web-app-title" content="Türchen">
+<meta name="apple-mobile-web-app-title" content="Advent ✦ 24">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+Double+Pica:ital@0;1&family=IM+Fell+English+SC&family=Kalam:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Young+Serif&display=swap" rel="stylesheet">
@@ -578,6 +578,10 @@ body.allDone footer{background:rgba(8,24,16,.7)}
 .fin-close{text-align:center;margin:26px 0 6px;padding-top:18px;border-top:1px dashed rgba(59,42,26,.3)}
 .fin-close .hand{font-size:1.3rem;color:var(--red2);margin:0 0 8px}
 /* ---- Vollversion: Zugang, Laden ---- */
+.pw-mail{display:block;max-width:22em;margin:12px auto 4px;text-align:left}
+.pw-mail span{display:block;font-size:.95rem;color:var(--muted);margin-bottom:4px}
+.pw-mail input{width:100%;font:inherit;font-size:1.05rem;padding:.55em .7em;border:1.5px solid rgba(59,42,26,.35);border-radius:2px;background:#fbf3de;color:var(--text)}
+
 .paywall .pw-img{display:block;width:100%;height:auto;border-radius:2px;box-shadow:0 0 0 1px rgba(156,47,42,.35),0 6px 16px rgba(59,42,26,.25);margin:0 0 14px}
 .pw-list{text-align:left;max-width:30em;margin:.4em auto .8em;padding-left:1.3em}
 .pw-list li{margin:.35em 0}
@@ -595,6 +599,7 @@ body.allDone footer{background:rgba(8,24,16,.7)}
 .pw-code summary{cursor:pointer;color:var(--red2);font-size:1rem}
 .pw-code .row{justify-content:center}
 .pw-code input{font:inherit;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;text-align:center;width:13em;max-width:100%;padding:.5em .7em;border:1.5px solid rgba(59,42,26,.35);border-radius:2px;background:#fbf3de;color:var(--text)}
+.pw-bmsg{margin:.5em auto 0;max-width:24em}
 .pw-msg{min-height:1.4em;font-size:.95rem;color:var(--red2);margin:.6em 0 0}
 .pw-msg.good{color:var(--ok)}
 .loading{text-align:center;padding:30px 0;font-family:'IM Fell Double Pica','Young Serif',serif;font-style:italic;font-size:1.1rem;color:var(--muted)}
@@ -1238,21 +1243,25 @@ function paywall(d,msg,reEnter){
     </ul>
     <p lang="uk">Нове віконце відкривається щодня опівночі за київським часом – не раніше своєї дати. ${openNowText()}</p>
     <p class="pw-price" lang="uk">Доступ на сезон 2026/27 – 2,99 €</p>
+    <label class="pw-mail" lang="uk"><span>Твій e-mail – сюди прийде код доступу</span><input type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" aria-label="E-mail для коду"></label>
     <button type="button" class="btn buy">✦ Отримати доступ</button>
-    <p class="pw-small" lang="uk">Далі відкриється захищена сторінка оплати WayForPay. Після оплати календар відкриється сам, а код доступу прийде на e-mail.<br>Доступ діє до 13 січня 2027 р., одночасно щонайбільше на 3 пристроях. Натискаючи «Отримати доступ», ти погоджуєшся з <a href="rechtliches.html#oferta" target="_blank" rel="noopener">публічною офертою</a>.</p>
+    <p class="pw-msg pw-bmsg" aria-live="polite"></p>
+    <p class="pw-small" lang="uk">Далі відкриється захищена сторінка оплати WayForPay. Після оплати календар відкриється сам, а код доступу прийде на вказаний e-mail.<br>Доступ діє до 13 січня 2027 р., одночасно щонайбільше на 3 пристроях. Натискаючи «Отримати доступ», ти погоджуєшся з <a href="rechtliches.html#oferta" target="_blank" rel="noopener">публічною офертою</a>.</p>
     <details class="pw-code"${reEnter?' open':''}><summary lang="uk">У мене вже є код</summary>
       <div class="row"><input type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="HDT-XXXX-XXXX" aria-label="Код доступу"><button type="button" class="btn act">Активувати</button></div>
       <p class="pw-small" lang="uk">Код прийшов тобі на e-mail після оплати. Він працює одночасно щонайбільше на 3 пристроях.</p></details>
     <p class="pw-msg" aria-live="polite"></p></div>`);
-  const m=$('.pw-msg',w),inp=$('input',w),buyB=$('.buy',w),actB=$('.act',w);
+  const m=$('.pw-msg:not(.pw-bmsg)',w),bm=$('.pw-bmsg',w),inp=$('.pw-code input',w),mail=$('.pw-mail input',w),buyB=$('.buy',w),actB=$('.act',w);
   if(msg)m.textContent=msg;
   if(reEnter&&ST.code)inp.value=ST.code;
   buyB.onclick=async()=>{
-    buyB.disabled=true;buyB.textContent='Готуємо сторінку оплати …';m.className='pw-msg';m.textContent='';
-    try{const r=await api('buy',{deviceId:deviceId()});
+    const em=mail.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){bm.className='pw-msg pw-bmsg';bm.textContent='Введи, будь ласка, свій e-mail – туди прийде код доступу.';mail.focus();return;}
+    buyB.disabled=true;buyB.textContent='Готуємо сторінку оплати …';bm.className='pw-msg pw-bmsg';bm.textContent='';
+    try{const r=await api('buy',{deviceId:deviceId(),email:em});
       if(r.ok&&r.url){try{localStorage.setItem(PENDING_KEY,JSON.stringify({order:r.order,t:Date.now()}));}catch(e){}location.href=r.url;return;}
-      m.textContent=r.error==='season_over'?'Сезон уже завершився.':r.error==='too_many'?'Забагато спроб. Спробуй трохи пізніше.':'Не вдалося створити оплату. Спробуй ще раз.';
-    }catch(e){m.textContent=e.message==='not_configured'?'Повна версія ще не підключена.':'Немає з’єднання із сервером. Спробуй ще раз.';}
+      bm.textContent=r.error==='email'?'Перевір, будь ласка, e-mail – здається, у ньому помилка.':r.error==='season_over'?'Сезон уже завершився.':r.error==='too_many'?'Забагато спроб. Спробуй трохи пізніше.':'Не вдалося створити оплату. Спробуй ще раз.';
+    }catch(e){bm.textContent=e.message==='not_configured'?'Повна версія ще не підключена.':'Немає з’єднання із сервером. Спробуй ще раз.';}
     buyB.disabled=false;buyB.textContent='✦ Отримати доступ';};
   const activate=async()=>{
     const code=inp.value.trim().toUpperCase();if(code.length<8){m.className='pw-msg';m.textContent='Введи код повністю, наприклад HDT-K7PM-3QXA.';return;}
@@ -1291,6 +1300,7 @@ function openHowTo(){
     <li><span class="ic">🎁</span><span><b>Віконця 1–3 безкоштовні.</b> Повна версія з усіма 24 віконцями – 2,99 € за сезон 2026/27. <button type="button" class="howto-btn hb-full">Детальніше</button></span></li>
     <li><span class="ic">🇺🇦</span><span><b>Українські підказки</b> вмикаються й вимикаються кнопкою «UA» вгорі, звук – кнопкою «♪ Klang».</span></li>
     <li><span class="ic">📱</span><span><b>На головний екран:</b> ${ios?'«Поділитися» <span aria-hidden="true">⬆︎</span> → «На початковий екран».':'меню браузера ⋮ → «Додати на головний екран».'} Так віконце дня завжди під рукою.</span></li>
+    <li><span class="ic">🌐</span><span><b>Потрібен інтернет.</b> Календар працює лише з підключенням до інтернету: віконця й аудіо завантажуються під час відкриття.</span></li>
     <li><span class="ic">💾</span><span><b>Твій прогрес</b> зберігається лише в цьому браузері на цьому пристрої.</span></li>
   </ul>`);
   sh.append(w);
