@@ -514,7 +514,8 @@ body:not(.ua-on) .transcript .tr{display:none}
 .door .back{background:linear-gradient(115deg,#a9782c 0%,#e9c56f 22%,#fff0b8 34%,#d9ad52 48%,#b8873a 66%,#f2d685 82%,#a9782c 100%)!important;box-shadow:inset 6px 0 12px rgba(80,45,0,.35),inset 0 0 0 2px rgba(255,240,190,.5)!important}
 /* ---- Alle 24 geschafft ---- */
 .xmas{display:none;text-align:center;margin:6px auto 0}
-body.allDone .xmas{display:block;animation:pop .8s}
+body.allDone .xmas,body.xmasOn .xmas{display:block;animation:pop .8s}
+.xmas .xm-ua{max-width:30em;margin:8px auto 0;text-align:left}
 .xmas .rib{display:inline-block;padding:.25em 1.1em;background:linear-gradient(#b13b32,#8a2722);color:#f7e7c0;font-family:'IM Fell Double Pica','Young Serif',serif;font-size:clamp(1.4rem,5vw,2.1rem);box-shadow:0 3px 0 #5e1915,0 8px 20px rgba(0,0,0,.35)}
 .xmas p{margin:.4em 0 0;color:#f3e6c4;font-family:'IM Fell Double Pica','Young Serif',serif;font-style:italic;font-size:1.05rem}
 body.allDone::before{background:radial-gradient(ellipse 70% 45% at 50% 22%, rgba(255,226,150,.18), transparent 70%),repeating-linear-gradient(92deg, rgba(0,0,0,.08) 0 2px, transparent 2px 11px),linear-gradient(#24563f,#0f2c1f)!important}
@@ -574,6 +575,8 @@ body.allDone footer{background:rgba(8,24,16,.7)}
 @media (max-width:430px){.hero .kx{display:none}.hero .sub{font-size:.95rem;margin-top:12px}.arch{width:min(300px,78%)}
  .hero .divider{display:none}.status{font-size:1.05rem;margin-top:8px}.fullv{gap:4px 10px;margin-top:6px}.howto-btn{font-size:.95rem}.fv-btn{font-size:.9rem!important}
  .board{margin-top:16px}}
+.fin-close{text-align:center;margin:26px 0 6px;padding-top:18px;border-top:1px dashed rgba(59,42,26,.3)}
+.fin-close .hand{font-size:1.3rem;color:var(--red2);margin:0 0 8px}
 /* ---- Vollversion: Zugang, Laden ---- */
 .paywall .pw-img{display:block;width:100%;height:auto;border-radius:2px;box-shadow:0 0 0 1px rgba(156,47,42,.35),0 6px 16px rgba(59,42,26,.25);margin:0 0 14px}
 .pw-list{text-align:left;max-width:30em;margin:.4em auto .8em;padding-left:1.3em}
@@ -610,7 +613,7 @@ body.allDone footer{background:rgba(8,24,16,.7)}
     </div>
   </div>
 
-  <div class="xmas" aria-live="polite"><span class="rib">Frohe Weihnachten!</span><p>Alle 24 Türchen geschafft – dein Himmel leuchtet. ✦</p></div>
+  <div class="xmas" aria-live="polite"><span class="rib">Frohe Weihnachten!</span><p class="xm-de"></p><p class="xm-ua ua" lang="uk"></p></div>
   <article class="card">
     <svg class="orn tl" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 60V16Q5 5 16 5h44M11 50C11 27 27 11 50 11M18 30c0-8 4-12 12-12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="#c99a3e"/><path d="M30 18c3-5 8-6 11-3-4 0-6 2-7 5M18 30c-5 3-6 8-3 11 0-4 2-6 5-7" fill="#9c2f2a"/></svg><svg class="orn tr" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 60V16Q5 5 16 5h44M11 50C11 27 27 11 50 11M18 30c0-8 4-12 12-12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="#c99a3e"/><path d="M30 18c3-5 8-6 11-3-4 0-6 2-7 5M18 30c-5 3-6 8-3 11 0-4 2-6 5-7" fill="#9c2f2a"/></svg><svg class="orn bl" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 60V16Q5 5 16 5h44M11 50C11 27 27 11 50 11M18 30c0-8 4-12 12-12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="#c99a3e"/><path d="M30 18c3-5 8-6 11-3-4 0-6 2-7 5M18 30c-5 3-6 8-3 11 0-4 2-6 5-7" fill="#9c2f2a"/></svg><svg class="orn br" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 60V16Q5 5 16 5h44M11 50C11 27 27 11 50 11M18 30c0-8 4-12 12-12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="#c99a3e"/><path d="M30 18c3-5 8-6 11-3-4 0-6 2-7 5M18 30c-5 3-6 8-3 11 0-4 2-6 5-7" fill="#9c2f2a"/></svg>
   <header class="hero">
@@ -954,11 +957,11 @@ function vocabRound(){
       <div class="vb"><b class="vword2"></b><span class="vdef"></span><span class="vex"></span><span class="vua" lang="uk"></span></div>
     </div></div>
     <div class="row vbtns" style="justify-content:center"><button type="button" class="btn ghost vagain">↺ Nochmal üben</button><button type="button" class="btn vknown">✓ Gewusst</button></div>
-    <div class="vdone" hidden><p class="hand" style="text-align:center">✦ Alle 12 Wörter sitzen! Wunderbar.</p><ul class="vlist"></ul></div></div>`);
+    <div class="vdone" hidden><p class="hand" style="text-align:center">✦ Alle 12 Wörter sitzen! Wunderbar.</p><ul class="vlist"></ul><div class="fin-close"><p class="hand">Das war das letzte Türchen. Frohe Weihnachten! ✦</p><p class="ua" lang="uk">Це було останнє віконце. Веселого Різдва!</p><button type="button" class="btn fin-btn">✦ Zurück zu meinem Sternenhimmel</button></div></div></div>`);
   let queue=VOKABELN.map((_,i)=>i),known=0,flipped=false;const card=$('.vcard',w),btns=$('.vbtns',w),prog=$('.vprog',w);
   function show(){
     if(!queue.length){card.hidden=true;card.style.display='none';btns.hidden=true;btns.style.display='none';prog.textContent='12 von 12 gewusst';const d=$('.vdone',w);d.hidden=false;
-      $('.vlist',d).innerHTML=VOKABELN.map(v=>`<li><b>${v[0]}</b> – ${v[3]}<span class="vua" lang="uk"> · ${v[5]}</span></li>`).join('');sfx('star');const r=d.getBoundingClientRect();burst(r.left+r.width/2,r.top+20,24);snowShower(true);setTimeout(()=>snowShower(true),1700);return;}
+      $('.vlist',d).innerHTML=VOKABELN.map(v=>`<li><b>${v[0]}</b> – ${v[3]}<span class="vua" lang="uk"> · ${v[5]}</span></li>`).join('');sfx('star');const r=d.getBoundingClientRect();burst(r.left+r.width/2,r.top+20,24);snowShower(true);setTimeout(()=>snowShower(true),1700);$('.fin-btn',d).onclick=finishCalendar;return;}
     const v=VOKABELN[queue[0]];flipped=false;card.classList.remove('on');
     $('.vtag',w).textContent=v[2];$('.vemo',w).textContent=v[1];$('.vword',w).textContent=v[0];
     $('.vword2',w).textContent=v[0];$('.vdef',w).textContent=v[3];$('.vex',w).textContent='„'+v[4]+'“';$('.vua',w).textContent='UA · '+v[5];
@@ -1161,7 +1164,9 @@ function refreshDoors(){
   else if(nw.getMonth()===11&&nw.getDate()<=24)line=`Heute ist der ${nw.getDate()}. Dezember – Türchen ${nw.getDate()} wartet auf dich.`;
   else line='Alle Türchen sind offen – bis zum 13. Januar. Frohe Weihnachten!';
   st.innerHTML=`${line}<br><b>${n}</b> von 24 Sternen leuchten.`;
-  litSky($('#sky svg'));litVillage();document.body.classList.toggle('allDone',n>=24);
+  litSky($('#sky svg'));litVillage();document.body.classList.toggle('allDone',n>=24);document.body.classList.toggle('xmasOn',!!ST.done[24]);
+  {const left=24-n;$('.xmas .xm-de').textContent=left<=0?'Alle 24 Türchen geschafft – dein Himmel leuchtet. ✦':`Dein Weihnachtsstern leuchtet! ${left===1?'Ein Türchen wartet':'Noch '+left+' Türchen warten'} bis zum 13. Januar auf dich. ✦`;
+   $('.xmas .xm-ua').textContent=left<=0?'Усі 24 віконця пройдено – твоє небо сяє. Веселого Різдва!':`Твоя різдвяна зірка сяє! ${left===1?'Ще одне віконце чекає':'Ще '+left+' '+uaWindows(left)+' чекають'} на тебе до 13 січня.`;}
   document.body.classList.toggle('testmode',TESTMODE());refreshFullBtn();
   const sel=$('#tbDay');if(sel)sel.value=PREVIEW()?'vorschau':(simDay()!==null?'tag-'+simDay():'vorschau');
 }
@@ -1291,6 +1296,16 @@ function openHowTo(){
   sh.append(w);
   const fb=$('.hb-full',w);if(ST.code)fb.parentNode.innerHTML='<b>Повна версія активна.</b> Дякую! ✦';else fb.onclick=openAccess;
   $('.close',sh).onclick=closeModal;$('#modal').classList.add('show');document.body.style.overflow='hidden';$('.close',sh).focus({preventScroll:true});
+}
+
+
+/* Nach dem letzten Türchen: zurück zum Himmel, Schnee, Weihnachtsgruß */
+function uaWindows(n){const a=n%10,b=n%100;return a===1&&b!==11?'віконце':(a>=2&&a<=4&&(b<12||b>14))?'віконця':'віконець';}
+function finishCalendar(){
+  closeModal();refreshDoors();
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=>{sfx('star');snowShower(true);const r=$('.xmas').getBoundingClientRect();burst(innerWidth/2,Math.max(80,r.top+30),34);},700);
+  setTimeout(()=>snowShower(true),2300);setTimeout(()=>snowShower(true),3900);
 }
 
 /* Nach der Zahlung zurück im Kalender: Zugang automatisch abholen */
@@ -1428,6 +1443,14 @@ $('#sky').innerHTML=skySvg();
 applyToggles();buildGrid();claimPending();
 $('#howBtn').onclick=openHowTo;
 if(location.hash==='#zugang')setTimeout(openAccess,400);
+(function(){const m=location.hash.match(/^#code=([A-Za-z0-9-]{8,20})$/);if(!m)return;
+  history.replaceState(null,'',location.pathname+location.search);
+  const code=m[1].toUpperCase();if(ST.code===code)return;
+  toast('Активуємо твій код …');
+  api('activate',{code,deviceId:deviceId()}).then(r=>{
+    if(r.ok){clearDoorCache();ST.code=r.code||code;save();refreshDoors();sfx('star');toast('✦ Повна версія відкрита на цьому пристрої!');burst(innerWidth/2,innerHeight/3,26);}
+    else toast(r.error==='invalid_code'?'Код не знайдено. Перевір лист або напиши мені.':'Не вдалося активувати код. Спробуй ще раз або введи його вручну.');
+  }).catch(()=>toast('Немає з’єднання із сервером. Спробуй ще раз.'));})();
 if(!ST.uaHint&&ST.ua&&location.hash!=='#zugang'){setTimeout(()=>{toast('UA-підказки можна вимкнути кнопкою «UA» вгорі ↗');ST.uaHint=1;save();},1800);}
 try{if(window.speechSynthesis)speechSynthesis.getVoices();}catch(e){}
 </script>
