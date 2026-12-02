@@ -957,8 +957,8 @@ function vocabRound(){
     <div class="vdone" hidden><p class="hand" style="text-align:center">✦ Alle 12 Wörter sitzen! Wunderbar.</p><ul class="vlist"></ul></div></div>`);
   let queue=VOKABELN.map((_,i)=>i),known=0,flipped=false;const card=$('.vcard',w),btns=$('.vbtns',w),prog=$('.vprog',w);
   function show(){
-    if(!queue.length){card.hidden=true;btns.hidden=true;prog.textContent='12 von 12 gewusst';const d=$('.vdone',w);d.hidden=false;
-      $('.vlist',d).innerHTML=VOKABELN.map(v=>`<li><b>${v[0]}</b> – ${v[3]}<span class="vua" lang="uk"> · ${v[5]}</span></li>`).join('');sfx('star');const r=d.getBoundingClientRect();burst(r.left+r.width/2,r.top+20,24);return;}
+    if(!queue.length){card.hidden=true;card.style.display='none';btns.hidden=true;btns.style.display='none';prog.textContent='12 von 12 gewusst';const d=$('.vdone',w);d.hidden=false;
+      $('.vlist',d).innerHTML=VOKABELN.map(v=>`<li><b>${v[0]}</b> – ${v[3]}<span class="vua" lang="uk"> · ${v[5]}</span></li>`).join('');sfx('star');const r=d.getBoundingClientRect();burst(r.left+r.width/2,r.top+20,24);snowShower(true);setTimeout(()=>snowShower(true),1700);return;}
     const v=VOKABELN[queue[0]];flipped=false;card.classList.remove('on');
     $('.vtag',w).textContent=v[2];$('.vemo',w).textContent=v[1];$('.vword',w).textContent=v[0];
     $('.vword2',w).textContent=v[0];$('.vdef',w).textContent=v[3];$('.vex',w).textContent='„'+v[4]+'“';$('.vua',w).textContent='UA · '+v[5];
@@ -1173,7 +1173,7 @@ function clickDoor(d,b){
 
 
 /* ============ Vollversion (Türchen 4–24) ============ */
-const PENDING_KEY='dtfh-pending',DEVICE_KEY='dtfh-device',DOOR_CACHE='dtfh-door-';
+const PENDING_KEY='dtfh-pending',DEVICE_KEY='dtfh-device',DOOR_CACHE='dtfh-door-v2-';
 function deviceId(){let id=null;try{id=localStorage.getItem(DEVICE_KEY);}catch(e){}
   if(!id){id=((window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2))).replace(/[^A-Za-z0-9-]/g,'');try{localStorage.setItem(DEVICE_KEY,id);}catch(e){}}
   return id;}
