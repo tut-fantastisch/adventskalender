@@ -578,6 +578,11 @@ body.allDone footer{background:rgba(8,24,16,.7)}
 .fin-close{text-align:center;margin:26px 0 6px;padding-top:18px;border-top:1px dashed rgba(59,42,26,.3)}
 .fin-close .hand{font-size:1.3rem;color:var(--red2);margin:0 0 8px}
 /* ---- Vollversion: Zugang, Laden ---- */
+.pw-wait{margin:14px auto 4px;max-width:26em;padding:14px 16px;border:1.5px dashed var(--gold);border-radius:3px;background:#fbf3de}
+.pw-wait .ld-star{display:block;font-size:1.8rem;color:var(--gold);animation:ldspin 1.6s ease-in-out infinite}
+.pw-wait p{margin:.5em 0}
+.pw-wait a{color:var(--red2)}
+
 .pw-mail{display:block;max-width:22em;margin:12px auto 4px;text-align:left}
 .pw-mail span{display:block;font-size:.95rem;color:var(--muted);margin-bottom:4px}
 .pw-mail input{width:100%;font:inherit;font-size:1.05rem;padding:.55em .7em;border:1.5px solid rgba(59,42,26,.35);border-radius:2px;background:#fbf3de;color:var(--text)}
@@ -664,7 +669,7 @@ body.allDone footer{background:rgba(8,24,16,.7)}
 </main>
 
 <footer>
-  <p>© 2026 interactive tools by Ella · <a href="https://www.instagram.com/tut_fantastisch/" rel="noopener">@tut_fantastisch</a></p>
+  <p>© 2026 interactive tools by Ella · <a href="https://www.threads.com/@tut_fantastisch" rel="noopener">@tut_fantastisch</a></p>
   <p lang="uk"><a href="rechtliches.html#oferta">Оферта</a> · <a href="rechtliches.html#datenschutz">Конфіденційність</a> · <button class="link" id="footReset">Скинути прогрес</button></p>
 </footer>
 
@@ -678,6 +683,7 @@ body.allDone footer{background:rgba(8,24,16,.7)}
 /* ============ Verbindung zum Google-Skript ============
    Die Web-App-URL steht in config.js (neben dieser Datei). */
 const API_URL = (window.DTFH_CONFIG && window.DTFH_CONFIG.apiUrl) || '';
+const PRICE_LABEL = (window.DTFH_CONFIG && window.DTFH_CONFIG.priceLabel) || '2,99 €';
 
 /* ============ Basics ============ */
 const $=(s,r=document)=>r.querySelector(s);
@@ -1242,11 +1248,12 @@ function paywall(d,msg,reEnter){
       <li><b>фінал на Святвечір:</b> твоє зоряне небо, лист від мене й повторення слів</li>
     </ul>
     <p lang="uk">Нове віконце відкривається щодня опівночі за київським часом – не раніше своєї дати. ${openNowText()}</p>
-    <p class="pw-price" lang="uk">Доступ на сезон 2026/27 – 2,99 €</p>
+    <p class="pw-price" lang="uk">Доступ на сезон 2026/27 – ${PRICE_LABEL}</p>
+    <p class="pw-small" lang="uk" style="margin-top:-.3em">послуга з надання доступу до повної версії календаря</p>
     <label class="pw-mail" lang="uk"><span>Твій e-mail – сюди прийде код доступу</span><input type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" aria-label="E-mail для коду"></label>
     <button type="button" class="btn buy">✦ Отримати доступ</button>
     <p class="pw-msg pw-bmsg" aria-live="polite"></p>
-    <p class="pw-small" lang="uk">Далі відкриється захищена сторінка оплати WayForPay. Після оплати календар відкриється сам, а код доступу прийде на вказаний e-mail.<br>Доступ діє до 13 січня 2027 р., одночасно щонайбільше на 3 пристроях. Натискаючи «Отримати доступ», ти погоджуєшся з <a href="rechtliches.html#oferta" target="_blank" rel="noopener">публічною офертою</a>.</p>
+    <p class="pw-small" lang="uk">Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати повернися сюди – календар відкриється сам, а код доступу прийде на вказаний e-mail.<br>Доступ діє до 13 січня 2027 р., одночасно щонайбільше на 3 пристроях. Натискаючи «Отримати доступ», ти погоджуєшся з <a href="rechtliches.html#oferta" target="_blank" rel="noopener">публічною офертою</a>.</p>
     <details class="pw-code"${reEnter?' open':''}><summary lang="uk">У мене вже є код</summary>
       <div class="row"><input type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="HDT-XXXX-XXXX" aria-label="Код доступу"><button type="button" class="btn act">Активувати</button></div>
       <p class="pw-small" lang="uk">Код прийшов тобі на e-mail після оплати. Він працює одночасно щонайбільше на 3 пристроях.</p></details>
@@ -1257,11 +1264,18 @@ function paywall(d,msg,reEnter){
   buyB.onclick=async()=>{
     const em=mail.value.trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){bm.className='pw-msg pw-bmsg';bm.textContent='Введи, будь ласка, свій e-mail – туди прийде код доступу.';mail.focus();return;}
+    let win=null;try{win=window.open('','_blank');}catch(e){}
+    if(win){try{win.document.write('<meta name="viewport" content="width=device-width"><p style="font:18px Georgia,serif;padding:28px;color:#3b2a1a">Готуємо сторінку оплати …</p>');}catch(e){}}
     buyB.disabled=true;buyB.textContent='Готуємо сторінку оплати …';bm.className='pw-msg pw-bmsg';bm.textContent='';
     try{const r=await api('buy',{deviceId:deviceId(),email:em});
-      if(r.ok&&r.url){try{localStorage.setItem(PENDING_KEY,JSON.stringify({order:r.order,t:Date.now()}));}catch(e){}location.href=r.url;return;}
+      if(r.ok&&r.url){try{localStorage.setItem(PENDING_KEY,JSON.stringify({order:r.order,t:Date.now()}));}catch(e){}
+        if(win&&!win.closed){try{win.location.href=r.url;}catch(e){location.href=r.url;return;}
+          const box=h(`<div class="pw-wait" lang="uk"><span class="ld-star">✦</span><p><b>Сторінка оплати відкрилася в новій вкладці.</b><br>Після оплати просто повернися сюди – календар відкриється сам, а код прийде на ${em.replace(/</g,'&lt;')}.</p><p><a href="${r.url}" target="_blank" rel="noopener">Вкладка не відкрилася? Перейти до оплати</a></p></div>`);
+          buyB.replaceWith(box);claimTries=0;setTimeout(claimPending,8000);return;}
+        location.href=r.url;return;}
+      if(win)try{win.close();}catch(e){}
       bm.textContent=r.error==='email'?'Перевір, будь ласка, e-mail – здається, у ньому помилка.':r.error==='season_over'?'Сезон уже завершився.':r.error==='too_many'?'Забагато спроб. Спробуй трохи пізніше.':'Не вдалося створити оплату. Спробуй ще раз.';
-    }catch(e){bm.textContent=e.message==='not_configured'?'Повна версія ще не підключена.':'Немає з’єднання із сервером. Спробуй ще раз.';}
+    }catch(e){if(win)try{win.close();}catch(x){}bm.textContent=e.message==='not_configured'?'Повна версія ще не підключена.':'Немає з’єднання із сервером. Спробуй ще раз.';}
     buyB.disabled=false;buyB.textContent='✦ Отримати доступ';};
   const activate=async()=>{
     const code=inp.value.trim().toUpperCase();if(code.length<8){m.className='pw-msg';m.textContent='Введи код повністю, наприклад HDT-K7PM-3QXA.';return;}
@@ -1279,7 +1293,7 @@ function paywall(d,msg,reEnter){
 /* Knopf unter dem Status: Vollversion jederzeit erreichbar */
 function refreshFullBtn(){const b=$('#fvBtn');if(!b)return;
   if(ST.code){b.textContent='✦ Повна версія активна';b.classList.add('on');b.onclick=null;b.setAttribute('lang','uk');}
-  else{b.textContent='✦ Повна версія – 2,99 €';b.classList.remove('on');b.onclick=openAccess;b.setAttribute('lang','uk');}}
+  else{b.textContent='✦ Повна версія – '+PRICE_LABEL;b.classList.remove('on');b.onclick=openAccess;b.setAttribute('lang','uk');}}
 function openAccess(){
   stopSpeech();curDay=null;const sh=$('#sheet');lastFocus=lastFocus||document.activeElement;sh.innerHTML='';sh.scrollTop=0;
   sh.append(h('<button type="button" class="close" aria-label="Schließen">×</button>'));
@@ -1297,7 +1311,7 @@ function openHowTo(){
   const w=h(`<ul class="howto" lang="uk">
     <li><span class="ic">🗓</span><span><b>Щодня одне віконце.</b> З 1 по 24 грудня відкривається одне нове віконце – не раніше своєї дати (опівночі за київським часом). Пропущені віконця залишаються відкритими.</span></li>
     <li><span class="ic">✦</span><span><b>Зірки й вікна.</b> За кожне виконане завдання на твоєму небі загоряється зірка, а в селі – вікно. На Святвечір небо засяє повністю.</span></li>
-    <li><span class="ic">🎁</span><span><b>Віконця 1–3 безкоштовні.</b> Повна версія з усіма 24 віконцями – 2,99 € за сезон 2026/27. <button type="button" class="howto-btn hb-full">Детальніше</button></span></li>
+    <li><span class="ic">🎁</span><span><b>Віконця 1–3 безкоштовні.</b> Повна версія з усіма 24 віконцями – ${PRICE_LABEL} за сезон 2026/27. <button type="button" class="howto-btn hb-full">Детальніше</button></span></li>
     <li><span class="ic">🇺🇦</span><span><b>Українські підказки</b> вмикаються й вимикаються кнопкою «UA» вгорі, звук – кнопкою «♪ Klang».</span></li>
     <li><span class="ic">📱</span><span><b>На головний екран:</b> ${ios?'«Поділитися» <span aria-hidden="true">⬆︎</span> → «На початковий екран».':'меню браузера ⋮ → «Додати на головний екран».'} Так віконце дня завжди під рукою.</span></li>
     <li><span class="ic">🌐</span><span><b>Потрібен інтернет.</b> Календар працює лише з підключенням до інтернету: віконця й аудіо завантажуються під час відкриття.</span></li>
@@ -1330,12 +1344,21 @@ async function claimPending(){
   try{const r=await api('claim',{order:p.order,deviceId:deviceId()});
     if(r.ok&&r.code){ST.code=r.code;save();clearDoorCache();try{localStorage.removeItem(PENDING_KEY);}catch(e){}
       refreshFullBtn();sfx('star');toast('✦ Оплату отримано – усі віконця відкриті для тебе!');burst(innerWidth/2,innerHeight/3,30);
-      if(curDay&&!dayData(curDay).render)openModal(curDay);claimBusy=false;return;}
+      if(curDay&&!dayData(curDay).render)openModal(curDay);else if($('#modal').classList.contains('show')&&$('#sheet .paywall'))closeModal();claimBusy=false;return;}
     if(r.error==='not_found'){try{localStorage.removeItem(PENDING_KEY);}catch(e){}claimBusy=false;return;}
   }catch(e){}
   claimBusy=false;if(fresh)setTimeout(claimPending,5000);
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){claimTries=Math.min(claimTries,6);claimPending();}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){claimTries=0;claimPending();}});
+window.addEventListener('focus',()=>{claimTries=0;claimPending();});
+/* Ein anderer Tab hat freigeschaltet (z. B. über den Link in der E-Mail) */
+window.addEventListener('storage',e=>{
+  if(e.key!==KEY||!e.newValue)return;
+  let nv={};try{nv=JSON.parse(e.newValue);}catch(x){return;}
+  if(nv.code&&nv.code!==ST.code){ST.code=nv.code;clearDoorCache();refreshFullBtn();refreshDoors();
+    sfx('star');toast('✦ Оплату отримано – усі віконця відкриті для тебе!');burst(innerWidth/2,innerHeight/3,30);
+    if(curDay&&!dayData(curDay).render)openModal(curDay);else if($('#modal').classList.contains('show')&&$('#sheet .paywall'))closeModal();}
+});
 
 /* ============ Modal ============ */
 let curDay=null,lastFocus=null;
