@@ -710,8 +710,7 @@ body.allDone footer{background:rgba(8,24,16,.7)}
 
 <script src="config.js"></script>
 <script>
-/* ============ Verbindung zum Google-Skript ============
-   Die Web-App-URL steht in config.js (neben dieser Datei). */
+/* ============ Verbindung zum Google-Skript ============ */
 const API_URL = (window.DTFH_CONFIG && window.DTFH_CONFIG.apiUrl) || '';
 const PRICE_LABEL = (window.DTFH_CONFIG && window.DTFH_CONFIG.priceLabel) || '2,99 €';
 
@@ -906,9 +905,7 @@ function trueFalse(items,onDone){
 let currentSpeech=null;
 function stopSpeech(){try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}if(currentSpeech)currentSpeech();}
 function germanVoice(){try{const v=speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang));return v.find(v=>/google|anna|helena|katja|marlene|vicki/i.test(v.name))||v[0]||null;}catch(e){return null;}}
-/* Audio: eigene Aufnahmen liegen im Ordner "audio" neben dieser HTML-Datei,
-   benannt nach dem Türchen: audio/tuer-03.mp3, audio/tuer-10.mp3, audio/tuer-17.mp3, audio/tuer-24.mp3.
-   Fehlt eine Datei, liest automatisch die Gerätestimme vor. */
+/* Fehlt eine Datei, liest automatisch die Gerätestimme vor. */
 const AUDIO_DIR='audio/';
 const AUDIO_INTRO=1.0, AUDIO_OUTRO=2.5; /* Musik vor/nach der Stimme (Sekunden) */
 const audioFile=d=>`${AUDIO_DIR}tuer-${String(d).padStart(2,'0')}.mp3`;
