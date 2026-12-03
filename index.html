@@ -24,7 +24,7 @@
 <meta name="apple-mobile-web-app-title" content="Advent ✦ 24">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+Double+Pica:ital@0;1&family=IM+Fell+English+SC&family=Kalam:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Young+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+Double+Pica:ital@0;1&family=IM+Fell+English+SC&family=Kalam:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Pinyon+Script&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:only light}
 :root{
@@ -516,10 +516,26 @@ body:not(.ua-on) .transcript .tr{display:none}
 .door .back{background:linear-gradient(115deg,#a9782c 0%,#e9c56f 22%,#fff0b8 34%,#d9ad52 48%,#b8873a 66%,#f2d685 82%,#a9782c 100%)!important;box-shadow:inset 6px 0 12px rgba(80,45,0,.35),inset 0 0 0 2px rgba(255,240,190,.5)!important}
 /* ---- Alle 24 geschafft ---- */
 .xmas{display:none;text-align:center;margin:6px auto 0}
-body.allDone .xmas,body.xmasOn .xmas{display:block;animation:pop .8s}
+body.allDone .xmas,body.xmasOn .xmas{display:block}
 .xmas .xm-ua{max-width:30em;margin:8px auto 0;text-align:left}
-.xmas .rib{display:inline-block;padding:.25em 1.1em;background:linear-gradient(#b13b32,#8a2722);color:#f7e7c0;font-family:'IM Fell Double Pica','Young Serif',serif;font-size:clamp(1.4rem,5vw,2.1rem);box-shadow:0 3px 0 #5e1915,0 8px 20px rgba(0,0,0,.35)}
-.xmas p{margin:.4em 0 0;color:#f3e6c4;font-family:'IM Fell Double Pica','Young Serif',serif;font-style:italic;font-size:1.05rem}
+.xmas .fw{position:relative;display:inline-block;padding:.08em .45em .18em;max-width:100%}
+.xmas .fw::before{content:"";position:absolute;inset:10% 5%;background:radial-gradient(closest-side,rgba(240,207,126,.16),transparent);opacity:0;animation:xmRise 2s ease-out 1.5s forwards;pointer-events:none}
+.xmas .fw-t{display:block;font-family:'Pinyon Script','IM Fell Double Pica',cursive;font-weight:400;font-size:clamp(2.5rem,9.5vw,4.2rem);line-height:1.15;white-space:nowrap;
+  background:linear-gradient(100deg,#c99a3e 0%,#f0cf7e 30%,#fff6d8 46%,#f0cf7e 60%,#c99a3e 100%);background-size:250% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-mask-image:linear-gradient(90deg,#000 40%,transparent 60%);mask-image:linear-gradient(90deg,#000 40%,transparent 60%);
+  -webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0;
+  animation:xmWrite 3.2s cubic-bezier(.45,.05,.35,1) .3s forwards,xmShimmer 5s ease-in-out 3.8s infinite}
+.xmas .line{display:block;height:1px;margin:2px auto 0;width:78%;background:linear-gradient(90deg,transparent,#c99a3e 20%,#f0cf7e 50%,#c99a3e 80%,transparent);transform:scaleX(0);animation:xmDraw 1.6s ease-out 2.6s forwards}
+.xmas .st{position:absolute;top:22%;font-size:1.1rem;color:#f0cf7e;opacity:0;animation:xmTwinkle 2.4s ease-in-out 3.2s infinite}
+.xmas .st.l{left:-.2em}.xmas .st.r{right:-.2em;animation-delay:4s}
+.xmas p{margin:.4em 0 0;color:#f3e6c4;font-family:'IM Fell Double Pica','Young Serif',serif;font-style:italic;font-size:1.05rem;opacity:0;transform:translateY(6px);animation:xmRise 1.2s ease-out 3.4s forwards}
+@keyframes xmWrite{to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes xmShimmer{0%{background-position:100% 0}50%{background-position:0 0}100%{background-position:100% 0}}
+@keyframes xmDraw{to{transform:scaleX(1)}}
+@keyframes xmTwinkle{0%,100%{opacity:0;transform:scale(.5) rotate(0)}40%{opacity:1;transform:scale(1.15) rotate(45deg)}70%{opacity:.7;transform:scale(1) rotate(72deg)}}
+@keyframes xmRise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.xmas .fw-t{animation:none;-webkit-mask-image:none;mask-image:none}.xmas .line{animation:none;transform:none}.xmas p,.xmas .fw::before{animation:none;opacity:1;transform:none}.xmas .st{animation:none;opacity:.8}}
 body.allDone::before{background:radial-gradient(ellipse 70% 45% at 50% 22%, rgba(255,226,150,.18), transparent 70%),repeating-linear-gradient(92deg, rgba(0,0,0,.08) 0 2px, transparent 2px 11px),linear-gradient(#24563f,#0f2c1f)!important}
 body.allDone footer{background:rgba(8,24,16,.7)}
 /* ---- Finale ---- */
@@ -637,7 +653,7 @@ body.allDone footer{background:rgba(8,24,16,.7)}
     </div>
   </div>
 
-  <div class="xmas" aria-live="polite"><span class="rib">Frohe Weihnachten!</span><p class="xm-de"></p><p class="xm-ua ua" lang="uk"></p></div>
+  <div class="xmas" aria-live="polite"><span class="fw"><span class="st l" aria-hidden="true">✦</span><span class="fw-t">Frohe Weihnachten</span><span class="st r" aria-hidden="true">✦</span><span class="line" aria-hidden="true"></span></span><p class="xm-de"></p><p class="xm-ua ua" lang="uk"></p></div>
   <article class="card">
     <svg class="orn tl" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 60V16Q5 5 16 5h44M11 50C11 27 27 11 50 11M18 30c0-8 4-12 12-12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="#c99a3e"/><path d="M30 18c3-5 8-6 11-3-4 0-6 2-7 5M18 30c-5 3-6 8-3 11 0-4 2-6 5-7" fill="#9c2f2a"/></svg><svg class="orn tr" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 60V16Q5 5 16 5h44M11 50C11 27 27 11 50 11M18 30c0-8 4-12 12-12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="#c99a3e"/><path d="M30 18c3-5 8-6 11-3-4 0-6 2-7 5M18 30c-5 3-6 8-3 11 0-4 2-6 5-7" fill="#9c2f2a"/></svg><svg class="orn bl" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 60V16Q5 5 16 5h44M11 50C11 27 27 11 50 11M18 30c0-8 4-12 12-12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="#c99a3e"/><path d="M30 18c3-5 8-6 11-3-4 0-6 2-7 5M18 30c-5 3-6 8-3 11 0-4 2-6 5-7" fill="#9c2f2a"/></svg><svg class="orn br" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 60V16Q5 5 16 5h44M11 50C11 27 27 11 50 11M18 30c0-8 4-12 12-12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="#c99a3e"/><path d="M30 18c3-5 8-6 11-3-4 0-6 2-7 5M18 30c-5 3-6 8-3 11 0-4 2-6 5-7" fill="#9c2f2a"/></svg>
   <header class="hero">
@@ -1267,16 +1283,6 @@ function openNowText(){
 }
 
 /* Wartezeit im neuen Tab, bis die Zahlungsseite bereit ist */
-const WAIT_PAGE=`<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light"><title>Hinter dem Türchen – оплата</title>
-<style>:root{color-scheme:only light}html,body{margin:0;height:100%}body{display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;font-family:Georgia,'Times New Roman',serif;color:#3b2a1a;
-background:radial-gradient(ellipse 70% 45% at 50% 30%,rgba(255,196,120,.18),transparent 70%),linear-gradient(#3b2718,#1d120a)}
-.c{position:relative;width:min(380px,100%);background:#efe0bc;border-radius:3px;padding:34px 22px 30px;text-align:center;box-shadow:0 0 0 1px #c9b386,0 24px 60px rgba(0,0,0,.55)}
-.c::before{content:"";position:absolute;inset:9px;border:2px solid #9c2f2a;outline:1px solid #c99a3e;outline-offset:3px;pointer-events:none}
-.s{display:block;font-size:2.6rem;color:#c99a3e;animation:sp 1.6s ease-in-out infinite}
-@keyframes sp{0%,100%{transform:rotate(0) scale(1);opacity:.6}50%{transform:rotate(72deg) scale(1.25);opacity:1}}
-h1{font-weight:400;font-size:1.35rem;color:#6e1f1b;margin:14px 0 8px}p{margin:0;font-size:1rem;line-height:1.5;color:#6e5a40}
-@media (prefers-reduced-motion:reduce){.s{animation:none}}</style></head>
-<body><div class="c"><span class="s">✦</span><h1>Готуємо сторінку оплати …</h1><p>За мить відкриється захищена сторінка WayForPay.</p></div></body></html>`;
 function paywall(d,msg,reEnter){
   const w=h(`<div class="paywall">
     ${d?'<div class="pw-star" aria-hidden="true">✦</div>':'<img class="pw-img" src="og-adventskalender.png" alt="Hinter dem Türchen – Adventskalender für Deutschlernende" width="1200" height="630">'}
@@ -1305,8 +1311,7 @@ function paywall(d,msg,reEnter){
   buyB.onclick=async()=>{
     const em=mail.value.trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){bm.className='pw-msg pw-bmsg';bm.textContent='Введи, будь ласка, свій e-mail – туди прийде код доступу.';mail.focus();return;}
-    let win=null;try{win=window.open('','_blank');}catch(e){}
-    if(win){try{win.document.open();win.document.write(WAIT_PAGE);win.document.close();}catch(e){}}
+    let win=null;try{win=window.open('pay.html','_blank');}catch(e){}
     buyB.disabled=true;buyB.textContent='Готуємо сторінку оплати …';bm.className='pw-msg pw-bmsg';bm.textContent='';
     try{const r=await api('buy',{deviceId:deviceId(),email:em});
       if(r.ok&&r.url){try{localStorage.setItem(PENDING_KEY,JSON.stringify({order:r.order,t:Date.now()}));}catch(e){}
