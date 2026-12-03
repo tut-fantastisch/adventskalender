@@ -585,6 +585,12 @@ body.allDone footer{background:rgba(8,24,16,.7)}
 .seek .pos{flex:1 1 auto;min-width:60px;accent-color:#e8c56f;height:24px}
 .seek .tm{flex:0 0 auto;font-size:.9rem;color:#c7cfdb;font-variant-numeric:tabular-nums}
 @media (max-width:430px){.seek .tm{display:none}}
+/* „Start“-Schild an Türchen 1 für neue Besucher */
+.door.start::after{content:"✦ Start";position:absolute;left:50%;top:-16px;transform:translateX(-50%);z-index:4;pointer-events:none;white-space:nowrap;
+ font-family:'IM Fell English SC','Young Serif',serif;font-size:1.1rem;line-height:1.3;padding:.08em .8em .12em;letter-spacing:.04em;
+ background:linear-gradient(#4f7155,#2f4734);color:#f7e7c0;border-radius:3px;box-shadow:0 0 0 1.5px #e8c56f,0 4px 10px rgba(20,40,25,.35)}
+.door.start:not(.open) .front{animation:glow 2.6s ease-in-out infinite}
+@media (max-width:430px){.door.start::after{font-size:1rem;top:-14px}}
 /* ---- Vollversion: Zugang, Laden ---- */
 .pw-wait{margin:14px auto 4px;max-width:26em;padding:14px 16px;border:1.5px dashed var(--gold);border-radius:3px;background:#fbf3de}
 .pw-wait .ld-star{display:block;font-size:1.8rem;color:var(--gold);animation:ldspin 1.6s ease-in-out infinite}
@@ -841,16 +847,18 @@ function quiz(qs,onDone,title){
 }
 function builder(tokens,onDone,o={}){
   const w=h(`<div class="builder ${o.steps?'steps':''}">${o.title?`<h3 class="part">${o.title}</h3>`:''}<div class="slot" data-ph="${o.ph||'Tippe die Teile in der richtigen Reihenfolge an …'}"></div><div class="pool"></div><div class="row"><button class="btn ghost rs" type="button">↺ Neu</button><button class="btn ck" type="button">Prüfen</button></div><p class="fb"></p></div>`);
-  const slot=$('.slot',w),pool=$('.pool',w),fb=$('.fb',w);let solved=false;
+  const slot=$('.slot',w),pool=$('.pool',w),fb=$('.fb',w),ckB=$('.ck',w),rsB=$('.rs',w);let solved=false,doneCalled=false;
   function mk(t,i){const b=h(`<button type="button" class="tile${o.verbs&&o.verbs.includes(i)?' v':''}">${t}${o.ua&&o.ua[i]?`<span class="tua" lang="uk">${o.ua[i]}</span>`:''}</button>`);b.dataset.i=i;
     b.onclick=()=>{if(solved)return;(b.parentNode===pool?slot:pool).append(b);fb.textContent='';};return b;}
   function reset(){slot.innerHTML='';pool.innerHTML='';let ord=shuffle(tokens.map((_,i)=>i));if(ord.every((v,i)=>v===i))ord.reverse();ord.forEach(i=>pool.append(mk(tokens[i],i)));fb.textContent='';fb.className='fb';}
-  $('.rs',w).onclick=()=>{if(!solved)reset();};
-  $('.ck',w).onclick=()=>{
+  rsB.onclick=()=>{if(solved){solved=false;w.classList.remove('solved');ckB.disabled=false;ckB.textContent='Prüfen';rsB.textContent='↺ Neu';}reset();};
+  ckB.onclick=()=>{
     if(solved)return;
     const got=$$('.tile',slot).map(b=>tokens[b.dataset.i]);
     if(got.length<tokens.length){fb.className='fb';fb.textContent='Es fehlen noch Teile.';return;}
-    if(got.join('|')===tokens.join('|')){solved=true;w.classList.add('solved');fb.className='fb good';fb.innerHTML='✦ '+(o.ok||'Genau so!');sfx('right');onDone&&onDone();}
+    if(got.join('|')===tokens.join('|')){solved=true;w.classList.add('solved');fb.className='fb good';fb.innerHTML='✦ '+(o.ok||'Genau so!');sfx('right');
+      ckB.disabled=true;ckB.textContent='✓ Richtig';rsB.textContent='↺ Nochmal üben';
+      if(!doneCalled){doneCalled=true;onDone&&onDone();}}
     else{sfx('wrong');slot.classList.add('shake');setTimeout(()=>slot.classList.remove('shake'),400);fb.className='fb';fb.innerHTML=o.hint||'Fast! Schau noch einmal genau hin.';}
   };
   reset();return w;
@@ -1186,7 +1194,7 @@ function buildGrid(){
 }
 function refreshDoors(){
   $$('.door').forEach(b=>{const d=+b.dataset.d,u=unlocked(d);
-    b.classList.toggle('locked',!u);b.classList.toggle('open',u&&!!ST.opened[d]);b.classList.toggle('today',isToday(d)&&u);
+    b.classList.toggle('locked',!u);b.classList.toggle('open',u&&!!ST.opened[d]);b.classList.toggle('today',isToday(d)&&u);b.classList.toggle('start',d===1&&u&&!ST.opened[1]&&!isToday(1));
     $('.ok',b).hidden=!ST.done[d];
     b.setAttribute('aria-label',`Türchen ${d}`+(!u?' – noch verschlossen':ST.done[d]?' – gelöst':ST.opened[d]?' – geöffnet':''));});
   const n=Object.keys(ST.done).length,st=$('#status'),nw=now();
