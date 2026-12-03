@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#24170e">
+<title>Hinter dem Türchen – оплата</title>
+<link rel="icon" type="image/png" href="favicon-32.png">
+<style>
+:root{color-scheme:only light}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;
+  font-family:Georgia,'Times New Roman',serif;color:#3b2a1a;
+  background:#24170e;
+  background:radial-gradient(ellipse 70% 45% at 50% 30%,rgba(255,196,120,.18),transparent 70%),linear-gradient(#3b2718,#1d120a)}
+.c{position:relative;width:min(400px,100%);background:#efe0bc;border-radius:3px;padding:40px 26px 34px;text-align:center;
+  box-shadow:0 0 0 1px #c9b386,0 24px 60px rgba(0,0,0,.55)}
+.c::before{content:"";position:absolute;inset:9px;border:2px solid #9c2f2a;outline:1px solid #c99a3e;outline-offset:3px;pointer-events:none}
+.s{display:block;font-size:3rem;line-height:1;color:#c99a3e;animation:sp 1.6s ease-in-out infinite}
+@keyframes sp{0%,100%{transform:rotate(0) scale(1);opacity:.6}50%{transform:rotate(72deg) scale(1.25);opacity:1}}
+h1{font-weight:400;font-size:1.5rem;color:#6e1f1b;margin:18px 0 10px}
+p{margin:0;font-size:1.05rem;line-height:1.5;color:#6e5a40}
+.late{display:none;margin-top:18px;font-size:1rem}
+.late a{color:#9c2f2a}
+@media (prefers-reduced-motion:reduce){.s{animation:none}}
+</style>
+</head>
+<body>
+  <main class="c">
+    <span class="s" aria-hidden="true">✦</span>
+    <h1>Готуємо сторінку оплати …</h1>
+    <p>За мить відкриється захищена сторінка WayForPay.</p>
+    <p class="late" id="late">Щось затримується. Закрий цю вкладку й спробуй ще раз у <a href="./">календарі</a>.</p>
+  </main>
+<script>
+/* Falls nach 25 s noch keine Weiterleitung kam (z. B. Seite direkt geöffnet) → Hinweis zeigen */
+setTimeout(function(){var l=document.getElementById('late');if(l)l.style.display='block';},25000);
+</script>
+</body>
+</html>
