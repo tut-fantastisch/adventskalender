@@ -575,6 +575,8 @@ body.allDone footer{background:rgba(8,24,16,.7)}
 .a2hs{display:none;max-width:30em;margin:10px auto 0;text-align:center;font-size:.9rem;color:var(--muted)}
 @media (max-width:760px){.a2hs{display:block}}
 .fv-btn{font-family:'IM Fell English SC',serif;font-size:1rem;letter-spacing:.03em;color:#f7e7c0;background:linear-gradient(#3f5a43,#2f4734);border:0;border-radius:2px;padding:.5em 1.1em;cursor:pointer;box-shadow:0 0 0 2px var(--gold),0 3px 0 #1f3324}
+.farewell{display:block}.farewell .fw-ua{display:block;margin-top:.6em;font-size:1.05rem}.farewell .fw-ua a{color:var(--red2)}.farewell .fw-n{display:block;margin-top:.5em}
+body.winter .fv-btn,body.winter .howto-btn{display:none}
 .fv-btn.on{background:transparent;color:var(--ok);box-shadow:inset 0 0 0 1.5px rgba(63,107,74,.5);cursor:default}
 /* „heute“-Schild: lila, größer, bleibt auch nach dem Öffnen */
 .door.today::after,.door.today:not(.open)::after{content:"heute";position:absolute;left:50%;top:-16px;transform:translateX(-50%);z-index:4;pointer-events:none;white-space:nowrap;
@@ -710,7 +712,8 @@ body.allDone footer{background:rgba(8,24,16,.7)}
 
 <script src="config.js"></script>
 <script>
-/* ============ Verbindung zum Google-Skript ============ */
+/* ============ Verbindung zum Google-Skript ============
+   Die Web-App-URL steht in config.js (neben dieser Datei). */
 const API_URL = (window.DTFH_CONFIG && window.DTFH_CONFIG.apiUrl) || '';
 const PRICE_LABEL = (window.DTFH_CONFIG && window.DTFH_CONFIG.priceLabel) || '2,99 €';
 
@@ -761,13 +764,15 @@ function burst(x,y,n=16){
 
 /* ============ Dates ============ */
 const PREVIEW=()=>location.hash==='#vorschau';
-function simDay(){const m=location.hash.match(/^#tag-(\d{1,2})$/);if(m){const n=+m[1];if(n>=1&&n<=31)return n;}if(location.hash==='#tag-0')return 0;return null;}
+function simDay(){const m=location.hash.match(/^#tag-(\d{1,2})$/);if(m){const n=+m[1];if(n>=1&&n<=31)return n;}if(location.hash==='#tag-0')return 0;if(location.hash==='#winter')return 99;return null;}
 const TESTMODE=()=>PREVIEW()||simDay()!==null;
-function now(){const sd=simDay(),r=new Date();if(sd===null)return r;if(sd===0)return new Date(r.getFullYear(),10,20,12);return new Date((r.getMonth()===0&&r.getDate()<=13)?r.getFullYear()-1:r.getFullYear(),11,sd,12);}
+function now(){const sd=simDay(),r=new Date();if(sd===null)return r;if(sd===0)return new Date(r.getFullYear(),10,20,12);if(sd===99)return new Date(r.getMonth()>=10?r.getFullYear()+1:r.getFullYear(),1,1,12);return new Date((r.getMonth()===0&&r.getDate()<=13)?r.getFullYear()-1:r.getFullYear(),11,sd,12);}
 function openDate(d){const n=now();const y=(n.getMonth()===0&&n.getDate()<=13)?n.getFullYear()-1:n.getFullYear();return new Date(y,11,d);}
 function unlocked(d){return PREVIEW()||now()>=openDate(d);}
 function nightsUntil(d){const n=now();const t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());return Math.round((openDate(d)-t0)/864e5);}
 function schlafen(k){return k===1?'Noch einmal schlafen!':`Noch ${k} Mal schlafen!`;}
+/* Nach der Saison (14. Januar – Ende Oktober): Abschied statt Kauf */
+function winter(){if(PREVIEW())return false;const n=now(),m=n.getMonth();return (m===0&&n.getDate()>13)||(m>=1&&m<=9);}
 function isToday(d){const n=now();return n.getMonth()===11&&n.getDate()===d;}
 
 /* ============ Icons ============ */
@@ -905,7 +910,9 @@ function trueFalse(items,onDone){
 let currentSpeech=null;
 function stopSpeech(){try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}if(currentSpeech)currentSpeech();}
 function germanVoice(){try{const v=speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang));return v.find(v=>/google|anna|helena|katja|marlene|vicki/i.test(v.name))||v[0]||null;}catch(e){return null;}}
-/* Fehlt eine Datei, liest automatisch die Gerätestimme vor. */
+/* Audio: eigene Aufnahmen liegen im Ordner "audio" neben dieser HTML-Datei,
+   benannt nach dem Türchen: audio/tuer-03.mp3, audio/tuer-10.mp3, audio/tuer-17.mp3, audio/tuer-24.mp3.
+   Fehlt eine Datei, liest automatisch die Gerätestimme vor. */
 const AUDIO_DIR='audio/';
 const AUDIO_INTRO=1.0, AUDIO_OUTRO=2.5; /* Musik vor/nach der Stimme (Sekunden) */
 const audioFile=d=>`${AUDIO_DIR}tuer-${String(d).padStart(2,'0')}.mp3`;
@@ -1213,22 +1220,30 @@ function refreshDoors(){
   const n=Object.keys(ST.done).length,st=$('#status'),nw=now();
   let line;
   if(PREVIEW())line=`Vorschau: Alle Türchen sind offen.`;
+  else if(winter())line=null;
   else if(!unlocked(1)){const k=nightsUntil(1);line=k>40?'❄ Der Kalender hält Winterschlaf. Am 1. Dezember öffnet sich das erste Türchen wieder.':`${schlafen(k)} Am 1. Dezember öffnet sich das erste Türchen.`;}
   else if(nw.getMonth()===11&&nw.getDate()<=24)line=`Heute ist der ${nw.getDate()}. Dezember – Türchen ${nw.getDate()} wartet auf dich.`;
   else line='Alle Türchen sind offen – bis zum 13. Januar. Frohe Weihnachten!';
-  st.innerHTML=`${line}<br><b>${n}</b> von 24 Sternen leuchten.`;
+  st.innerHTML=line!==null?`${line}<br><b>${n}</b> von 24 Sternen leuchten.`:FAREWELL(n);
+  document.body.classList.toggle('winter',winter());
   litSky($('#sky svg'));litVillage();document.body.classList.toggle('allDone',n>=24);document.body.classList.toggle('xmasOn',!!ST.done[24]);
-  {const left=24-n;$('.xmas .xm-de').textContent=left<=0?'Alle 24 Türchen geschafft – dein Himmel leuchtet. ✦':`Dein Weihnachtsstern leuchtet! ${left===1?'Ein Türchen wartet':'Noch '+left+' Türchen warten'} bis zum 13. Januar auf dich. ✦`;
-   $('.xmas .xm-ua').textContent=left<=0?'Усі 24 віконця пройдено – твоє небо сяє. Веселого Різдва!':`Твоя різдвяна зірка сяє! ${left===1?'Ще одне віконце чекає':'Ще '+left+' '+uaWindows(left)+' чекають'} на тебе до 13 січня.`;}
+  {const left=24-n,W=winter()&&left>0;$('.xmas .xm-de').textContent=W?'Dein Weihnachtsstern leuchtet weiter. Bis zum nächsten Advent! ✦':left<=0?'Alle 24 Türchen geschafft – dein Himmel leuchtet. ✦':`Dein Weihnachtsstern leuchtet! ${left===1?'Ein Türchen wartet':'Noch '+left+' Türchen warten'} bis zum 13. Januar auf dich. ✦`;
+   $('.xmas .xm-ua').textContent=W?'Твоя різдвяна зірка сяє й далі. До наступного адвенту! ✦':left<=0?'Усі 24 віконця пройдено – твоє небо сяє. Веселого Різдва!':`Твоя різдвяна зірка сяє! ${left===1?'Ще одне віконце чекає':'Ще '+left+' '+uaWindows(left)+' чекають'} на тебе до 13 січня.`;}
   document.body.classList.toggle('testmode',TESTMODE());refreshFullBtn();
-  const sel=$('#tbDay');if(sel)sel.value=PREVIEW()?'vorschau':(simDay()!==null?'tag-'+simDay():'vorschau');
+  const sel=$('#tbDay');if(sel)sel.value=PREVIEW()?'vorschau':(simDay()===99?'winter':simDay()!==null?'tag-'+simDay():'vorschau');
 }
 function clickDoor(d,b){
+  if(winter()){sfx('lock');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');toast('❄ Der Kalender hält Winterschlaf – bis zum nächsten Advent! · Календар спить до наступного грудня.');return;}
   if(!unlocked(d)){sfx('lock');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');toast(`${schlafen(nightsUntil(d))} Türchen ${d} öffnet sich am ${d}. Dezember. 🌙`+(ST.ua?` · Віконце ${d} відкриється ${d} грудня.`:'')+(d>3&&!ST.code?' Повний доступ – кнопка під зірками ✦':''));return;}
   if(!ST.opened[d]){ST.opened[d]=1;save();b.classList.add('open');sfx('open');const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,20);setTimeout(()=>openModal(d),750);}
   else openModal(d);
 }
 
+
+/* Abschied nach der Saison */
+function FAREWELL(n){return `<span class="farewell"><span class="fw-de">❄ Die Adventszeit ist vorbei – danke, dass du dabei warst!<br>Im nächsten Dezember öffnet sich ein neuer Kalender.</span>
+<span class="fw-ua" lang="uk">Сезон 2026/27 завершено. Дякую, що ти була/був з нами! Слідкуй за <a href="https://www.threads.com/@tut_fantastisch" target="_blank" rel="noopener">@tut_fantastisch</a> – наступного грудня на тебе чекатиме новий календар ✦</span>
+<span class="fw-n">${n?`Dein Himmel: <b>${n}</b> von 24 Sternen leuchten.`:''}</span></span>`;}
 
 /* ============ Vollversion (Türchen 4–24) ============ */
 const PENDING_KEY='dtfh-pending',DEVICE_KEY='dtfh-device',DOOR_CACHE='dtfh-door-v2-';
@@ -1317,6 +1332,7 @@ function paywall(d,msg,reEnter){
           buyB.replaceWith(box);claimTries=0;setTimeout(claimPending,8000);return;}
         location.href=r.url;return;}
       if(win)try{win.close();}catch(e){}
+      if(r.error==='already_paid'){bm.className='pw-msg pw-bmsg good';bm.textContent='✦ З цим e-mail доступ уже оплачено – платити вдруге не треба. Ми ще раз надіслали твій код на '+em+'. Натисни кнопку в листі або введи код нижче.';const dt=$('.pw-code',w);if(dt){dt.open=true;setTimeout(()=>inp.focus({preventScroll:true}),50);}buyB.disabled=false;buyB.textContent='✦ Отримати доступ';return;}
       bm.textContent=r.error==='email'?'Перевір, будь ласка, e-mail – здається, у ньому помилка.':r.error==='season_over'?'Сезон уже завершився.':r.error==='too_many'?'Забагато спроб. Спробуй трохи пізніше.':'Не вдалося створити оплату. Спробуй ще раз.';
     }catch(e){if(win)try{win.close();}catch(x){}bm.textContent=e.message==='not_configured'?'Повна версія ще не підключена.':'Немає з’єднання із сервером. Спробуй ще раз.';}
     buyB.disabled=false;buyB.textContent='✦ Отримати доступ';};
@@ -1472,7 +1488,9 @@ $('#footReset').onclick=e=>resetProgress(e.currentTarget,'Скинути про�
 $('#tbReset').onclick=e=>resetProgress(e.currentTarget,'↺ Fortschritt zurücksetzen');
 (function(){const sel=$('#tbDay');
   sel.append(h('<option value="vorschau">alle Türchen offen</option>'),h('<option value="tag-0">20. November (vor dem Start)</option>'));
+  
   for(let d=1;d<=26;d++)sel.append(h(`<option value="tag-${d}">${d}. Dezember</option>`));
+  sel.append(h('<option value="winter">ab 14. Januar (Abschied)</option>'));
   sel.onchange=()=>{location.hash=sel.value;};
   $('#tbExit').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);refreshDoors();};
 })();
@@ -1518,7 +1536,7 @@ window.addEventListener('hashchange',refreshDoors);
 $('#sky').innerHTML=skySvg();
 applyToggles();buildGrid();claimPending();
 $('#howBtn').onclick=openHowTo;
-if(location.hash==='#zugang')setTimeout(openAccess,400);
+if(location.hash==='#zugang'&&!winter())setTimeout(openAccess,400);
 (function(){const m=location.hash.match(/^#code=([A-Za-z0-9-]{8,20})$/);if(!m)return;
   history.replaceState(null,'',location.pathname+location.search);
   const code=m[1].toUpperCase();if(ST.code===code)return;
