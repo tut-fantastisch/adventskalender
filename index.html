@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
 <title>Hinter dem Türchen – Adventskalender für Deutschlernende</title>
-<meta name="description" content="24 kleine Deutsch-Aufgaben für jeden Tag im Advent – je 5–10 Minuten: Hörgeschichten, Mini-Comics, Rätsel und Weihnachtsfakten für Deutschlernende (Niveau A2–B1). Türchen 1–3 kostenlos.">
+<meta name="description" content="24 kleine Deutsch-Aufgaben für jeden Tag im Advent – je 2–7 Minuten: Hörgeschichten, Mini-Comics, Rätsel und Weihnachtsfakten für Deutschlernende (Niveau A2–B1). Türchen 1–3 kostenlos.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="Hinter dem Türchen – ein magischer Adventskalender für Deutschlernende">
-<meta property="og:description" content="24 kleine Deutsch-Aufgaben für jeden Tag im Advent – je 5–10 Minuten: Hörgeschichten, Mini-Comics, Rätsel. Niveau A2–B1. Türchen 1–3 kostenlos.">
+<meta property="og:description" content="24 kleine Deutsch-Aufgaben für jeden Tag im Advent – je 2–7 Minuten: Hörgeschichten, Mini-Comics, Rätsel. Niveau A2–B1. Türchen 1–3 kostenlos.">
 <meta property="og:url" content="https://tut-fantastisch.github.io/adventskalender/">
 <meta property="og:image" content="https://tut-fantastisch.github.io/adventskalender/og-adventskalender.png">
 <meta property="og:image:width" content="1200">
@@ -226,6 +226,8 @@ h3.part{font-family:'Young Serif',serif;font-weight:400;font-size:1.2rem;margin:
 .made{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .made span{background:#24402f;color:var(--paper);border-radius:3px;padding:.25em .7em;font-size:.95rem;animation:pop .4s}
 .made span u{text-decoration:none;color:var(--gold2);font-weight:600}
+.made span .glua{color:#cfe0ef;padding:0;background:none;animation:none;border-radius:0}
+.fact a{color:var(--red2);text-underline-offset:3px}
 
 /* True/false */
 .tf{margin:12px 0;padding:12px 14px;background:#fbf6ea;border-radius:3px;border:1px solid rgba(43,33,26,.12)}
@@ -253,6 +255,54 @@ h3.part{font-family:'Young Serif',serif;font-weight:400;font-size:1.2rem;margin:
 .flame{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);transition:transform .5s}
 .flame.on{transform:scale(1);animation:flick .5s ease-in-out infinite alternate}
 .envelope{cursor:pointer}
+.envelope:not(.open){transform-origin:50% 80%;animation:envNudge 2.6s ease-in-out .8s infinite}
+@keyframes envNudge{0%,62%,100%{transform:none}68%{transform:rotate(-3deg) scale(1.03)}74%{transform:rotate(3deg) scale(1.03)}80%{transform:rotate(-2deg)}86%{transform:rotate(1deg)}}
+.made.fx-on span[data-fx]{cursor:pointer;box-shadow:0 0 0 1px rgba(240,207,126,.5);transition:transform .15s}
+.made.fx-on span[data-fx]:hover{transform:translateY(-2px)}
+.made.fx-on span[data-fx]:active{transform:scale(.96)}
+.fx-hint{text-align:center;font-style:italic;color:var(--red2);margin:10px 0 0;font-size:1rem;animation:pop .5s}
+.wfx{position:fixed;inset:0;z-index:96;pointer-events:none;overflow:hidden}
+.wfx .c{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%)}
+/* Sternschnuppe */
+.wfx.night{background:radial-gradient(ellipse at 50% 35%,rgba(22,34,66,.88),rgba(8,12,26,.94));animation:fxShowBg 3.8s ease forwards}
+.wfx.night::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 20%,#fff 50%,transparent),radial-gradient(1px 1px at 30% 60%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 70% 30%,#fff 50%,transparent),radial-gradient(1px 1px at 85% 70%,#fff 50%,transparent),radial-gradient(1px 1px at 50% 15%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 20% 80%,#fff 50%,transparent),radial-gradient(1px 1px at 60% 85%,#fff 50%,transparent),radial-gradient(1px 1px at 92% 12%,#fff 50%,transparent);opacity:.8}
+.wfx .shoot{position:absolute;top:14%;left:105%;width:min(46vw,260px);height:3px;border-radius:3px;
+  background:linear-gradient(90deg,#fff8dc,rgba(240,207,126,.6) 30%,transparent);transform:rotate(-24deg);transform-origin:0 50%;
+  filter:drop-shadow(0 0 6px #fff3c4);animation:wfxShoot 1.8s cubic-bezier(.3,.1,.4,1) .35s forwards;opacity:0}
+.wfx .shoot::before{content:"✦";position:absolute;left:-14px;top:50%;transform:translateY(-52%);color:#fffbe8;font-size:26px;text-shadow:0 0 12px #fff3c4,0 0 24px #f0cf7e}
+@keyframes wfxShoot{0%{left:105%;top:8%;opacity:0}10%{opacity:1}80%{opacity:1}100%{left:-60%;top:64%;opacity:0}}
+.wfx .wish{position:absolute;left:50%;top:70%;transform:translateX(-50%);font-family:'Pinyon Script','IM Fell Double Pica',serif;font-size:2.2rem;color:#f0cf7e;text-shadow:0 2px 10px rgba(0,0,0,.6);opacity:0;animation:fxFade 2.6s ease .9s forwards;white-space:nowrap}
+@keyframes fxFade{0%{opacity:0;transform:translate(-50%,8px)}25%,70%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+/* big pop object */
+.wfx .big{font-size:min(34vw,9rem);line-height:1;animation:fxPop 2.4s cubic-bezier(.3,1.4,.5,1) forwards;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
+@keyframes fxPop{0%{transform:scale(0) rotate(-10deg);opacity:0}18%{transform:scale(1.08) rotate(3deg);opacity:1}28%{transform:scale(1) rotate(0)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.9) translateY(-14px)}}
+/* heart beat */
+.wfx svg.heart{width:min(44vw,190px);animation:fxBeat 2.6s ease forwards;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
+@keyframes fxBeat{0%{transform:scale(0);opacity:0}14%{transform:scale(1);opacity:1}24%{transform:scale(1.14)}32%{transform:scale(1)}42%{transform:scale(1.14)}50%{transform:scale(1)}82%{opacity:1}100%{opacity:0;transform:scale(.92)}}
+/* wreath candles */
+.wfx svg.wreath{width:min(62vw,260px);animation:fxShow 3.4s ease forwards;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
+.wfx svg.wreath .fl{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:flOn .4s ease forwards,flick .45s ease-in-out infinite alternate}
+@keyframes flOn{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+@keyframes fxShow{0%{opacity:0;transform:scale(.7)}12%{opacity:1;transform:scale(1)}84%{opacity:1}100%{opacity:0}}
+/* candle light */
+.wfx.warm{background:radial-gradient(circle at 50% 42%,rgba(255,190,90,.38),rgba(255,150,40,.12) 35%,transparent 65%);animation:fxShowBg 3s ease forwards}
+@keyframes fxShowBg{0%{opacity:0}15%,80%{opacity:1}100%{opacity:0}}
+.wfx svg.candle{width:min(30vw,120px);filter:drop-shadow(0 0 30px rgba(255,200,110,.8))}
+.wfx svg.candle .fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick .35s ease-in-out infinite alternate}
+/* market garland */
+.wfx .garland{position:absolute;left:0;right:0;top:9%;height:90px}
+.wfx .garland i{position:absolute;width:14px;height:18px;border-radius:50% 50% 45% 45%;opacity:.25;animation:wfxBulb .5s ease forwards,wfxBlink 1s ease-in-out infinite alternate}
+@keyframes wfxBulb{to{opacity:1}}
+@keyframes wfxBlink{from{filter:brightness(1)}to{filter:brightness(1.6) drop-shadow(0 0 8px currentColor)}}
+.wfx .stalls{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:flex;gap:.2em;font-size:min(16vw,4.2rem)}
+.wfx .stalls span{opacity:0;animation:fxRise 2.8s ease forwards}
+@keyframes fxRise{0%{opacity:0;transform:translateY(24px)}20%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.wfx *{animation-duration:.01s!important;animation-iteration-count:1!important}}
+.tap-hint{text-align:center;margin:-2px 0 8px;font-size:1rem;color:var(--red2);transition:opacity .4s}
+.tap-hint .hand{display:inline-block;font-size:1.5rem;animation:tapBob 1.3s ease-in-out infinite}
+@keyframes tapBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.tap-hint.gone{opacity:0;pointer-events:none;height:0;margin:0;overflow:hidden}
+@media (prefers-reduced-motion:reduce){.envelope:not(.open),.tap-hint .hand{animation:none}}
 .flap{transform-box:fill-box;transform-origin:50% 0;transition:transform .8s}
 .envelope.open .flap{transform:scaleY(-1)}
 .letter{max-height:0;overflow:hidden;transition:max-height 1.2s ease;background:#fffaf0;border:1px solid rgba(43,33,26,.15);border-radius:3px;box-shadow:3px 3px 0 rgba(214,165,72,.3)}
@@ -890,7 +940,8 @@ function matcher(pairs,onDone,o={}){
   shuffle(pairs.map((_,i)=>i)).forEach(i=>{const b=h(`<button type="button" class="mitem">${pairs[i][1]}</button>`);b.dataset.i=i;
     b.onclick=()=>{if(b.classList.contains('done'))return;if(!sel){fb.textContent=o.first||'Wähle zuerst links etwas aus.';return;}
       if(sel.dataset.i===b.dataset.i){sel.classList.remove('sel');sel.classList.add('done');b.classList.add('done');sfx('right');fb.textContent='';
-        if(pairs[i][2])made.append(h(`<span>${pairs[i][2]}</span>`));sel=null;count++;if(count===pairs.length&&onDone)onDone();}
+        if(pairs[i][2]){const ch=h(`<span>${pairs[i][2]}</span>`);if(o.fx&&o.fx[i])ch.dataset.fx=o.fx[i];made.append(ch);}sel=null;count++;
+        if(count===pairs.length){if(o.fx){made.classList.add('fx-on');$$('span[data-fx]',made).forEach(c=>{c.setAttribute('role','button');c.tabIndex=0;c.onclick=()=>wordFx(c.dataset.fx,c);c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();wordFx(c.dataset.fx,c);}};});made.after(h('<p class="fx-hint">✨ Tippe auf ein Wort – und schau, was passiert!</p>'));}if(onDone)onDone();}}
       else{sfx('wrong');b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);fb.textContent='Passt nicht ganz – probier ein anderes.';}};
     R.append(b);});
   return w;
@@ -1098,9 +1149,11 @@ const DAYS=[
    <g ${STROKE}><rect x="10" y="30" width="220" height="110" fill="#efcfc2"/><path d="M10 140l90-62M230 140l-90-62" fill="none"/>
    <path class="flap" d="M10 30l110 70 110-70z" fill="#e6b9a9"/><circle cx="120" cy="96" r="13" fill="#a8322a"/></g>
    <path d="M114 96h12M120 90v12" stroke="#f0cf7e" stroke-width="2.5" stroke-linecap="round"/></svg>
-  <div class="letter"><div class="hand">Hallo, du! 🤗<br><br>Ich bin Krümel, der Adventswichtel. Ich wohne hinter dem ersten Türchen 🚪, aber ich besuche auch die anderen 23.<br><br>Ab heute öffnest du jeden Tag ein Türchen. Dahinter wartet immer etwas Neues: eine Geschichte zum Hören, ein kleiner Comic, ein Quiz oder ein Stück deutsche Weihnacht ❄.<br><br>Aber psst: Jedes Türchen öffnet sich erst an seinem Tag. Ich bin nämlich ein sehr pünktlicher Wichtel :)<br><br>Für jede gelöste Aufgabe leuchtet ein Stern 🌟 an deinem Himmel. Am 24. Dezember ist dein Himmel dann ganz hell.<br><br>Bist du bereit? Ich schon!<br>Dein Krümel</div></div><div class="after"></div></div>`);
+  <p class="tap-hint" aria-hidden="true"><span class="hand">👆</span> <b>Tippe auf den Umschlag</b><span class="glua" lang="uk"> (натисни на конверт)</span></p>
+  <div class="letter"><div class="hand">Hallo, du :)<br><br>Ich bin Krümel, der Adventswichtel 🧙🏻. Ich wohne hinter dem ersten Türchen, aber ich besuche auch die anderen 23.<br><br>🪄 Ab heute öffnest du jeden Tag ein Türchen. Dahinter wartet immer etwas Neues: eine Geschichte zum Hören, ein kleiner Comic, ein Quiz oder ein Stück deutsche Weihnacht.<br><br>Aber psst: Jedes Türchen öffnet sich erst an seinem Tag. Ich bin nämlich ein sehr pünktlicher Wichtel :)<br><br>💫 Für jede gelöste Aufgabe leuchtet ein Stern an deinem Himmel. Am 24. Dezember ist dein Himmel dann ganz hell.<br><br>Bist du bereit? Ich schon!<br>Dein Krümel</div></div><div class="after"></div></div>`);
   const env=$('.envelope',w),let_=$('.letter',w);
-  const open=()=>{if(env.classList.contains('open'))return;env.classList.add('open');sfx('open');setTimeout(()=>{let_.classList.add('open');
+  let first=true;
+  const open=()=>{if(env.classList.contains('open')){env.classList.remove('open');let_.classList.remove('open');sfx('open');return;}env.classList.add('open');if(!first){setTimeout(()=>let_.classList.add('open'),500);sfx('open');return;}first=false;{const th=$('.tap-hint',w);if(th)th.classList.add('gone');}env.setAttribute('aria-label','Umschlag schließen oder öffnen');sfx('open');setTimeout(()=>{let_.classList.add('open');
     $('.after',w).append(fact('🎁 Wusstest du?','<p style="margin:0">Ein <b>Wichtel</b> ist ein kleines <span class="gl">Fabelwesen<span class="glua" lang="uk"> (казкова істота)</span></span>. In der Adventszeit spielen viele Familien, Klassen und Büros <b>„Wichteln“</b>: Jede Person zieht <span class="gl">heimlich<span class="glua" lang="uk"> (таємно)</span></span> einen Namen und macht dieser Person ein kleines Geschenk.</p>'),
      quiz([{q:'Was passiert, wenn du eine Aufgabe löst?',o:['Ein Stern leuchtet an deinem Himmel.','Krümel bekommt ein Plätzchen.','Ein neues Türchen öffnet sich sofort.'],a:0},
            {q:'Was macht man beim Wichteln?',o:['Man schenkt einer Person heimlich eine Kleinigkeit.','Man backt zusammen Plätzchen.','Man singt vor der Tür.'],a:0,ex:'Und niemand verrät, wer wen gezogen hat!'}],done));},500);};
@@ -1111,7 +1164,7 @@ const DAYS=[
  render(done){
   const W=[['Kerze','die','Viele Nomen auf -e sind feminin.','🕯️'],['Stern','der','','⭐'],['Geschenk','das','Viele Nomen mit Ge- sind neutral.','🎁'],['Tannenbaum','der','Das Grundwort entscheidet: der Baum.','🎄'],
    ['Schneeflocke','die','Das Grundwort entscheidet: die Flocke.','❄️'],['Plätzchen','das','Nomen mit dem Suffix -chen sind immer neutral.','🍪'],['Kranz','der','','🌿'],['Glocke','die','Viele Nomen auf -e sind feminin.','🔔'],
-   ['Lebkuchen','der','Das Grundwort entscheidet: der Kuchen.','🤎🎄'],['Lied','das','','🎶'],['Mütze','die','Viele Nomen auf -e sind feminin.','🧶'],['Rentier','das','Das Grundwort entscheidet: das Tier.','🦌']];
+   ['Lebkuchen','der','Das Grundwort entscheidet: der Kuchen.','🍯'],['Lied','das','','🎶'],['Mütze','die','Viele Nomen auf -e sind feminin.','🧶'],['Rentier','das','Das Grundwort entscheidet: das Tier.','🦌']];
   const w=h(`<div class="sorter"><p>Zwölf Wörter aus dem Advent. Welcher Artikel passt?</p><div class="stage"><div class="wcard"></div></div>
    <div class="arts"><button type="button" class="art der" data-a="der">der</button><button type="button" class="art die" data-a="die">die</button><button type="button" class="art das" data-a="das">das</button></div>
    <p class="fb"></p><div class="baskets"><div data-a="der"><b>der</b><ul></ul></div><div data-a="die"><b>die</b><ul></ul></div><div data-a="das"><b>das</b><ul></ul></div></div></div>`);
@@ -1246,7 +1299,7 @@ function FAREWELL(n){return `<span class="farewell"><span class="fw-de">❄ Die 
 <span class="fw-n">${n?`Dein Himmel: <b>${n}</b> von 24 Sternen leuchten.`:''}</span></span>`;}
 
 /* ============ Vollversion (Türchen 4–24) ============ */
-const PENDING_KEY='dtfh-pending',DEVICE_KEY='dtfh-device',DOOR_CACHE='dtfh-door-v2-';
+const PENDING_KEY='dtfh-pending',DEVICE_KEY='dtfh-device',DOOR_CACHE='dtfh-door-v3-';
 function deviceId(){let id=null;try{id=localStorage.getItem(DEVICE_KEY);}catch(e){}
   if(!id){id=((window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2))).replace(/[^A-Za-z0-9-]/g,'');try{localStorage.setItem(DEVICE_KEY,id);}catch(e){}}
   return id;}
@@ -1268,7 +1321,15 @@ function loadPaid(d,body,doneFn){
     try{body.append(D.render(doneFn));}catch(e){console.error(e);body.append(h('<p>Hoppla, hier ist etwas schiefgelaufen. Bitte lade die Seite neu.</p>'));}
     return true;};
   if(!ST.code){body.append(paywall(d));return;}
-  const c=cachedDoor(d);if(c&&show(c))return;
+  const c=cachedDoor(d);
+  if(c&&show(c)){
+    /* still check quietly in the background: a corrected door is saved for next time, an invalid code is removed */
+    api('door',{code:ST.code,deviceId:deviceId(),day:d}).then(res=>{
+      if(res.ok&&res.content&&res.content!==c)cacheDoor(d,res.content);
+      else if(res.error==='invalid_code'){ST.code='';save();clearDoorCache();refreshFullBtn&&refreshFullBtn();}
+      else if(res.error==='device'){try{localStorage.removeItem(DOOR_CACHE+d);}catch(e){}}
+    }).catch(()=>{});
+    return;}
   body.innerHTML='<div class="loading"><span class="ld-star">✦</span>Krümel holt das Türchen …</div>';
   api('door',{code:ST.code,deviceId:deviceId(),day:d}).then(res=>{
     if(curDay!==d)return;
@@ -1277,7 +1338,7 @@ function loadPaid(d,body,doneFn){
     if(res.ok)body.append(note('Це віконце ще готується. Зазирни трохи пізніше! ✦'));
     else if(res.error==='device')body.append(paywall(d,'Твій код зараз активний на 3 інших пристроях, тому тут доступ завершився. Введи код ще раз, щоб знову відкрити календар на цьому пристрої.',true));
     else if(res.error==='invalid_code'){ST.code='';save();clearDoorCache();body.append(paywall(d,'Цей код більше не дійсний. Якщо це помилка – напиши мені.'));}
-    else if(res.error==='not_yet')body.append(note('Це віконце відкриється опівночі за київським часом. 🌙'));
+    else if(res.error==='not_yet')body.append(note(TESTMODE()?'🧪 Testmodus: Das Datum ist nur auf diesem Gerät simuliert – der Server kennt das echte Datum. Für den Test bitte bei deinem Code in der Tabelle (Spalte note) „preview“ eintragen.':'Це віконце відкриється опівночі за київським часом. 🌙'));
     else if(res.error==='season_over')body.append(note('Сезон 2026/27 завершився. Дякую, що була/був з нами! ✦'));
     else body.append(retryNote(d,body,doneFn));
   }).catch(err=>{if(curDay!==d)return;body.innerHTML='';body.append(retryNote(d,body,doneFn,err));});
@@ -1446,6 +1507,24 @@ function openModal(d){
 }
 function goDoor(d){if(!ST.opened[d]){ST.opened[d]=1;save();refreshDoors();sfx('open');}openModal(d);}
 
+/* ============ Wort-Effekte (Türchen 11) ============ */
+function wordFx(kind,chip){
+  const old=document.querySelector('.wfx');if(old)old.remove();
+  const L=document.createElement('div');L.className='wfx';L.setAttribute('aria-hidden','true');let dur=3200;
+  if(kind==='star'){L.classList.add('night');L.innerHTML='<div class="shoot"></div><div class="wish">Wünsch dir was!</div>';dur=3600;sfx('right');}
+  else if(kind==='snowman'){L.innerHTML='<div class="c"><div class="big">⛄</div></div>';snowShower();}
+  else if(kind==='heart'){L.innerHTML='<div class="c"><svg class="heart" viewBox="0 0 120 110"><path d="M60 104C22 76 6 56 6 34 6 18 18 6 34 6c11 0 20 6 26 15 6-9 15-15 26-15 16 0 28 12 28 28 0 22-16 42-54 70z" fill="#a8652e" stroke="#7a431b" stroke-width="3"/><path d="M60 92C30 70 17 54 17 35c0-10 8-18 17-18 9 0 16 6 26 18 10-12 17-18 26-18 9 0 17 8 17 18 0 19-13 35-43 57z" fill="none" stroke="#fff6e6" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/><text x="60" y="56" text-anchor="middle" font-family="Pinyon Script,serif" font-size="20" fill="#fff6e6">Für dich</text><circle cx="40" cy="70" r="3" fill="#d94d4d"/><circle cx="80" cy="70" r="3" fill="#3f8a5a"/><circle cx="60" cy="80" r="3" fill="#e8c56f"/></svg></div>';}
+  else if(kind==='wreath'){const fl=(x,d)=>`<path class="fl" style="animation-delay:${d}s,${d}s" d="M${x} 38c-5-7-4-13 0-18 4 5 5 11 0 18z" fill="#ffcc55"/>`;
+    L.innerHTML='<div class="c"><svg class="wreath" viewBox="0 0 260 150"><ellipse cx="130" cy="112" rx="112" ry="30" fill="none" stroke="#2f5d3a" stroke-width="20"/><ellipse cx="130" cy="112" rx="112" ry="30" fill="none" stroke="#447a4e" stroke-width="8" stroke-dasharray="3 9"/>'+
+      [[60,.3],[105,.9],[155,1.5],[200,2.1]].map(([x,d])=>`<rect x="${x-9}" y="40" width="18" height="${68+(x%2)}" rx="2" fill="#a8322a"/><path d="M${x} 40v-4" stroke="#2b211a" stroke-width="2"/>${fl(x,d)}`).join('')+
+      '<circle cx="40" cy="116" r="5" fill="#c83a3a"/><circle cx="220" cy="116" r="5" fill="#c83a3a"/><circle cx="130" cy="140" r="5" fill="#e8c56f"/></svg></div>';dur=3600;}
+  else if(kind==='candle'){L.classList.add('warm');L.innerHTML='<div class="c"><svg class="candle" viewBox="0 0 60 140"><ellipse cx="30" cy="30" rx="22" ry="30" fill="rgba(255,210,120,.25)"/><path class="fl" d="M30 44c-9-11-7-21 0-30 7 9 9 19 0 30z" fill="#ffcc55"/><path class="fl" d="M30 42c-4-6-3-11 0-16 3 5 4 10 0 16z" fill="#fff4c8"/><path d="M30 44v6" stroke="#2b211a" stroke-width="2"/><rect x="16" y="50" width="28" height="84" rx="3" fill="#f3e6c4" stroke="#c9b386" stroke-width="2"/><path d="M38 52c0 8 3 10 3 16" stroke="#fffaf0" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>';}
+  else if(kind==='market'){const cols=['#ffcf5a','#e8544a','#7fd08a','#ffcf5a','#7ab6ff','#e8544a','#ffcf5a','#7fd08a','#e8544a','#7ab6ff','#ffcf5a'];
+    L.innerHTML='<div class="garland"><svg viewBox="0 0 100 20" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:60px"><path d="M0 2Q25 22 50 8T100 2" fill="none" stroke="#2b211a" stroke-width=".6"/></svg>'+
+      cols.map((c,i)=>{const x=(i+.5)*100/cols.length,y=(x<50?(2+20*(x/50)*(1-x/50)*2):(8-6*((x-50)/50)))*3;return `<i style="left:calc(${x}% - 7px);top:${y+8}px;background:${c};color:${c};animation-delay:${i*.12}s,${i*.12}s"></i>`;}).join('')+
+      '</div><div class="stalls"><span style="animation-delay:.2s">🎄</span><span style="animation-delay:.5s">🥨</span><span style="animation-delay:.8s">☕</span><span style="animation-delay:1.1s">🎁</span></div>';dur=3400;}
+  document.body.append(L);setTimeout(()=>L.remove(),dur);
+}
 function snowShower(solved){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const box=document.createElement('div');box.className='shower';box.setAttribute('aria-hidden','true');
