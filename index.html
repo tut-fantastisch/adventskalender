@@ -92,7 +92,7 @@ button{font:inherit;color:inherit}
 .village{display:block;width:100%;height:auto;margin-top:-6px;position:relative;z-index:1}
 
 /* Doors */
-.door{position:relative;border:0;padding:0;background:none;cursor:pointer;perspective:900px;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.door{position:relative;border:0;padding:0;background:none;cursor:pointer;perspective:2200px;perspective-origin:0% 50%;border-radius:3px;-webkit-tap-highlight-color:transparent}
 .door .inside{position:absolute;inset:0;border-radius:3px;background:radial-gradient(circle at 50% 45%, #4a3414 0%, #1a1108 75%);box-shadow:inset 0 0 22px rgba(0,0,0,.85);display:grid;place-items:center;overflow:hidden}
 .door .inside svg{width:44%;max-width:70px;height:auto;color:var(--gold2);filter:drop-shadow(0 0 10px rgba(240,207,126,.65))}
 .door .inside .ok{position:absolute;right:7px;bottom:5px;font-size:.95rem;color:var(--gold2)}
@@ -108,7 +108,7 @@ button{font:inherit;color:inherit}
 .door .fi{position:relative;z-index:1;display:block;align-self:flex-end;width:26px;height:26px;color:var(--red2);opacity:.8}.door .fi svg{display:block;width:100%;height:100%}
 .door.w2.h2 .fi{width:40px;height:40px}
 .door .knob{position:absolute;right:9px;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:var(--gold);box-shadow:0 1px 0 rgba(0,0,0,.35);z-index:1}
-.door.open .leaf{transform:rotateY(-104deg)}
+.door.open .leaf{transform:rotateY(-96deg)}
 .door.today:not(.open) .front{animation:glow 2.6s ease-in-out infinite}
 .door.today:not(.open)::after{content:"heute";position:absolute;left:50%;top:-11px;transform:translateX(-50%);z-index:3;background:var(--gold2);color:var(--text);font-family:'Kalam',cursive;font-size:.9rem;line-height:1.3;padding:0 .5em;border-radius:3px;pointer-events:none}
 .door.locked .front{filter:saturate(.75) brightness(.92)}
@@ -1170,7 +1170,7 @@ const DAYS=[
  render(done){
   const W=[['Kerze','die','Viele Nomen auf -e sind feminin.','🕯️'],['Stern','der','','⭐'],['Geschenk','das','Viele Nomen mit Ge- sind neutral.','🎁'],['Tannenbaum','der','Das Grundwort entscheidet: der Baum.','🎄'],
    ['Schneeflocke','die','Das Grundwort entscheidet: die Flocke.','❄️'],['Plätzchen','das','Nomen mit dem Suffix -chen sind immer neutral.','🍪'],['Kranz','der','','🌿'],['Glocke','die','Viele Nomen auf -e sind feminin.','🔔'],
-   ['Lebkuchen','der','Das Grundwort entscheidet: der Kuchen.','🍯'],['Lied','das','','🎶'],['Mütze','die','Viele Nomen auf -e sind feminin.','🧶'],['Rentier','das','Das Grundwort entscheidet: das Tier.','🦌']];
+   ['Lebkuchen','der','Das Grundwort entscheidet: der Kuchen.','🤎🎄'],['Lied','das','','🎶'],['Mütze','die','Viele Nomen auf -e sind feminin.','🧶'],['Rentier','das','Das Grundwort entscheidet: das Tier.','🦌']];
   const w=h(`<div class="sorter"><p>Zwölf Wörter aus dem Advent. Welcher Artikel passt?</p><div class="stage"><div class="wcard"></div></div>
    <div class="arts"><button type="button" class="art der" data-a="der">der</button><button type="button" class="art die" data-a="die">die</button><button type="button" class="art das" data-a="das">das</button></div>
    <p class="fb"></p><div class="baskets"><div data-a="der"><b>der</b><ul></ul></div><div data-a="die"><b>die</b><ul></ul></div><div data-a="das"><b>das</b><ul></ul></div></div></div>`);
