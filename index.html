@@ -675,7 +675,8 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .pw-mail span{display:block;font-size:.95rem;color:var(--muted);margin-bottom:4px}
 .pw-mail input{width:100%;font:inherit;font-size:1.05rem;padding:.55em .7em;border:1.5px solid rgba(59,42,26,.35);border-radius:2px;background:#fbf3de;color:var(--text)}
 
-.paywall .pw-img{display:block;width:100%;height:auto;border-radius:2px;box-shadow:0 0 0 1px rgba(156,47,42,.35),0 6px 16px rgba(59,42,26,.25);margin:0 0 14px}
+.paywall .pw-img{position:relative;width:100%;aspect-ratio:1164/594;overflow:hidden;border-radius:3px;box-shadow:0 0 0 1px rgba(156,47,42,.35),0 6px 16px rgba(59,42,26,.2);margin:0 0 14px}
+.paywall .pw-img img{position:absolute;left:-1.55%;top:-3.03%;width:103.1%;height:auto;display:block;max-width:none}
 .pw-list{text-align:left;max-width:30em;margin:.4em auto .8em;padding-left:1.3em}
 .pw-list li{margin:.35em 0}
 .pw-list li::marker{content:"✦  ";color:var(--gold)}
@@ -1364,7 +1365,7 @@ function openNowText(){
 /* Wartezeit im neuen Tab, bis die Zahlungsseite bereit ist */
 function paywall(d,msg,reEnter){
   const w=h(`<div class="paywall">
-    ${d?'<div class="pw-star" aria-hidden="true">✦</div>':'<img class="pw-img" src="og-adventskalender.png" alt="Hinter dem Türchen – Adventskalender für Deutschlernende" width="1200" height="630">'}
+    ${d?'<div class="pw-star" aria-hidden="true">✦</div>':'<div class="pw-img"><img src="og-adventskalender.png" alt="Hinter dem Türchen – Adventskalender für Deutschlernende" width="1200" height="630"></div>'}
     <h3 lang="uk">Це віконце – у повній версії</h3>
     <p lang="uk">Щодня – маленьке завдання з німецької на 2–7 хвилин. Віконця 1–3 – безкоштовні, у повній версії на тебе чекають ще 21:</p>
     <ul class="pw-list" lang="uk">
@@ -1423,7 +1424,7 @@ function refreshFullBtn(){const b=$('#fvBtn');if(!b)return;
 function openAccess(){
   stopSpeech();curDay=null;const sh=$('#sheet');lastFocus=lastFocus||document.activeElement;sh.innerHTML='';sh.scrollTop=0;
   sh.append(h('<button type="button" class="close" aria-label="Schließen">×</button>'));
-  sh.append(h('<div class="dayhead"><div class="meta"><span class="format">Hinter dem Türchen</span><h2 id="mTitle" lang="uk">Повна версія</h2></div></div>'));
+  sh.append(h('<div class="dayhead"><div class="meta"><span class="format">Hinter dem Türchen</span><h2 id="mTitle" lang="uk" style="color:#2f4734">Повна версія</h2></div></div>'));
   const pw=paywall(0);$('h3',pw).textContent='24 віконця замість трьох';sh.append(pw);
   $('.close',sh).onclick=closeModal;$('#modal').classList.add('show');document.body.style.overflow='hidden';$('.close',sh).focus({preventScroll:true});
 }
