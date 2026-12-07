@@ -109,7 +109,7 @@ button{font:inherit;color:inherit}
 .door .fi{position:relative;z-index:1;display:block;align-self:flex-end;width:26px;height:26px;color:var(--red2);opacity:.8}.door .fi svg{display:block;width:100%;height:100%}
 .door.w2.h2 .fi{width:40px;height:40px}
 .door .knob{position:absolute;right:9px;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:var(--gold);box-shadow:0 1px 0 rgba(0,0,0,.35);z-index:1}
-.door.open .leaf{transform:rotateY(-100deg)}
+.door.open .leaf{transform:rotateY(-97deg)}
 .door.today:not(.open) .front{animation:glow 2.6s ease-in-out infinite}
 .door.today:not(.open)::after{content:"heute";position:absolute;left:50%;top:-11px;transform:translateX(-50%);z-index:3;background:var(--gold2);color:var(--text);font-family:'Kalam',cursive;font-size:.9rem;line-height:1.3;padding:0 .5em;border-radius:3px;pointer-events:none}
 .door.locked .front{filter:saturate(.75) brightness(.92)}
@@ -770,10 +770,10 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .door.open:not(.solved) .inside svg{animation:inGlow 3.4s ease-in-out infinite;animation-delay:var(--dl,0s)}
 @keyframes inGlow{0%,100%{filter:drop-shadow(0 0 8px rgba(240,207,126,.5))}50%{filter:drop-shadow(0 0 18px rgba(255,214,120,.95)) brightness(1.12)}}
 .door.open:hover .inside svg,.door.open:focus-visible .inside svg{transform:translateY(-4px) scale(1.07);filter:drop-shadow(0 0 16px rgba(255,220,140,.95)) brightness(1.15)}
-.door.open:hover .leaf,.door.open:focus-visible .leaf{transform:rotateY(-86deg);transition:transform .45s ease}
+.door.open:hover .leaf,.door.open:focus-visible .leaf{transform:rotateY(-85deg);transition:transform .45s ease}
 .door.open.wave .inside{animation:doorWave 1.1s ease}
 @keyframes doorWave{0%,100%{filter:none}35%{filter:brightness(1.6) saturate(1.2);box-shadow:inset 0 0 26px rgba(255,214,120,.9),0 0 18px rgba(255,214,120,.7)}}
-@media (prefers-reduced-motion:reduce){.door.open .inside .ok,.door.open:not(.solved) .inside svg,.door.open.wave .inside{animation:none}.door.open:hover .leaf{transform:rotateY(-100deg)}}
+@media (prefers-reduced-motion:reduce){.door.open .inside .ok,.door.open:not(.solved) .inside svg,.door.open.wave .inside{animation:none}.door.open:hover .leaf{transform:rotateY(-97deg)}}
 /* open doors: flat perspective at the hinge, so the open leaf stays a slim strip; closed doors keep the lively 3D */
 .door.open{perspective:2200px;perspective-origin:0% 50%}
 /* closed doors that may be opened: they peek open now and then, each at its own moment */
@@ -1299,45 +1299,45 @@ const DAYS=[
     {q:'Ergänze: „Die Schrift ist groß und krumm, ___ von einem Kind.“',o:['wie','als','so'],a:0,ex:'Für einen Vergleich ohne Komparativ nimmt man „wie“: groß wie ein Haus, krumm wie von einem Kind.'}],done,'Hast du alles verstanden?'));
   return w;}},
 
-{d:4,fmt:'Brauch',title:'Die Barbarazweige',ic:'branch',ua:'Полий гілочку тричі – і дізнайся про традицію дня святої Варвари (4 грудня).',},
+{d:4,fmt:'Brauch',title:'Die Barbarazweige',ic:'branch',ua:'Полий гілочку тричі – і подивись, що станеться. Традіціон 4 грудня.',},
 
-{d:5,fmt:'Quiz',title:'Rund um den Adventskranz',ic:'wreath',ua:'Вікторина про адвентський вінок – його історію та граматику.',},
+{d:5,fmt:'Quiz',title:'Rund um den Adventskranz',ic:'wreath',ua:'Квіз: хто вигадав адвентський вінок – і яким він був спочатку?',},
 
-{d:6,fmt:'Nikolaustag',title:'Was steckt im Stiefel?',ic:'boot',ua:'Натискай на чобіток, поки він не спорожніє (там 4 сюрпризи) – і подивись, що приніс Ніколаус. Потім – Perfekt.',},
+{d:6,fmt:'Nikolaustag',title:'Was steckt im Stiefel?',ic:'boot',ua:'Що приніс Nikolaus? Натискай на чобіток, там має щось хороше бути.',},
 
-{d:7,fmt:'Mini-Comic',title:'Ein gefährliches Geschenk',ic:'bubble',ua:'Комікс про «хибного друга перекладача»: англійське gift ≠ німецьке Gift (отрута).',},
+{d:7,fmt:'Mini-Comic',title:'Ein gefährliches Geschenk',ic:'bubble',ua:'Комікс про одне словце, яке може викликати деякі запитання.',},
 
 {d:8,fmt:'Satzbau',title:'Das Verb will auf Platz zwei',ic:'lines',ua:'Склади речення з частин. Пам’ятай: дієслово завжди стоїть на другому місці.',},
 
 {d:9,fmt:'Rollenspiel',title:'Am Glühweinstand',ic:'mug',ua:'Зроби замовлення на різдвяному ярмарку. Обирай ввічливі відповіді.',},
 
-{d:10,fmt:'Hörgeschichte',title:'Die Fäden aus Licht',ic:'moon',ua:'Послухай історію про золоті нитки світла, що з’являються між людьми, які думають одне про одного.',},
+{d:10,fmt:'Hörgeschichte',title:'Die Fäden aus Licht',ic:'moon',ua:'Послухай історію про те, що в грудні можна побачити лише у Вінтергайні.',},
 
 {d:11,fmt:'Wortwerkstatt',title:'Wörter, die zusammenhalten',ic:'link',ua:'Склади складні слова (композити): обери ліву частину, потім праву.',},
 
 {d:12,fmt:'Stimmt’s?',title:'Weihnachtsmythen auf dem Prüfstand',ic:'quest',ua:'Правда чи ні? Перевір свої знання про німецьке Різдво.',},
 
-{d:13,fmt:'Backstube',title:'Sterne aus der Plätzchenbäckerei',ic:'star',ua:'Розстав кроки рецепта печива в правильному порядку. Потім – наказовий спосіб.',},
+{d:13,fmt:'Backstube',title:'Sterne aus der Plätzchenbäckerei',ic:'star',ua:'Майне ґюте, Krümel розгубив рецепт! Допоможи скласти кроки, щоб вийшло точно ґут.',},
 
-{d:14,fmt:'Mini-Comic',title:'Heiß, heißer, peinlich',ic:'bubble',ua:'Комікс: чому «Ich bin heiß» звучить двозначно, а правильно – «Mir ist heiß».',},
+{d:14,fmt:'Mini-Comic',title:'Heiß, heißer, peinlich',ic:'bubble',ua:'Комікс: на ярмарку стало спекотно, але сказати вийшло айн біссхен інше :)',},
 
 {d:15,fmt:'Spiel',title:'Schneeflocken fangen',ic:'flake',ua:'Лови сніжинки зі словами про зимовий одяг. Уникай «літніх» слів!',},
 
 {d:16,fmt:'Redewendungen',title:'Sich freuen wie ein Schneekönig',ic:'quote',ua:'З’єднай німецький вислів з його значенням.',},
 
-{d:17,fmt:'Hörgeschichte',title:'Die Bäckerei der schönsten Momente',ic:'loaf',ua:'Послухай історію про пекарню, де печиво має смак найкращої миті твого життя.',},
+{d:17,fmt:'Hörgeschichte',title:'Die Bäckerei der schönsten Momente',ic:'loaf',ua:'Послухай історію про маленьку бекерáй, яка працює лише в грудні.',},
 
 {d:18,fmt:'Schreibwerkstatt',title:'Dein Wunschzettel',ic:'pen',ua:'Напиши свій список бажань німецькою (мінімум 2 бажання). Використовуй «Ich wünsche mir …» або «Ich hätte gern …».',},
 
 {d:19,fmt:'Landeskunde',title:'Wer bringt die Geschenke?',ic:'gift',ua:'Хто приносить подарунки в Німеччині, Австрії та Швейцарії? Переверни картки.',},
 
-{d:20,fmt:'Grammatik-Szene',title:'Wohin mit dem Stern?',ic:'tree',ua:'Прийменники з двома відмінками: Куди? → Akkusativ, Де? → Dativ. Натискай на місця біля ялинки.',},
+{d:20,fmt:'Grammatik-Szene',title:'Wohin mit dem Stern?',ic:'tree',ua:'Допоможи Krümel прикрасити 🎄 Weihnachtsbaum: що куди поставити?',},
 
-{d:21,fmt:'Natur & Grammatik',title:'Der kürzeste Tag des Jahres',ic:'sun',ua:'Зимове сонцестояння: найкоротший день року. Повтори вищий і найвищий ступінь порівняння.',},
+{d:21,fmt:'Natur & Grammatik',title:'Der kürzeste Tag des Jahres',ic:'sun',ua:'Найкоротший день року: подивись, як змінюється сонце і до чого тут прикметники.',},
 
-{d:22,fmt:'Mini-Comic',title:'Vorfreude ist die schönste Freude',ic:'heart',ua:'Комікс: freuen auf (чекаю на щось у майбутньому) чи freuen über (радію тому, що вже є)?',},
+{d:22,fmt:'Mini-Comic',title:'Vorfreude ist die schönste Freude',ic:'heart',ua:'Комікс про Vorfreude – одне з найкрасивіших німецьких слів.',},
 
-{d:23,fmt:'Brauch & Grammatik',title:'Feuer und Flamme',ic:'flame',ua:'Традиція Feuerzangenbowle і відокремлювані дієслова (anzünden).',},
+{d:23,fmt:'Brauch & Grammatik',title:'Feuer und Flamme',ic:'flame',ua:'Вогонь, цукор і стара німецька традиція перед Різдвом 🔥',},
 
 {d:24,fmt:'Heiligabend',title:'Die Nacht der Laternen',ic:'star',ua:'Святвечір у Вінтергайні: остання історія, твоє зоряне небо і лист від мене.',}
 ];
