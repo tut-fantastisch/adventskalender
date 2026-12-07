@@ -743,6 +743,18 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .loading .ld-star{display:block;font-size:2rem;color:var(--gold);animation:ldspin 1.6s ease-in-out infinite}
 @keyframes ldspin{0%,100%{transform:rotate(0) scale(1);opacity:.6}50%{transform:rotate(72deg) scale(1.25);opacity:1}}
 .spk{background:linear-gradient(160deg,#f3d37a 20%,#c8922e 55%,#9c6a14 90%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+/* ---- open doors stay alive ---- */
+.door .inside svg{transition:transform .35s ease,filter .35s ease}
+.door.open .inside .ok{display:inline-block;animation:okTw 7s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.door .inside .ok[hidden]{display:none}
+@keyframes okTw{0%,82%,100%{transform:scale(1) rotate(0);opacity:.85}88%{transform:scale(1.5) rotate(45deg);opacity:1;filter:drop-shadow(0 0 6px #fff3c4)}94%{transform:scale(1) rotate(72deg);opacity:.9}}
+.door.open:not(.solved) .inside svg{animation:inGlow 3.4s ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes inGlow{0%,100%{filter:drop-shadow(0 0 8px rgba(240,207,126,.5))}50%{filter:drop-shadow(0 0 18px rgba(255,214,120,.95)) brightness(1.12)}}
+.door.open:hover .inside svg,.door.open:focus-visible .inside svg{transform:translateY(-4px) scale(1.07);filter:drop-shadow(0 0 16px rgba(255,220,140,.95)) brightness(1.15)}
+.door.open:hover .leaf,.door.open:focus-visible .leaf{transform:rotateY(-86deg);transition:transform .45s ease}
+.door.open.wave .inside{animation:doorWave 1.1s ease}
+@keyframes doorWave{0%,100%{filter:none}35%{filter:brightness(1.6) saturate(1.2);box-shadow:inset 0 0 26px rgba(255,214,120,.9),0 0 18px rgba(255,214,120,.7)}}
+@media (prefers-reduced-motion:reduce){.door.open .inside .ok,.door.open:not(.solved) .inside svg,.door.open.wave .inside{animation:none}.door.open:hover .leaf{transform:rotateY(-96deg)}}
 </style>
 </head>
 <body>
@@ -1328,7 +1340,7 @@ function buildGrid(){
 function refreshDoors(){
   $$('.door').forEach(b=>{const d=+b.dataset.d,u=unlocked(d);
     b.classList.toggle('locked',!u);b.classList.toggle('open',u&&!!ST.opened[d]);b.classList.toggle('today',isToday(d)&&u);b.classList.toggle('start',d===1&&u&&!ST.opened[1]&&!isToday(1));
-    $('.ok',b).hidden=!ST.done[d];
+    $('.ok',b).hidden=!ST.done[d];b.classList.toggle('solved',!!ST.done[d]);if(!b.style.getPropertyValue('--dl'))b.style.setProperty('--dl',(-((d*2.9)%7)).toFixed(1)+'s');
     b.setAttribute('aria-label',`Türchen ${d}`+(!u?' – noch verschlossen':ST.done[d]?' – gelöst':ST.opened[d]?' – geöffnet':''));});
   const n=Object.keys(ST.done).length,st=$('#status'),nw=now();
   let line;
@@ -1678,7 +1690,9 @@ function snowShower(solved){
     s.style.fontSize=(1+Math.random()*0.9).toFixed(2)+'rem';s.style.setProperty('--d',(0.2+Math.random()*1.4).toFixed(2)+'s');box.appendChild(s);}
   document.body.appendChild(box);setTimeout(()=>box.remove(),5200);
 }
-function closeModal(){const wasDay=curDay;stopSpeech();$('#modal').classList.remove('show');document.body.style.overflow='';$$('.lantern').forEach(l=>l.remove());curDay=null;refreshDoors();if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});lastFocus=null;if(wasDay)snowShower(!!ST.done[wasDay]);}
+function doorWave(){$$('.door.open').sort((a,b)=>a.dataset.d-b.dataset.d).forEach((b,i)=>setTimeout(()=>{b.classList.remove('wave');void b.offsetWidth;b.classList.add('wave');setTimeout(()=>b.classList.remove('wave'),1200);},400+i*90));}
+function closeModal(){const wasDay=curDay;stopSpeech();$('#modal').classList.remove('show');document.body.style.overflow='';$$('.lantern').forEach(l=>l.remove());curDay=null;refreshDoors();if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});lastFocus=null;if(wasDay)snowShower(!!ST.done[wasDay]);
+  if(ST.done[24]&&!ST.wave24){ST.wave24=1;save();doorWave();}}
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').classList.contains('show'))closeModal();});
 
