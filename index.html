@@ -685,9 +685,9 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .howto .ic{flex:0 0 1.8em;font-size:1.3rem;line-height:1.3;text-align:center}
 .howto b{color:var(--red2)}
 @media (max-width:430px){.hero .kx{display:none}.hero .sub{font-size:.95rem;margin-top:12px}.arch{width:min(300px,78%)}
- .hero .divider{display:none}.status{font-size:1.05rem;margin-top:8px}.fullv{gap:4px 10px;margin-top:6px}.howto-btn{font-size:.95rem}.fv-btn{font-size:.9rem!important}
-  .gift-btn[hidden],body.winter .gift-btn{display:none}
-  .howto-btn:hover,.howto-btn:focus-visible{text-decoration-style:solid;color:#7a2a22}                        
+ .hero .divider{display:none}.status{font-size:1.05rem;margin-top:8px}.fullv{gap:4px 10px;margin-top:6px}
+.gift-btn[hidden],body.winter .gift-btn{display:none}
+.howto-btn:hover,.howto-btn:focus-visible{text-decoration-style:solid;color:#7a2a22}.howto-btn{font-size:.95rem}.fv-btn{font-size:.9rem!important}
  .board{margin-top:16px}}
 .fin-close{text-align:center;margin:26px 0 6px;padding-top:18px;border-top:1px dashed rgba(59,42,26,.3)}
 .fin-close .hand{font-size:1.3rem;color:var(--red2);margin:0 0 8px}
@@ -734,6 +734,12 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .pw-code .row{justify-content:center}
 .pw-code input{font:inherit;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;text-align:center;width:13em;max-width:100%;padding:.5em .7em;border:1.5px solid rgba(59,42,26,.35);border-radius:2px;background:#fbf3de;color:var(--text)}
 .pw-bmsg{margin:.5em auto 0;max-width:24em}
+.pw-to{max-width:24em;margin:8px auto 2px;font-size:.95rem;color:#2f4734;text-align:center;line-height:1.4}
+.pw-to b{word-break:break-all}.pw-to span{color:var(--muted);font-size:.9rem}
+.pw-sug{display:block;margin-top:6px;font-size:.95rem;color:#7a2a22;line-height:1.4}
+.pw-sug.bad{color:var(--red2)}
+.pw-sug button{font:inherit;font-size:.9rem;margin-left:4px;padding:.15em .6em;border:1px solid var(--red2);border-radius:2px;background:#fbf3de;color:var(--red2);cursor:pointer}
+
 .pw-giftlink{display:block;margin:.7em auto 0;background:none;border:0;padding:.3em .5em;font:inherit;font-size:1rem;color:var(--red2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .pw-gift{margin-top:6px}
 .pw-giftlink[hidden],.pw-gift[hidden],.pw-code[hidden]{display:none}
@@ -743,6 +749,7 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .loading .ld-star{display:block;font-size:2rem;color:var(--gold);animation:ldspin 1.6s ease-in-out infinite}
 @keyframes ldspin{0%,100%{transform:rotate(0) scale(1);opacity:.6}50%{transform:rotate(72deg) scale(1.25);opacity:1}}
 .spk{background:linear-gradient(160deg,#f3d37a 20%,#c8922e 55%,#9c6a14 90%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+
 /* ---- open doors stay alive ---- */
 .door .inside svg{transition:transform .35s ease,filter .35s ease}
 .door.open .inside .ok{display:inline-block;animation:okTw 7s ease-in-out infinite;animation-delay:var(--dl,0s)}
@@ -1428,6 +1435,30 @@ function openNowText(){
 }
 
 /* Wartezeit im neuen Tab, bis die Zahlungsseite bereit ist */
+/* ============ E-Mail prüfen (Tippfehler, Kyrillisch) ============ */
+const MAIL_DOMAINS=['gmail.com','googlemail.com','ukr.net','i.ua','meta.ua','outlook.com','hotmail.com','live.com','icloud.com','yahoo.com','proton.me','protonmail.com','gmx.de','gmx.net','web.de','t-online.de','yandex.ru','mail.ru'];
+/* edit distance incl. swapped letters (gmial → gmail = 1) */
+function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;const d=Array.from({length:m+1},(_,i)=>[i]);for(let j=0;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);}return d[m][n];}
+const TLD_FIX={con:'com',cmo:'com',cpm:'com',vom:'com',xom:'com',comm:'com',coom:'com',om:'com',cm:'com',nte:'net',ner:'net',nett:'net',met:'net'};
+function checkMail(v){
+  v=String(v||'').trim();
+  if(!v)return {ok:false,msg:'empty'};
+  if(/\s/.test(v))return {ok:false,msg:'Прибери, будь ласка, пробіли з e-mail.'};
+  if(/[Ѐ-ӿ]/.test(v))return {ok:false,msg:'Схоже, в e-mail є кириличні літери – переключи розкладку на англійську 🙂'};
+  if(/[^\x21-\x7E]/.test(v))return {ok:false,msg:'У e-mail можуть бути лише латинські літери, цифри та знаки . _ - +'};
+  if(!/^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(v)||/\.\.|@\.|\.@|^\./.test(v))return {ok:false,msg:'Перевір, будь ласка, e-mail – здається, у ньому помилка.'};
+  const user=v.slice(0,v.lastIndexOf('@'));let dom=v.slice(v.lastIndexOf('@')+1).toLowerCase();
+  if(MAIL_DOMAINS.includes(dom))return {ok:true,v};
+  const parts=dom.split('.'),tl=parts.pop();if(TLD_FIX[tl])dom=parts.concat(TLD_FIX[tl]).join('.');
+  if(MAIL_DOMAINS.includes(dom))return {ok:true,v,suggest:user+'@'+dom};
+  if(/^(gmail|gmial|gamil|gmal|gmai|gnail)\./.test(dom))return {ok:true,v,suggest:user+'@gmail.com'};
+  let best=null,bd=9;MAIL_DOMAINS.forEach(d=>{const x=lev(dom,d);if(x<bd){bd=x;best=d;}});
+  if(bd>0&&bd<=2&&dom.length>3)return {ok:true,v,suggest:user+'@'+best};
+  return {ok:true,v};
+}
+
 function paywall(d,msg,reEnter,giftOnly){
   const w=h(`<div class="paywall">
     ${d?'<div class="pw-star" aria-hidden="true">✦</div>':'<div class="pw-img"><img src="og-adventskalender.png" alt="Hinter dem Türchen – Adventskalender für Deutschlernende" width="1200" height="630"></div>'}
@@ -1447,6 +1478,7 @@ function paywall(d,msg,reEnter,giftOnly){
       <label class="pw-mail"><span>Від кого (необов’язково) – напр. «Олени»</span><input type="text" class="g-from" maxlength="40" autocomplete="off" placeholder="Олени" aria-label="Від кого подарунок"></label>
     </div>
     <label class="pw-mail main-mail" lang="uk"><span>Твій e-mail – сюди прийде код доступу</span><input type="email" class="b-mail" inputmode="email" autocomplete="email" placeholder="name@gmail.com" aria-label="Твій e-mail"></label>
+    <p class="pw-to" lang="uk" hidden></p>
     <button type="button" class="btn buy">✦ Отримати доступ</button>
     <p class="pw-msg pw-bmsg" aria-live="polite"></p>
     <button type="button" class="pw-giftlink" lang="uk">🎁 Купити в подарунок</button>
@@ -1464,14 +1496,28 @@ function paywall(d,msg,reEnter,giftOnly){
     gLink.textContent=on?'← Купити для себе':'🎁 Купити в подарунок';gLink.hidden=!!giftOnly;
     const pc=$('.pw-code',w);if(pc)pc.hidden=on;
     if(on)setTimeout(()=>gMail.focus({preventScroll:true}),50);};
-  gLink.onclick=()=>setGift(!gift);
+  gLink.onclick=()=>{setGift(!gift);upd();};
+  const to=$('.pw-to',w),seen=new Set();
+  const esc2=t=>String(t).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'})[c]);
+  function upd(){const a=checkMail(mail.value),g=checkMail(gMail.value);
+    if(gift){to.hidden=!g.ok;to.innerHTML=g.ok?`Код прийде на: <b>${esc2(g.v)}</b>`+(a.ok?`<br><span>підтвердження – на ${esc2(a.v)}</span>`:''):'';}
+    else{to.hidden=!a.ok;to.innerHTML=a.ok?`Код прийде на: <b>${esc2(a.v)}</b>`:'';}}
+  /* typo hint under a field: one tap fixes it */
+  function hint(inp){let box=inp.parentNode.querySelector('.pw-sug');const r=checkMail(inp.value);
+    if(!r.ok&&r.msg!=='empty'&&inp.value.trim().length>3&&/@.+\./.test(inp.value)){if(!box){box=h('<span class="pw-sug" lang="uk"></span>');inp.after(box);}box.className='pw-sug bad';box.textContent=r.msg;return r;}
+    if(r.suggest){if(!box){box=h('<span class="pw-sug" lang="uk"></span>');inp.after(box);}box.className='pw-sug';box.innerHTML=`Може, правильно: <b>${esc2(r.suggest)}</b>? <button type="button">Так, виправити</button>`;
+      $('button',box).onclick=()=>{inp.value=r.suggest;box.remove();upd();};return r;}
+    if(box)box.remove();return r;}
+  /* hints appear after a short typing pause (not on blur – that would move the button under the finger) */
+  [mail,gMail].forEach(inp=>{let t=0;inp.addEventListener('input',()=>{upd();clearTimeout(t);t=setTimeout(()=>hint(inp),900);});});
   if(giftOnly)setGift(true);
   if(msg)m.textContent=msg;
   if(reEnter&&ST.code)inp.value=ST.code;
   buyB.onclick=async()=>{
-    const em=mail.value.trim(),okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),ge=gMail.value.trim();
-    if(gift&&!okMail(ge)){bm.className='pw-msg pw-bmsg';bm.textContent='Введи, будь ласка, e-mail людини, якій даруєш – туди прийде код.';gMail.focus();return;}
-    if(!okMail(em)){bm.className='pw-msg pw-bmsg';bm.textContent=gift?'Введи, будь ласка, свій e-mail – туди прийде підтвердження.':'Введи, будь ласка, свій e-mail – туди прийде код доступу.';mail.focus();return;}
+    const cg=checkMail(gMail.value),cm=checkMail(mail.value),em=mail.value.trim(),ge=gMail.value.trim();bm.className='pw-msg pw-bmsg';
+    if(gift&&!cg.ok){bm.textContent=cg.msg==='empty'?'Введи, будь ласка, e-mail людини, якій даруєш – туди прийде код.':cg.msg;gMail.focus();return;}
+    if(!cm.ok){bm.textContent=cm.msg==='empty'?(gift?'Введи, будь ласка, свій e-mail – туди прийде підтвердження.':'Введи, будь ласка, свій e-mail – туди прийде код доступу.'):cm.msg;mail.focus();return;}
+    /* typo hints are shown while typing – they never block the purchase */
     if(gift&&em.toLowerCase()===ge.toLowerCase()){bm.className='pw-msg pw-bmsg';bm.textContent='E-mail отримувача збігається з твоїм. Щоб купити для себе, натисни «← Купити для себе».';return;}
     let win=null;try{win=window.open('pay.html','_blank');}catch(e){}
     buyB.disabled=true;buyB.textContent='Готуємо сторінку оплати …';bm.className='pw-msg pw-bmsg';bm.textContent='';
@@ -1488,6 +1534,7 @@ function paywall(d,msg,reEnter,giftOnly){
       if(r.error==='already_paid'){bm.className='pw-msg pw-bmsg good';bm.textContent='✦ З цим e-mail доступ уже оплачено – платити вдруге не треба. Ми ще раз надіслали твій код на '+em+'. Натисни кнопку в листі або введи код нижче.';const dt=$('.pw-code',w);if(dt){dt.open=true;setTimeout(()=>inp.focus({preventScroll:true}),50);}buyB.disabled=false;buyB.textContent=buyLabel();return;}
       if(r.error==='gift_has_access'){bm.textContent='Ця людина вже має доступ до календаря 🙂 Платити не треба.';buyB.disabled=false;buyB.textContent=buyLabel();return;}
       if(r.error==='gift_same'){bm.textContent='E-mail отримувача збігається з твоїм.';buyB.disabled=false;buyB.textContent=buyLabel();return;}
+      if(r.error==='email_domain'||r.error==='gift_email_domain'){bm.textContent=(r.error==='gift_email_domain'?'Адреса отримувача':'Ця адреса')+' не може отримувати листи. Перевір, будь ласка, частину після @.';buyB.disabled=false;buyB.textContent=buyLabel();return;}
       bm.textContent=r.error==='gift_email'?'Перевір, будь ласка, e-mail отримувача – здається, у ньому помилка.':r.error==='email'?'Перевір, будь ласка, e-mail – здається, у ньому помилка.':r.error==='season_over'?'Сезон уже завершився.':r.error==='too_many'?'Забагато спроб. Спробуй трохи пізніше.':'Не вдалося створити оплату. Спробуй ще раз.';
     }catch(e){if(win)try{win.close();}catch(x){}bm.textContent=e.message==='not_configured'?'Повна версія ще не підключена.':'Немає з’єднання із сервером. Спробуй ще раз.';}
     buyB.disabled=false;buyB.textContent=buyLabel();};
@@ -1643,6 +1690,9 @@ function openModal(d){
   $('.pv',nav).onclick=()=>prev&&goDoor(prev);$('.nx',nav).onclick=()=>next&&goDoor(next);sh.append(nav);
   $('.close',sh).onclick=closeModal;
   m.classList.add('show');document.body.style.overflow='hidden';$('.close',sh).focus({preventScroll:true});
+  /* always start at the top of a door – unless the person already scrolls themselves */
+  let touched=false;const mark=()=>{touched=true;};sh.addEventListener('touchstart',mark,{once:true,passive:true});sh.addEventListener('wheel',mark,{once:true,passive:true});
+  [0,60,350,900].forEach(t=>setTimeout(()=>{if(!touched&&curDay===d)sh.scrollTop=0;},t));
 }
 function goDoor(d){if(!ST.opened[d]){ST.opened[d]=1;save();refreshDoors();sfx('open');}openModal(d);}
 
