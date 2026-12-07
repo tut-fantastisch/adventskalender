@@ -136,6 +136,10 @@ button{font:inherit;color:inherit}
 .navrow{display:flex;justify-content:space-between;gap:10px;margin-top:26px;padding-top:16px;border-top:1px dashed rgba(43,33,26,.25)}
 .navrow button{background:none;border:0;cursor:pointer;color:var(--red2);font-size:.95rem;padding:.4em 0}
 .navrow button:disabled{opacity:.3;cursor:default}
+.solved-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:0 0 14px;padding:10px 12px;border:1.5px dashed #3f5a43;border-radius:3px;background:rgba(63,90,67,.08);color:#2f4734;font-style:italic;font-size:1rem}
+.replay button:not(.sk-btn):not(.play):not(.slow):not(.txt),.replay input,.replay .mitem,.replay .opt,.replay .tile,.replay .art,.replay .vcard{pointer-events:none}
+.replay .story button,.replay .story input{pointer-events:auto}
+.replay [data-fx]{pointer-events:auto;cursor:pointer}
 .donebar{display:none;margin-top:20px;padding:12px 14px;border-radius:3px;background:#24402f;color:var(--paper);font-family:'Kalam',cursive;font-size:1.15rem;align-items:center;gap:10px}
 .donebar.show{display:flex;animation:pop .5s}
 .donebar .st{font-size:1.5rem;color:var(--gold2)}
@@ -716,6 +720,9 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .pw-code .row{justify-content:center}
 .pw-code input{font:inherit;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;text-align:center;width:13em;max-width:100%;padding:.5em .7em;border:1.5px solid rgba(59,42,26,.35);border-radius:2px;background:#fbf3de;color:var(--text)}
 .pw-bmsg{margin:.5em auto 0;max-width:24em}
+.pw-giftlink{display:block;margin:.7em auto 0;background:none;border:0;padding:.3em .5em;font:inherit;font-size:1rem;color:var(--red2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pw-gift{margin-top:6px}
+.pw-giftlink[hidden],.pw-gift[hidden],.pw-code[hidden]{display:none}
 .pw-msg{min-height:1.4em;font-size:.95rem;color:var(--red2);margin:.6em 0 0}
 .pw-msg.good{color:var(--ok)}
 .loading{text-align:center;padding:30px 0;font-family:'IM Fell Double Pica','Young Serif',serif;font-style:italic;font-size:1.1rem;color:var(--muted)}
@@ -804,7 +811,14 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 const KEY='dtfh-adventskalender-v1';
 let ST={opened:{},done:{},sound:true,ua:true,wish:'',code:''};
 try{Object.assign(ST,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
+/* Testmodus hat einen eigenen Fortschritt – echte Sterne bleiben unberührt */
+const TKEY='dtfh-testmodus-v1';let TESTP=false,REALP=null;
+function progOf(){return {opened:ST.opened,done:ST.done,wish:ST.wish};}
+function save(){try{const o=Object.assign({},ST);if(TESTP){Object.assign(o,REALP);localStorage.setItem(TKEY,JSON.stringify(progOf()));}localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+function syncMode(){const t=TESTMODE();if(t===TESTP)return;
+  if(t){REALP=progOf();let p={};try{p=JSON.parse(localStorage.getItem(TKEY)||'{}');}catch(e){}ST.opened=p.opened||{};ST.done=p.done||{};ST.wish=p.wish||'';}
+  else{Object.assign(ST,REALP);REALP=null;}
+  TESTP=t;$$('.door').forEach(b=>b.classList.remove('open'));}
 
 /* ============ Sound (synthesised bells) ============ */
 let AC=null;
@@ -845,6 +859,7 @@ function burst(x,y,n=16){
 const PREVIEW=()=>location.hash==='#vorschau';
 function simDay(){const m=location.hash.match(/^#tag-(\d{1,2})$/);if(m){const n=+m[1];if(n>=1&&n<=31)return n;}if(location.hash==='#tag-0')return 0;if(location.hash==='#winter')return 99;return null;}
 const TESTMODE=()=>PREVIEW()||simDay()!==null;
+syncMode();
 function now(){const sd=simDay(),r=new Date();if(sd===null)return r;if(sd===0)return new Date(r.getFullYear(),10,20,12);if(sd===99)return new Date(r.getMonth()>=10?r.getFullYear()+1:r.getFullYear(),1,1,12);return new Date((r.getMonth()===0&&r.getDate()<=13)?r.getFullYear()-1:r.getFullYear(),11,sd,12);}
 function openDate(d){const n=now();const y=(n.getMonth()===0&&n.getDate()<=13)?n.getFullYear()-1:n.getFullYear();return new Date(y,11,d);}
 function unlocked(d){return PREVIEW()||now()>=openDate(d);}
@@ -1386,7 +1401,7 @@ function openNowText(){
 }
 
 /* Wartezeit im neuen Tab, bis die Zahlungsseite bereit ist */
-function paywall(d,msg,reEnter){
+function paywall(d,msg,reEnter,giftOnly){
   const w=h(`<div class="paywall">
     ${d?'<div class="pw-star" aria-hidden="true">✦</div>':'<div class="pw-img"><img src="og-adventskalender.png" alt="Hinter dem Türchen – Adventskalender für Deutschlernende" width="1200" height="630"></div>'}
     <h3 lang="uk">Це віконце – у повній версії</h3>
@@ -1400,33 +1415,55 @@ function paywall(d,msg,reEnter){
     <p lang="uk">Нове віконце відкривається щодня опівночі за київським часом – не раніше своєї дати. ${openNowText()}</p>
     <p class="pw-price" lang="uk">Доступ на сезон 2026/27 – ${PRICE_LABEL}</p>
     <p class="pw-small" lang="uk" style="margin-top:-.3em">послуга з надання доступу до повної версії календаря</p>
-    <label class="pw-mail" lang="uk"><span>Твій e-mail – сюди прийде код доступу</span><input type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" aria-label="E-mail для коду"></label>
+    <div class="pw-gift" lang="uk" hidden>
+      <label class="pw-mail"><span>E-mail людини, якій даруєш – туди прийде код</span><input type="email" class="g-mail" inputmode="email" autocomplete="off" placeholder="podruga@gmail.com" aria-label="E-mail отримувача"></label>
+      <label class="pw-mail"><span>Від кого (необов’язково) – напр. «Олени»</span><input type="text" class="g-from" maxlength="40" autocomplete="off" placeholder="Олени" aria-label="Від кого подарунок"></label>
+    </div>
+    <label class="pw-mail main-mail" lang="uk"><span>Твій e-mail – сюди прийде код доступу</span><input type="email" class="b-mail" inputmode="email" autocomplete="email" placeholder="name@gmail.com" aria-label="Твій e-mail"></label>
     <button type="button" class="btn buy">✦ Отримати доступ</button>
     <p class="pw-msg pw-bmsg" aria-live="polite"></p>
-    <p class="pw-small" lang="uk">Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати повернися сюди – календар відкриється сам, а код доступу прийде на вказаний e-mail.<br>Доступ діє до 13 січня 2027 р., одночасно щонайбільше на 3 пристроях. Натискаючи «Отримати доступ», ти погоджуєшся з <a href="rechtliches.html#oferta" target="_blank" rel="noopener">публічною офертою</a>.</p>
+    <button type="button" class="pw-giftlink" lang="uk">🎁 Купити в подарунок</button>
+    <p class="pw-small" lang="uk"><span class="pw-how">Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати повернися сюди – календар відкриється сам, а код доступу прийде на вказаний e-mail.</span><br>Доступ діє до 13 січня 2027 р., одночасно щонайбільше на 3 пристроях. Натискаючи кнопку оплати, ти погоджуєшся з <a href="rechtliches.html#oferta" target="_blank" rel="noopener">публічною офертою</a>.</p>
     <details class="pw-code"${reEnter?' open':''}><summary lang="uk">У мене вже є код</summary>
       <div class="row"><input type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="HDT-XXXX-XXXX" aria-label="Код доступу"><button type="button" class="btn act">Активувати</button></div>
       <p class="pw-small" lang="uk">Код прийшов тобі на e-mail після оплати. Він працює одночасно щонайбільше на 3 пристроях.</p></details>
     <p class="pw-msg" aria-live="polite"></p></div>`);
-  const m=$('.pw-msg:not(.pw-bmsg)',w),bm=$('.pw-bmsg',w),inp=$('.pw-code input',w),mail=$('.pw-mail input',w),buyB=$('.buy',w),actB=$('.act',w);
+  const m=$('.pw-msg:not(.pw-bmsg)',w),bm=$('.pw-bmsg',w),inp=$('.pw-code input',w),mail=$('.b-mail',w),buyB=$('.buy',w),actB=$('.act',w);
+  const gBox=$('.pw-gift',w),gMail=$('.g-mail',w),gFrom=$('.g-from',w),gLink=$('.pw-giftlink',w);
+  let gift=false;const buyLabel=()=>gift?'🎁 Подарувати доступ':'✦ Отримати доступ';
+  const setGift=on=>{gift=on;gBox.hidden=!on;buyB.textContent=buyLabel();bm.textContent='';
+    $('.main-mail span',w).textContent=on?'Твій e-mail – сюди прийде підтвердження з копією коду':'Твій e-mail – сюди прийде код доступу';
+    $('.pw-how',w).textContent=on?'Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати код одразу прийде отримувачу на вказаний e-mail, а тобі – підтвердження з копією коду. Твій власний доступ це не змінює.':'Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати повернися сюди – календар відкриється сам, а код доступу прийде на вказаний e-mail.';
+    gLink.textContent=on?'← Купити для себе':'🎁 Купити в подарунок';gLink.hidden=!!giftOnly;
+    const pc=$('.pw-code',w);if(pc)pc.hidden=on;
+    if(on)setTimeout(()=>gMail.focus({preventScroll:true}),50);};
+  gLink.onclick=()=>setGift(!gift);
+  if(giftOnly)setGift(true);
   if(msg)m.textContent=msg;
   if(reEnter&&ST.code)inp.value=ST.code;
   buyB.onclick=async()=>{
-    const em=mail.value.trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){bm.className='pw-msg pw-bmsg';bm.textContent='Введи, будь ласка, свій e-mail – туди прийде код доступу.';mail.focus();return;}
+    const em=mail.value.trim(),okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),ge=gMail.value.trim();
+    if(gift&&!okMail(ge)){bm.className='pw-msg pw-bmsg';bm.textContent='Введи, будь ласка, e-mail людини, якій даруєш – туди прийде код.';gMail.focus();return;}
+    if(!okMail(em)){bm.className='pw-msg pw-bmsg';bm.textContent=gift?'Введи, будь ласка, свій e-mail – туди прийде підтвердження.':'Введи, будь ласка, свій e-mail – туди прийде код доступу.';mail.focus();return;}
+    if(gift&&em.toLowerCase()===ge.toLowerCase()){bm.className='pw-msg pw-bmsg';bm.textContent='E-mail отримувача збігається з твоїм. Щоб купити для себе, натисни «← Купити для себе».';return;}
     let win=null;try{win=window.open('pay.html','_blank');}catch(e){}
     buyB.disabled=true;buyB.textContent='Готуємо сторінку оплати …';bm.className='pw-msg pw-bmsg';bm.textContent='';
-    try{const r=await api('buy',{deviceId:deviceId(),email:em});
-      if(r.ok&&r.url){try{localStorage.setItem(PENDING_KEY,JSON.stringify({order:r.order,t:Date.now()}));}catch(e){}
+    try{const r=await api('buy',gift?{deviceId:deviceId(),email:em,gift:true,giftEmail:ge,from:gFrom.value.trim().slice(0,40)}:{deviceId:deviceId(),email:em});
+      if(r.ok&&r.url){try{localStorage.setItem(gift?GIFT_KEY:PENDING_KEY,JSON.stringify({order:r.order,t:Date.now(),to:gift?ge:''}));}catch(e){}
+        const esc=t=>t.replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'})[c]);
         if(win&&!win.closed){try{win.location.href=r.url;}catch(e){location.href=r.url;return;}
-          const box=h(`<div class="pw-wait" lang="uk"><span class="ld-star">✦</span><p><b>Сторінка оплати відкрилася в новій вкладці.</b><br>Після оплати просто повернися сюди – календар відкриється сам, а код прийде на ${em.replace(/</g,'&lt;')}.</p><p><a href="${r.url}" target="_blank" rel="noopener">Вкладка не відкрилася? Перейти до оплати</a></p></div>`);
-          buyB.replaceWith(box);claimTries=0;setTimeout(claimPending,8000);return;}
+          const box=h(gift?`<div class="pw-wait gift-wait" lang="uk"><span class="ld-star">🎁</span><p><b>Сторінка оплати відкрилася в новій вкладці.</b><br>Після оплати подарунок одразу полетить на ${esc(ge)}, а тобі прийде підтвердження.</p><p><a href="${r.url}" target="_blank" rel="noopener">Вкладка не відкрилася? Перейти до оплати</a></p></div>`
+            :`<div class="pw-wait" lang="uk"><span class="ld-star">✦</span><p><b>Сторінка оплати відкрилася в новій вкладці.</b><br>Після оплати просто повернися сюди – календар відкриється сам, а код прийде на ${esc(em)}.</p><p><a href="${r.url}" target="_blank" rel="noopener">Вкладка не відкрилася? Перейти до оплати</a></p></div>`);
+          buyB.replaceWith(box);gLink.hidden=true;
+          if(gift){giftTries=0;setTimeout(claimGift,8000);}else{claimTries=0;setTimeout(claimPending,8000);}return;}
         location.href=r.url;return;}
       if(win)try{win.close();}catch(e){}
-      if(r.error==='already_paid'){bm.className='pw-msg pw-bmsg good';bm.textContent='✦ З цим e-mail доступ уже оплачено – платити вдруге не треба. Ми ще раз надіслали твій код на '+em+'. Натисни кнопку в листі або введи код нижче.';const dt=$('.pw-code',w);if(dt){dt.open=true;setTimeout(()=>inp.focus({preventScroll:true}),50);}buyB.disabled=false;buyB.textContent='✦ Отримати доступ';return;}
-      bm.textContent=r.error==='email'?'Перевір, будь ласка, e-mail – здається, у ньому помилка.':r.error==='season_over'?'Сезон уже завершився.':r.error==='too_many'?'Забагато спроб. Спробуй трохи пізніше.':'Не вдалося створити оплату. Спробуй ще раз.';
+      if(r.error==='already_paid'){bm.className='pw-msg pw-bmsg good';bm.textContent='✦ З цим e-mail доступ уже оплачено – платити вдруге не треба. Ми ще раз надіслали твій код на '+em+'. Натисни кнопку в листі або введи код нижче.';const dt=$('.pw-code',w);if(dt){dt.open=true;setTimeout(()=>inp.focus({preventScroll:true}),50);}buyB.disabled=false;buyB.textContent=buyLabel();return;}
+      if(r.error==='gift_has_access'){bm.textContent='Ця людина вже має доступ до календаря 🙂 Платити не треба.';buyB.disabled=false;buyB.textContent=buyLabel();return;}
+      if(r.error==='gift_same'){bm.textContent='E-mail отримувача збігається з твоїм.';buyB.disabled=false;buyB.textContent=buyLabel();return;}
+      bm.textContent=r.error==='gift_email'?'Перевір, будь ласка, e-mail отримувача – здається, у ньому помилка.':r.error==='email'?'Перевір, будь ласка, e-mail – здається, у ньому помилка.':r.error==='season_over'?'Сезон уже завершився.':r.error==='too_many'?'Забагато спроб. Спробуй трохи пізніше.':'Не вдалося створити оплату. Спробуй ще раз.';
     }catch(e){if(win)try{win.close();}catch(x){}bm.textContent=e.message==='not_configured'?'Повна версія ще не підключена.':'Немає з’єднання із сервером. Спробуй ще раз.';}
-    buyB.disabled=false;buyB.textContent='✦ Отримати доступ';};
+    buyB.disabled=false;buyB.textContent=buyLabel();};
   const activate=async()=>{
     const code=inp.value.trim().toUpperCase();if(code.length<8){m.className='pw-msg';m.textContent='Введи код повністю, наприклад HDT-K7PM-3QXA.';return;}
     actB.disabled=true;m.className='pw-msg';m.textContent='Перевіряємо …';
@@ -1442,13 +1479,13 @@ function paywall(d,msg,reEnter){
 
 /* Knopf unter dem Status: Vollversion jederzeit erreichbar */
 function refreshFullBtn(){const b=$('#fvBtn');if(!b)return;
-  if(ST.code){b.textContent='✦ Повна версія активна';b.classList.add('on');b.onclick=null;b.setAttribute('lang','uk');}
+  if(ST.code){b.textContent='✦ Повна версія активна · 🎁 Подарувати';b.classList.add('on');b.onclick=()=>openAccess(true);b.setAttribute('lang','uk');}
   else{b.textContent='✦ Повна версія – '+PRICE_LABEL;b.classList.remove('on');b.onclick=openAccess;b.setAttribute('lang','uk');}}
-function openAccess(){
+function openAccess(giftMode){giftMode=giftMode===true;
   stopSpeech();curDay=null;const sh=$('#sheet');lastFocus=lastFocus||document.activeElement;sh.innerHTML='';sh.scrollTop=0;
   sh.append(h('<button type="button" class="close" aria-label="Schließen">×</button>'));
-  sh.append(h('<div class="dayhead"><div class="meta"><span class="format">Hinter dem Türchen</span><h2 id="mTitle" lang="uk" style="color:#2f4734">✦ Повна версія</h2></div></div>'));
-  const pw=paywall(0);$('h3',pw).textContent='24 віконця замість трьох';sh.append(pw);
+  sh.append(h('<div class="dayhead"><div class="meta"><span class="format">Hinter dem Türchen</span><h2 id="mTitle" lang="uk" style="color:#2f4734">'+(giftMode?'Подарувати календар':'✦ Повна версія')+'</h2></div></div>'));
+  const pw=paywall(0,null,false,giftMode);$('h3',pw).textContent=giftMode?'24 віконця в подарунок 🎁':'24 віконця замість трьох';sh.append(pw);
   $('.close',sh).onclick=closeModal;$('#modal').classList.add('show');document.body.style.overflow='hidden';$('.close',sh).focus({preventScroll:true});
 }
 
@@ -1456,11 +1493,11 @@ function openAccess(){
 function openHowTo(){
   stopSpeech();curDay=null;const sh=$('#sheet');lastFocus=lastFocus||document.activeElement;sh.innerHTML='';sh.scrollTop=0;
   sh.append(h('<button type="button" class="close" aria-label="Schließen">×</button>'));
-  sh.append(h('<div class="dayhead"><div class="meta"><span class="format">Hinter dem Türchen · A2–B1</span><h2 id="mTitle" lang="uk">Як це працює</h2></div></div>'));
+  sh.append(h('<div class="dayhead"><div class="meta"><span class="format">Hinter dem Türchen · A2–B1</span><h2 id="mTitle" lang="uk">🎄 Як це працює</h2></div></div>'));
   const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
   const w=h(`<ul class="howto" lang="uk">
     <li><span class="ic">🗓</span><span><b>Щодня одне віконце – маленьке завдання на 2–7 хвилин.</b> З 1 по 24 грудня відкривається одне нове віконце – не раніше своєї дати (опівночі за київським часом). Пропущені віконця залишаються відкритими.</span></li>
-    <li><span class="ic">🌟</span><span><b>Зірки й вікна.</b> За кожне виконане завдання на твоєму небі загоряється зірка, а в селі – вікно. На Святвечір небо засяє повністю.</span></li>
+    <li><span class="ic" style="color:var(--red2)">✦</span><span><b>Зірки й віконця.</b> За кожне виконане завдання на твоєму небі загоряється зірка, а в селі – вікно. На Святвечір небо засяє повністю.</span></li>
     <li><span class="ic">🎁</span><span><b>Віконця 1–3 безкоштовні.</b> Повна версія з усіма 24 віконцями – ${PRICE_LABEL} за сезон 2026/27. <button type="button" class="howto-btn hb-full">Детальніше</button></span></li>
     <li><span class="ic">🇺🇦</span><span><b>Українські підказки</b> вмикаються й вимикаються кнопкою «UA» вгорі, звук – кнопкою «♪ Klang».</span></li>
     <li><span class="ic">📱</span><span><b>На головний екран:</b> ${ios?'«Поділитися» <span aria-hidden="true">⬆︎</span> → «На початковий екран».':'меню браузера ⋮ → «Додати на головний екран».'} Так віконце дня завжди під рукою.</span></li>
@@ -1499,8 +1536,26 @@ async function claimPending(){
   }catch(e){}
   claimBusy=false;if(fresh)setTimeout(claimPending,5000);
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){claimTries=0;claimPending();}});
-window.addEventListener('focus',()=>{claimTries=0;claimPending();});
+/* Gift: after paying, only confirm – the buyer's own device stays as it is */
+const GIFT_KEY='dtfh-gift-pending';let giftTries=0,giftBusy=false;
+async function claimGift(){
+  let p=null;try{p=JSON.parse(localStorage.getItem(GIFT_KEY)||'null');}catch(e){}
+  if(!p||!p.order)return;
+  if(Date.now()-p.t>2*864e5){try{localStorage.removeItem(GIFT_KEY);}catch(e){}return;}
+  const fresh=Date.now()-p.t<30*60*1000;
+  if(giftBusy||giftTries>=(fresh?12:1))return;giftBusy=true;giftTries++;
+  try{const r=await api('claim',{order:p.order,deviceId:deviceId()});
+    if(r.ok&&r.gift){try{localStorage.removeItem(GIFT_KEY);}catch(e){}
+      const to=String(p.to||'').replace(/[<>&"]/g,'');sfx('star');burst(innerWidth/2,innerHeight/3,30);
+      toast('🎁 Подарунок оплачено – код надіслано'+(to?' на '+to:'')+'!');
+      const gw=$('#sheet .gift-wait');if(gw)gw.innerHTML=`<span class="ld-star">🎁</span><p><b>Готово! Подарунок оплачено.</b><br>Код уже летить${to?' на '+to:''}, а тобі прийшло підтвердження з копією коду. Дякую! ✦</p>`;
+      giftBusy=false;return;}
+    if(r.error==='not_found'){try{localStorage.removeItem(GIFT_KEY);}catch(e){}giftBusy=false;return;}
+  }catch(e){}
+  giftBusy=false;if(fresh)setTimeout(claimGift,5000);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){claimTries=0;claimPending();giftTries=0;claimGift();}});
+window.addEventListener('focus',()=>{claimTries=0;claimPending();giftTries=0;claimGift();});
 /* Ein anderer Tab hat freigeschaltet (z. B. über den Link in der E-Mail) */
 window.addEventListener('storage',e=>{
   if(e.key!==KEY||!e.newValue)return;
@@ -1512,6 +1567,30 @@ window.addEventListener('storage',e=>{
 
 /* ============ Modal ============ */
 let curDay=null,lastFocus=null;
+/* ============ Gelöste Türchen bleiben gelöst ============ */
+/* When a door is solved, its finished state is saved on the device; reopening shows the solution again.
+   Door 24 (finale) always starts fresh. Test mode keeps its own copies. */
+const SNAP='dtfh-solved-v1-';
+function snapKey(d){return SNAP+(TESTP?'t-':'')+d;}
+function saveSnap(d,body){if(d===24||curDay!==d)return;try{const c=body.cloneNode(true);
+  $$('.playing',c).forEach(x=>x.classList.remove('playing'));$$('audio',c).forEach(x=>x.remove());
+  localStorage.setItem(snapKey(d),c.innerHTML);}catch(e){}}
+function getSnap(d){if(d===24)return null;try{return localStorage.getItem(snapKey(d));}catch(e){return null;}}
+function clearSnaps(){try{Object.keys(localStorage).filter(k=>k.indexOf(SNAP+(TESTP?'t-':''))===0&&(TESTP||k.indexOf(SNAP+'t-')!==0)).forEach(k=>localStorage.removeItem(k));}catch(e){}}
+function freshDoor(d,doneFn){const D=dayData(d);let r=D.render;
+  if(!r){const c=cachedDoor(d);if(c){try{r=new Function('return '+c)().render;}catch(e){}}}
+  return r?r(doneFn||(()=>{})):null;}
+function showSolved(d,body,snap,doneFn){
+  const bar=h('<div class="solved-bar"><span>✦ Gelöst – so sah deine Lösung aus.</span><button type="button" class="btn ghost again">↺ Nochmal üben</button></div>');
+  const wrap=h('<div class="replay"></div>');wrap.innerHTML=snap;
+  /* stories stay playable */
+  if($('.story',wrap)){try{const f=freshDoor(d);if(f){const fs=$$('.story',f);$$('.story',wrap).forEach((s,i)=>{if(fs[i])s.replaceWith(fs[i]);});}}catch(e){}}
+  $$('[data-fx]',wrap).forEach(c=>{c.onclick=()=>wordFx(c.dataset.fx,c);c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();wordFx(c.dataset.fx,c);}};});
+  $('.again',bar).onclick=()=>{stopSpeech();body.innerHTML='';const D=dayData(d);
+    if(D.render){try{body.append(D.render(doneFn));}catch(e){console.error(e);}}else loadPaid(d,body,doneFn);};
+  body.append(bar,wrap);
+}
+
 function openModal(d){
   stopSpeech();curDay=d;const D=dayData(d),m=$('#modal'),sh=$('#sheet');lastFocus=lastFocus||document.activeElement;
   sh.innerHTML='';sh.scrollTop=0;
@@ -1520,12 +1599,14 @@ function openModal(d){
   sh.append(h(`<p class="ua">${D.ua}</p>`));
   const body=h('<div class="body"></div>');sh.append(body);
   const bar=h(`<div class="donebar${ST.done[d]?' show':''}"><span class="st">✦</span><span>${ST.done[d]?'Gelöst! Dein Stern leuchtet schon.':''}</span></div>`);
-  const doneFn=()=>{if(ST.done[d]){return;}ST.done[d]=1;save();sfx('star');bar.querySelector('span:last-child').textContent='Wunderbar! Ein neuer Stern leuchtet an deinem Himmel.';bar.classList.add('show');
+  const doneFn=()=>{if(ST.done[d]){return;}ST.done[d]=1;save();setTimeout(()=>saveSnap(d,body),1600);sfx('star');bar.querySelector('span:last-child').textContent='Wunderbar! Ein neuer Stern leuchtet an deinem Himmel.';bar.classList.add('show');
     const r=bar.getBoundingClientRect();burst(r.left+30,r.top+20,22);litSky($('#sky svg'),d);refreshDoors();toast('✦ Ein neuer Stern leuchtet!');
     if(!ST.a2hs&&Object.keys(ST.done).length===1&&matchMedia('(max-width:760px)').matches&&!matchMedia('(display-mode: standalone)').matches){ST.a2hs=1;save();
       setTimeout(()=>toast(/iPhone|iPad|iPod/i.test(navigator.userAgent)?'📱 Додай календар на головний екран («Поділитися» → «На початковий екран») – і завтра відкриєш віконце одним дотиком ✦':'📱 Додай календар на головний екран (меню ⋮ → «Додати на головний екран») – і завтра відкриєш віконце одним дотиком ✦'),3200);}
   };
-  if(D.render){try{body.append(D.render(doneFn));}catch(e){body.append(h('<p>Hoppla, hier ist etwas schiefgelaufen. Bitte lade die Seite neu.</p>'));console.error(e);}}
+  const snap=ST.done[d]?getSnap(d):null;
+  if(snap)showSolved(d,body,snap,doneFn);
+  else if(D.render){try{body.append(D.render(doneFn));}catch(e){body.append(h('<p>Hoppla, hier ist etwas schiefgelaufen. Bitte lade die Seite neu.</p>'));console.error(e);}}
   else loadPaid(d,body,doneFn);
   sh.append(bar);
   const prev=[...Array(d-1).keys()].map(i=>i+1).reverse().find(x=>unlocked(x));
@@ -1603,7 +1684,7 @@ function resetProgress(btn,label){
   if(!btn.dataset.sure){btn.dataset.sure=1;btn.textContent='Wirklich alles löschen? Noch einmal tippen';btn.classList.add('warn');
     setTimeout(()=>{if(btn.dataset.sure){delete btn.dataset.sure;btn.textContent=label;btn.classList.remove('warn');}},4000);return;}
   delete btn.dataset.sure;btn.textContent=label;btn.classList.remove('warn');
-  ST.opened={};ST.done={};ST.wish='';save();$$('.door').forEach(b=>b.classList.remove('open'));refreshDoors();$('.sky')&&$('.sky').classList.remove('full');toast('↺ Alles zurückgesetzt – der Himmel ist wieder dunkel.');
+  ST.opened={};ST.done={};ST.wish='';save();clearSnaps();$$('.door').forEach(b=>b.classList.remove('open'));refreshDoors();$('.sky')&&$('.sky').classList.remove('full');toast('↺ Alles zurückgesetzt – der Himmel ist wieder dunkel.');
 }
 $('#footReset').onclick=e=>resetProgress(e.currentTarget,'Скинути прогрес');
 $('#tbReset').onclick=e=>resetProgress(e.currentTarget,'↺ Fortschritt zurücksetzen');
@@ -1613,14 +1694,14 @@ $('#tbReset').onclick=e=>resetProgress(e.currentTarget,'↺ Fortschritt zurücks
   for(let d=1;d<=26;d++)sel.append(h(`<option value="tag-${d}">${d}. Dezember</option>`));
   sel.append(h('<option value="winter">ab 14. Januar (Abschied)</option>'));
   sel.onchange=()=>{location.hash=sel.value;};
-  $('#tbExit').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);refreshDoors();};
+  $('#tbExit').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);syncMode();refreshDoors();};
 })();
 
 /* ============ Toggles ============ */
 function applyToggles(){$('#tgUa').setAttribute('aria-pressed',ST.ua);$('#tgSound').setAttribute('aria-pressed',ST.sound);document.body.classList.toggle('ua-on',ST.ua);}
 $('#tgUa').onclick=()=>{ST.ua=!ST.ua;save();applyToggles();};
 $('#tgSound').onclick=()=>{ST.sound=!ST.sound;save();applyToggles();if(ST.sound)sfx('right');};
-window.addEventListener('hashchange',refreshDoors);
+window.addEventListener('hashchange',()=>{syncMode();refreshDoors();});
 
 /* ============ Snow ============ */
 (function(){
@@ -1655,7 +1736,7 @@ window.addEventListener('hashchange',refreshDoors);
 })();
 /* ============ Init ============ */
 $('#sky').innerHTML=skySvg();
-applyToggles();buildGrid();claimPending();
+applyToggles();buildGrid();claimPending();claimGift();
 $('#howBtn').onclick=openHowTo;
 if(location.hash==='#zugang'&&!winter())setTimeout(openAccess,400);
 (function(){const m=location.hash.match(/^#code=([A-Za-z0-9-]{8,20})$/);if(!m)return;
