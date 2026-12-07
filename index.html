@@ -705,7 +705,8 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .paywall .pw-img img{position:absolute;left:-1.55%;top:-3.03%;width:103.1%;height:auto;display:block;max-width:none}
 .pw-list{text-align:left;max-width:30em;margin:.4em auto .8em;padding-left:1.3em}
 .pw-list li{margin:.35em 0}
-.pw-list li::marker{content:"✦  ";color:var(--gold)}
+.pw-list li{list-style:none;position:relative}
+.pw-list li::before{content:"✦";position:absolute;left:-1.3em;top:0;background:linear-gradient(135deg,#8a4fd8 30%,#ff7a1a 70%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 
 .paywall{text-align:center;padding:6px 0 4px}
 .paywall .pw-star{font-size:2.2rem;color:var(--gold);line-height:1}
@@ -728,6 +729,7 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .loading{text-align:center;padding:30px 0;font-family:'IM Fell Double Pica','Young Serif',serif;font-style:italic;font-size:1.1rem;color:var(--muted)}
 .loading .ld-star{display:block;font-size:2rem;color:var(--gold);animation:ldspin 1.6s ease-in-out infinite}
 @keyframes ldspin{0%,100%{transform:rotate(0) scale(1);opacity:.6}50%{transform:rotate(72deg) scale(1.25);opacity:1}}
+.spk{background:linear-gradient(135deg,#8a4fd8 30%,#ff7a1a 70%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 </style>
 </head>
 <body>
@@ -1749,6 +1751,18 @@ if(location.hash==='#zugang'&&!winter())setTimeout(openAccess,400);
   }).catch(()=>toast('Немає з’єднання із сервером. Спробуй ще раз.'));})();
 if(!ST.uaHint&&ST.ua&&location.hash!=='#zugang'){setTimeout(()=>{toast('UA-підказки можна вимкнути кнопкою «UA» вгорі ↗');ST.uaHint=1;save();},1800);}
 try{if(window.speechSynthesis)speechSynthesis.getVoices();}catch(e){}
+</script>
+  <script>
+/* ✦ überall im Lila-Orange-Verlauf */
+(function(){const S='\u2726';
+ function wrap(root){const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.indexOf(S)<0||!n.parentNode||n.parentNode.closest('.spk,script,style,svg,textarea,title')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const list=[];while(tw.nextNode())list.push(tw.currentNode);
+  list.forEach(t=>{const parts=t.nodeValue.split(S),f=document.createDocumentFragment();
+   parts.forEach((p,i)=>{if(p)f.appendChild(document.createTextNode(p));if(i<parts.length-1){const sp=document.createElement('span');sp.className='spk';sp.textContent=S;f.appendChild(sp);}});
+   t.parentNode.replaceChild(f,t);});}
+ wrap(document.body);
+ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)wrap(n);else if(n.nodeType===3&&n.parentNode)wrap(n.parentNode);}))).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>
