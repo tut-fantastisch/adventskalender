@@ -503,6 +503,16 @@ h3.part{font-style:italic}
 .panel{background:#f8efd6;border-radius:2px}
 .ua{background:rgba(43,74,107,.1)}
 .donebar{background:#3f5a43;font-family:'IM Fell Double Pica',serif;font-style:italic}
+/* green bar with a little magic: gold frame, one shimmer + twinkling stars when freshly solved */
+.donebar{position:relative;overflow:hidden;padding:14px 18px;background:radial-gradient(ellipse at 20% 0%,rgba(255,236,170,.12),transparent 60%),#3f5a43;box-shadow:inset 0 0 0 1px rgba(240,207,126,.6),0 4px 12px rgba(43,33,26,.18)}
+.donebar::before{content:"";position:absolute;inset:4px;border:1px solid rgba(240,207,126,.32);border-radius:2px;pointer-events:none}
+.donebar.fresh::after{content:"";position:absolute;top:-10%;bottom:-10%;left:-45%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.32),transparent);transform:skewX(-18deg);animation:dbShine 1.5s ease-out .25s forwards;pointer-events:none}
+@keyframes dbShine{to{left:125%}}
+.donebar .tw{position:absolute;font-size:.9rem;opacity:0;pointer-events:none;font-style:normal}
+.donebar.fresh .tw{animation:dbTw 1.8s ease-in-out forwards}
+.donebar .tw.a{left:30px;top:6px;animation-delay:.3s}.donebar .tw.b{left:44px;bottom:6px;font-size:.7rem;animation-delay:.7s}.donebar .tw.c{right:14px;top:8px;font-size:.8rem;animation-delay:1s}
+@keyframes dbTw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}40%{opacity:1;transform:scale(1.15) rotate(40deg)}70%{opacity:.8;transform:scale(1) rotate(70deg)}}
+@media (prefers-reduced-motion:reduce){.donebar.fresh::after,.donebar.fresh .tw{animation:none}}
 .navrow button{font-family:'IM Fell English SC',serif;font-size:1rem}
 .wcard{background:#f8eed4;box-shadow:4px 4px 0 rgba(201,154,62,.45)}
 textarea{background:#fbf3de}
@@ -706,7 +716,7 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .pw-list{text-align:left;max-width:30em;margin:.4em auto .8em;padding-left:1.3em}
 .pw-list li{margin:.35em 0}
 .pw-list li{list-style:none;position:relative}
-.pw-list li::before{content:"✦";position:absolute;left:-1.3em;top:0;background:linear-gradient(135deg,#8a4fd8 30%,#ff7a1a 70%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.pw-list li::before{content:"✦";position:absolute;left:-1.3em;top:0;background:linear-gradient(160deg,#f3d37a 20%,#c8922e 55%,#9c6a14 90%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 
 .paywall{text-align:center;padding:6px 0 4px}
 .paywall .pw-star{font-size:2.2rem;color:var(--gold);line-height:1}
@@ -729,7 +739,7 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .loading{text-align:center;padding:30px 0;font-family:'IM Fell Double Pica','Young Serif',serif;font-style:italic;font-size:1.1rem;color:var(--muted)}
 .loading .ld-star{display:block;font-size:2rem;color:var(--gold);animation:ldspin 1.6s ease-in-out infinite}
 @keyframes ldspin{0%,100%{transform:rotate(0) scale(1);opacity:.6}50%{transform:rotate(72deg) scale(1.25);opacity:1}}
-.spk{background:linear-gradient(135deg,#8a4fd8 30%,#ff7a1a 70%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.spk{background:linear-gradient(160deg,#f3d37a 20%,#c8922e 55%,#9c6a14 90%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 </style>
 </head>
 <body>
@@ -1600,8 +1610,8 @@ function openModal(d){
   sh.append(h(`<div class="dayhead"><span class="bignum">${d}</span><div class="meta"><span class="format">${D.fmt}${LEVEL[d]?` · ${LEVEL[d]}`:''}</span><h2 id="mTitle">${D.title}</h2></div></div>`));
   sh.append(h(`<p class="ua">${D.ua}</p>`));
   const body=h('<div class="body"></div>');sh.append(body);
-  const bar=h(`<div class="donebar${ST.done[d]?' show':''}"><span class="st">✦</span><span>${ST.done[d]?'Gelöst! Dein Stern leuchtet schon.':''}</span></div>`);
-  const doneFn=()=>{if(ST.done[d]){return;}ST.done[d]=1;save();setTimeout(()=>saveSnap(d,body),1600);sfx('star');bar.querySelector('span:last-child').textContent='Wunderbar! Ein neuer Stern leuchtet an deinem Himmel.';bar.classList.add('show');
+  const bar=h(`<div class="donebar${ST.done[d]?' show':''}"><span class="st">✦</span><span class="tw a" aria-hidden="true">✦</span><span class="tw b" aria-hidden="true">✦</span><span class="tw c" aria-hidden="true">✦</span><span>${ST.done[d]?'Gelöst! Dein Stern leuchtet schon.':''}</span></div>`);
+  const doneFn=()=>{if(ST.done[d]){return;}ST.done[d]=1;save();setTimeout(()=>saveSnap(d,body),1600);sfx('star');bar.querySelector(':scope > span:last-child').textContent='Wunderbar! Ein neuer Stern leuchtet an deinem Himmel.';bar.classList.add('show','fresh');
     const r=bar.getBoundingClientRect();burst(r.left+30,r.top+20,22);litSky($('#sky svg'),d);refreshDoors();toast('✦ Ein neuer Stern leuchtet!');
     if(!ST.a2hs&&Object.keys(ST.done).length===1&&matchMedia('(max-width:760px)').matches&&!matchMedia('(display-mode: standalone)').matches){ST.a2hs=1;save();
       setTimeout(()=>toast(/iPhone|iPad|iPod/i.test(navigator.userAgent)?'📱 Додай календар на головний екран («Поділитися» → «На початковий екран») – і завтра відкриєш віконце одним дотиком ✦':'📱 Додай календар на головний екран (меню ⋮ → «Додати на головний екран») – і завтра відкриєш віконце одним дотиком ✦'),3200);}
@@ -1752,7 +1762,7 @@ if(location.hash==='#zugang'&&!winter())setTimeout(openAccess,400);
 if(!ST.uaHint&&ST.ua&&location.hash!=='#zugang'){setTimeout(()=>{toast('UA-підказки можна вимкнути кнопкою «UA» вгорі ↗');ST.uaHint=1;save();},1800);}
 try{if(window.speechSynthesis)speechSynthesis.getVoices();}catch(e){}
 </script>
-  <script>
+<script>
 /* ✦ überall im Lila-Orange-Verlauf */
 (function(){const S='\u2726';
  function wrap(root){const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.indexOf(S)<0||!n.parentNode||n.parentNode.closest('.spk,script,style,svg,textarea,title')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
