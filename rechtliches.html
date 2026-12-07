@@ -84,6 +84,7 @@ footer a{color:#e8c56f}
       <p>4.2. Один код може бути активний одночасно не більше ніж на 3 пристроях (браузерах). Під час активації на четвертому пристрої доступ на пристрої, де код було активовано найраніше, автоматично завершується; там можна знову ввести код.</p>
       <p>4.3. Віконця відкриваються щодня з 1 по 24 грудня 2026 р. за календарною датою (за київським часом). З 25 грудня 2026 р. до 13 січня 2027 р. включно доступні всі віконця. 13 січня 2027 р. доступ завершується. Доступ до можливих наступних випусків календаря не входить до цієї оплати.</p>
       <p>4.4. Якщо код не надійшов, Користувач звертається на e-mail Виконавця, вказаний у п. 1.1.</p>
+      <p>4.5. Доступ можна придбати в подарунок. Тоді Користувачем є отримувач: код надсилається на вказаний ним e-mail, а покупець отримує підтвердження з копією коду. Пристрій покупця при цьому не активується.</p>
       <h3>5. Повернення коштів</h3>
       <p>5.1. Послуга вважається наданою з моменту відкриття доступу після оплати, тому кошти повертаються лише у разі технічної несправності, з якої вини Виконавця контент недоступний, і яку Виконавець не може усунути протягом 7 днів після звернення Користувача.</p>
       <p>5.2. Повернення здійснюється на картку, з якої було здійснено оплату.</p>
@@ -119,6 +120,7 @@ footer a{color:#e8c56f}
       <p>4.2. Ein Code kann gleichzeitig auf höchstens 3 Geräten (Browsern) aktiv sein. Wird er auf einem vierten Gerät aktiviert, endet der Zugang auf dem Gerät, auf dem er am längsten aktiviert ist, automatisch; dort kann der Code erneut eingegeben werden.</p>
       <p>4.3. Die Türchen öffnen sich vom 1. bis 24. Dezember 2026 täglich nach Kalenderdatum (Kyjiwer Zeit). Vom 25. Dezember 2026 bis einschließlich 13. Januar 2027 sind alle Türchen zugänglich. Mit dem 13. Januar 2027 endet der Zugang. Zugang zu möglichen späteren Ausgaben des Kalenders ist in dieser Zahlung nicht enthalten.</p>
       <p>4.4. Kommt kein Code an, wendet sich der Nutzer an die E-Mail-Adresse aus Punkt 1.1.</p>
+      <p>4.5. Der Zugang kann als Geschenk gekauft werden. Nutzer ist dann die beschenkte Person: Der Code wird an die angegebene E-Mail-Adresse gesendet, die kaufende Person erhält eine Bestätigung mit einer Kopie des Codes. Das Gerät der kaufenden Person wird dabei nicht freigeschaltet.</p>
       <h3>5. Rückerstattung</h3>
       <p>5.1. Die Dienstleistung gilt mit der Freischaltung des Zugangs nach der Zahlung als erbracht. Eine Rückerstattung erfolgt daher nur bei einem technischen Fehler, durch den der Inhalt aus Verschulden der Anbieterin nicht zugänglich ist und den sie nicht innerhalb von 7 Tagen nach der Meldung beheben kann.</p>
       <p>5.2. Die Rückerstattung erfolgt auf die Karte, mit der bezahlt wurde.</p>
@@ -150,7 +152,7 @@ footer a{color:#e8c56f}
       <h3>Під час покупки</h3>
       <ul>
         <li><b>Оплата:</b> її обробляє WayForPay. Ми не бачимо даних вашої картки.</li>
-        <li><b>Що ми зберігаємо:</b> ваш e-mail, номер замовлення, дату, суму, ваш код доступу та випадкові ідентифікатори пристроїв, на яких код активовано (щоб дотримати ліміт у 3 пристрої одночасно).</li>
+        <li><b>Що ми зберігаємо:</b> ваш e-mail, номер замовлення, дату, суму, ваш код доступу та випадкові ідентифікатори пристроїв, на яких код активовано (щоб дотримати ліміт у 3 пристрої одночасно). Якщо доступ купують у подарунок – також e-mail отримувача й (за бажанням) ім’я дарувальника, лише щоб надіслати код і підтвердження.</li>
         <li><b>Де:</b> у захищеній таблиці Google Sheets; лист із кодом надсилається через Gmail (Google).</li>
         <li><b>Навіщо:</b> щоб надіслати код, перевірити доступ і допомогти, якщо щось не працює.</li>
         <li><b>Під час користування повною версією:</b> календар надсилає ваш код і випадковий ідентифікатор пристрою на наш сервер у Google (Google Apps Script), щоб відкрити платні віконця. При цьому Google отримує вашу IP-адресу.</li>
@@ -172,7 +174,7 @@ footer a{color:#e8c56f}
       <h3>Beim Kauf</h3>
       <ul>
         <li><b>Zahlung:</b> wird von WayForPay abgewickelt. Wir sehen deine Kartendaten nicht.</li>
-        <li><b>Was wir speichern:</b> deine E-Mail-Adresse, Bestellnummer, Datum, Betrag, deinen Zugangscode und zufällige Kennungen der Geräte, auf denen der Code aktiviert wurde (für das Limit von 3 gleichzeitig aktiven Geräten).</li>
+        <li><b>Was wir speichern:</b> deine E-Mail-Adresse, Bestellnummer, Datum, Betrag, deinen Zugangscode und zufällige Kennungen der Geräte, auf denen der Code aktiviert wurde (für das Limit von 3 gleichzeitig aktiven Geräten). Bei einem Geschenk zusätzlich die E-Mail-Adresse der beschenkten Person und (optional) den Namen der schenkenden Person – nur, um Code und Bestätigung zu senden.</li>
         <li><b>Wo:</b> in einer geschützten Google-Tabelle; die E-Mail mit dem Code wird über Gmail (Google) verschickt.</li>
         <li><b>Wozu:</b> um den Code zu senden, den Zugang zu prüfen und bei Problemen zu helfen.</li>
         <li><b>Bei der Nutzung der Vollversion:</b> Der Kalender sendet deinen Code und eine zufällige Gerätekennung an unseren Server bei Google (Google Apps Script), um die bezahlten Türchen zu öffnen. Dabei erhält Google deine IP-Adresse.</li>
