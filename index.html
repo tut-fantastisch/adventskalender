@@ -686,6 +686,8 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .howto b{color:var(--red2)}
 @media (max-width:430px){.hero .kx{display:none}.hero .sub{font-size:.95rem;margin-top:12px}.arch{width:min(300px,78%)}
  .hero .divider{display:none}.status{font-size:1.05rem;margin-top:8px}.fullv{gap:4px 10px;margin-top:6px}.howto-btn{font-size:.95rem}.fv-btn{font-size:.9rem!important}
+  .gift-btn[hidden],body.winter .gift-btn{display:none}
+  .howto-btn:hover,.howto-btn:focus-visible{text-decoration-style:solid;color:#7a2a22}                        
  .board{margin-top:16px}}
 .fin-close{text-align:center;margin:26px 0 6px;padding-top:18px;border-top:1px dashed rgba(59,42,26,.3)}
 .fin-close .hand{font-size:1.3rem;color:var(--red2);margin:0 0 8px}
@@ -774,7 +776,7 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
     <p class="sub">Jeden Tag ein neues Türchen mit einer kleinen Aufgabe – 2 bis 7 Minuten Deutsch bis Heiligabend. Für jede gelöste Aufgabe leuchtet ein Stern.</p>
     <p class="divider" aria-hidden="true">✦ ❦ ✦</p>
     <p class="status" id="status"></p>
-    <p class="fullv" id="fullv"><button type="button" class="howto-btn" id="howBtn" lang="uk">ⓘ Як це працює?</button><button type="button" class="fv-btn" id="fvBtn"></button></p>
+    <p class="fullv" id="fullv"><button type="button" class="howto-btn" id="howBtn" lang="uk">ⓘ Як це працює?</button><button type="button" class="fv-btn" id="fvBtn"></button><button type="button" class="howto-btn gift-btn" id="giftBtn" lang="uk" hidden>🎁 Подарувати другу</button></p>
     <div class="testbar" role="group" aria-label="Testmodus">
       <b>🧪 Testmodus</b>
       <label>Datum: <select id="tbDay"></select></label>
@@ -1492,7 +1494,8 @@ function paywall(d,msg,reEnter,giftOnly){
 
 /* Knopf unter dem Status: Vollversion jederzeit erreichbar */
 function refreshFullBtn(){const b=$('#fvBtn');if(!b)return;
-  if(ST.code){b.textContent='✦ Повна версія активна · 🎁 Подарувати';b.classList.add('on');b.onclick=()=>openAccess(true);b.setAttribute('lang','uk');}
+  const g=$('#giftBtn');if(g){g.hidden=!ST.code;g.onclick=()=>openAccess(true);}
+  if(ST.code){b.textContent='✦ Повна версія активна';b.classList.add('on');b.onclick=null;b.setAttribute('lang','uk');}
   else{b.textContent='✦ Повна версія – '+PRICE_LABEL;b.classList.remove('on');b.onclick=openAccess;b.setAttribute('lang','uk');}}
 function openAccess(giftMode){giftMode=giftMode===true;
   stopSpeech();curDay=null;const sh=$('#sheet');lastFocus=lastFocus||document.activeElement;sh.innerHTML='';sh.scrollTop=0;
