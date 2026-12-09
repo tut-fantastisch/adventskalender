@@ -738,8 +738,17 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .paywall .btn{font-size:1.05rem;padding:.7em 1.3em;margin-top:6px}
 .paywall .pw-small{font-size:.9rem;color:var(--muted)}
 .paywall .pw-small a{color:var(--red2)}
-.pw-code{margin:18px auto 0;padding-top:14px;border-top:1px dashed rgba(59,42,26,.3);max-width:26em}
-.pw-code summary{cursor:pointer;color:var(--red2);font-size:1rem}
+.pw-code{margin:2px auto 16px;max-width:26em;text-align:center}
+.pw-code summary{list-style:none;display:inline-flex;align-items:center;gap:.4em;position:relative;overflow:hidden;cursor:pointer;padding:.6em 1.4em;border-radius:999px;color:var(--red2);font-size:1rem;font-weight:600;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,246,222,.45) 55%,rgba(240,207,126,.28));border:1px solid rgba(201,154,62,.75);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 6px rgba(201,154,62,.18),0 4px 14px rgba(59,42,26,.16);transition:transform .2s,box-shadow .2s}
+.pw-code summary::-webkit-details-marker{display:none}
+.pw-code summary::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:pillShine 5s ease-in-out 1.2s infinite}
+@keyframes pillShine{0%,70%{left:-60%}100%{left:130%}}
+.pw-code summary:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 6px rgba(201,154,62,.18),0 7px 18px rgba(59,42,26,.2)}
+.pw-code summary:focus-visible{outline:2px dashed var(--gold);outline-offset:3px}
+.pw-code[open] summary{background:linear-gradient(180deg,rgba(255,248,230,.9),rgba(240,207,126,.35));box-shadow:inset 0 2px 5px rgba(59,42,26,.15)}
+.pw-code[open] summary::after{animation:none}
+.pw-codebox{margin-top:12px;padding:12px 10px 4px;border:1px dashed rgba(59,42,26,.3);border-radius:4px;background:rgba(255,250,236,.55);animation:ccIn .3s ease both}
+@media (prefers-reduced-motion:reduce){.pw-code summary::after{animation:none}}
 .pw-code .row{justify-content:center}
 .pw-code input{font:inherit;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;text-align:center;width:13em;max-width:100%;padding:.5em .7em;border:1.5px solid rgba(59,42,26,.35);border-radius:2px;background:#fbf3de;color:var(--text)}
 .pw-bmsg{margin:.5em auto 0;max-width:24em}
@@ -1528,6 +1537,10 @@ function checkMail(v){
 function paywall(d,msg,reEnter,giftOnly){
   const w=h(`<div class="paywall">
     ${d?'<div class="pw-star" aria-hidden="true">✦</div>':'<div class="pw-img"><img src="og-adventskalender.png" alt="Hinter dem Türchen – Adventskalender für Deutschlernende" width="1200" height="630"></div>'}
+        <details class="pw-code"${reEnter||msg?' open':''}><summary lang="uk"><span>У мене вже є код</span> <span aria-hidden="true">✨</span></summary>
+      <div class="pw-codebox"><div class="row"><input type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="HDT-XXXX-XXXX" aria-label="Код доступу"><button type="button" class="btn act">Активувати</button></div>
+      <p class="pw-small" lang="uk">Код прийшов тобі на e-mail після оплати. Він працює одночасно щонайбільше на 3 пристроях.</p>
+      <p class="pw-msg" aria-live="polite"></p></div></details>
     <h3 lang="uk">Це віконце – у повній версії</h3>
     <p lang="uk">Щодня – маленьке завдання з німецької на 2–7 хвилин. Віконця 1–3 – безкоштовні, у повній версії на тебе чекають ще 21:</p>
     <ul class="pw-list" lang="uk">
@@ -1548,11 +1561,8 @@ function paywall(d,msg,reEnter,giftOnly){
     <button type="button" class="btn buy">✦ Отримати доступ</button>
     <p class="pw-msg pw-bmsg" aria-live="polite"></p>
     <button type="button" class="pw-giftlink" lang="uk">🎁 Подарувати комусь</button>
-    <p class="pw-small" lang="uk"><span class="pw-how">Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати повернися сюди – календар відкриється сам, а код доступу прийде на вказаний e-mail.</span><br>Доступ діє до 13 січня 2027 р., одночасно щонайбільше на 3 пристроях. Натискаючи кнопку оплати, ти погоджуєшся з <a href="rechtliches.html#oferta" target="_blank" rel="noopener">публічною офертою</a>.</p>
-    <details class="pw-code"${reEnter?' open':''}><summary lang="uk">У мене вже є код</summary>
-      <div class="row"><input type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="HDT-XXXX-XXXX" aria-label="Код доступу"><button type="button" class="btn act">Активувати</button></div>
-      <p class="pw-small" lang="uk">Код прийшов тобі на e-mail після оплати. Він працює одночасно щонайбільше на 3 пристроях.</p></details>
-    <p class="pw-msg" aria-live="polite"></p></div>`);
+    <p class="pw-small" lang="uk"><span class="pw-how">Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати повернися сюди – календар відкриється сам, а код доступу прийде на вказаний e-mail.</span>
+    </p></div>`);
   const m=$('.pw-msg:not(.pw-bmsg)',w),bm=$('.pw-bmsg',w),inp=$('.pw-code input',w),mail=$('.b-mail',w),buyB=$('.buy',w),actB=$('.act',w);
   const gBox=$('.pw-gift',w),gMail=$('.g-mail',w),gFrom=$('.g-from',w),gLink=$('.pw-giftlink',w);
   let gift=false;const buyLabel=()=>gift?'🎁 Подарувати доступ':'✦ Отримати доступ';
@@ -1604,7 +1614,7 @@ function paywall(d,msg,reEnter,giftOnly){
           ${r.mailLater?`<p>З цим e-mail календар уже оплачено – платити вдруге не треба. Лист із твоїм кодом прийде на <b>${esc2(em)}</b> трохи пізніше (протягом доби).</p>
           <p class="s">Потрібно терміново? Напиши мені в <a href="https://www.threads.com/@tut_fantastisch" target="_blank" rel="noopener">Threads @tut_fantastisch</a> – допоможу.</p>`
           :`<p>З цим e-mail календар уже оплачено – платити вдруге не треба. Ми щойно ще раз надіслали твій код на <b>${esc2(em)}</b>.</p>
-          <p class="s">Натисни <b>«✦ Відкрити календар»</b> у листі – або введи код нижче. Лист не прийшов? Зазирни в «Спам».</p>`}
+          <p class="s">Натисни <b>«✦ Відкрити календар»</b> у листі – або введи код у полі вгорі. Лист не прийшов? Зазирни в «Спам».</p>`}
           <button type="button" class="other">Ввести інший e-mail</button></div>`);
         buyB.before(card);sfx('star');
         $('.other',card).onclick=()=>{card.remove();hide.forEach(x=>x&&(x.hidden=false));gLink.hidden=!!giftOnly;upd();mail.focus();};
