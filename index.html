@@ -1678,7 +1678,7 @@ function showCodeCard(o){
   const e=t=>String(t||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'})[c]);
   const code=e(o.code),to=e(o.to);
   const link=location.origin+location.pathname+'#code='+encodeURIComponent(o.code);
-  const msg='Привіт! 🎁 У мене для тебе подарунок – адвент-календар з німецької «Hinter dem Türchen» (A2–B1).\nВідкрий це посилання – календар відкриється сам:\n'+link+'\n\nТвій код доступу: '+o.code;
+  const msg='Привіт! 🎁 У мене для тебе подарунок – адвент-календар німецької «Hinter dem Türchen» (A2–B1).\nВідкрий це посилання – календар відкриється сам:\n'+link+'\n\nТвій код доступу: '+o.code;
   const body=o.gift
     ?`<div class="ic">🎁</div><p class="t">Подарунок оплачено!</p><p>Подарунковий код:</p><div class="code">${code}</div>
       <div class="row"><button type="button" class="share">Поділитися</button><button type="button" class="copy">Копіювати код</button></div><p class="done" aria-live="polite"></p>
@@ -1702,43 +1702,58 @@ function showCodeCard(o){
 }
 /* Nach der Zahlung zurück im Kalender: Zugang automatisch abholen */
 let claimTries=0,claimBusy=false;
+/* The payment page may bring the buyer back in a NEW tab, while the old tab is still polling.
+   So the result is parked in localStorage (done:{…}) and the card is shown in whichever tab the buyer is looking at. */
+const readKey=k=>{try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}};
+const dropKey=k=>{try{localStorage.removeItem(k);}catch(e){}};
+function showParked(k){
+  const p=readKey(k);if(!p||!p.done||document.hidden)return false;
+  dropKey(k);showCodeCard(p.done);return true;
+}
 async function claimPending(){
-  let p=null;try{p=JSON.parse(localStorage.getItem(PENDING_KEY)||'null');}catch(e){}
-  if(!p||!p.order)return;
-  if(ST.code||Date.now()-p.t>2*864e5){try{localStorage.removeItem(PENDING_KEY);}catch(e){}return;}
+  if(showParked(PENDING_KEY))return;
+  const p=readKey(PENDING_KEY);
+  if(!p||!p.order||p.done)return;
+  if(Date.now()-p.t>2*864e5){dropKey(PENDING_KEY);return;}
   const fresh=Date.now()-p.t<30*60*1000; // only right after returning from the payment page
   if(claimBusy||claimTries>=(fresh?90:1))return;claimBusy=true;claimTries++;
-  if(fresh&&claimTries===2)toast('Перевіряємо оплату …');
+  if(fresh&&claimTries===2&&!document.hidden)toast('Перевіряємо оплату …');
   try{const r=await api('claim',{order:p.order,deviceId:deviceId()});
-    if(r.ok&&r.code){ST.code=r.code;save();clearDoorCache();try{localStorage.removeItem(PENDING_KEY);}catch(e){}
-      refreshFullBtn();sfx('star');burst(innerWidth/2,innerHeight/3,30);
+    if(r.ok&&r.code){
+      try{localStorage.setItem(PENDING_KEY,JSON.stringify({...p,done:{code:r.code,mailLater:!!r.mailLater}}));}catch(e){}
+      ST.code=r.code;save();clearDoorCache();
+      refreshFullBtn();refreshDoors&&refreshDoors();
       if(curDay&&!dayData(curDay).render)openModal(curDay);else if($('#modal').classList.contains('show')&&$('#sheet .paywall'))closeModal();
-      showCodeCard({code:r.code,mailLater:!!r.mailLater});claimBusy=false;return;}
-    if(r.error==='not_found'){try{localStorage.removeItem(PENDING_KEY);}catch(e){}claimBusy=false;return;}
+      if(showParked(PENDING_KEY)){sfx('star');burst(innerWidth/2,innerHeight/3,30);}
+      claimBusy=false;return;}
+    if(r.error==='not_found'){dropKey(PENDING_KEY);claimBusy=false;return;}
   }catch(e){}
   claimBusy=false;if(fresh)setTimeout(claimPending,claimTries<12?5000:10000);
 }
-/* Gift: after paying, only confirm – the buyer's own device stays as it is */
+/* Gift: after paying, show the gift code – the buyer's own device stays as it is */
 const GIFT_KEY='dtfh-gift-pending';let giftTries=0,giftBusy=false;
 async function claimGift(){
-  let p=null;try{p=JSON.parse(localStorage.getItem(GIFT_KEY)||'null');}catch(e){}
-  if(!p||!p.order)return;
-  if(Date.now()-p.t>2*864e5){try{localStorage.removeItem(GIFT_KEY);}catch(e){}return;}
+  if(showParked(GIFT_KEY)){const gw=$('#sheet .gift-wait');if(gw)gw.innerHTML=`<span class="ld-star">🎁</span><p><b>Готово! Подарунок оплачено.</b> Дякую! ✦</p>`;return;}
+  const p=readKey(GIFT_KEY);
+  if(!p||!p.order||p.done)return;
+  if(Date.now()-p.t>2*864e5){dropKey(GIFT_KEY);return;}
   const fresh=Date.now()-p.t<30*60*1000;
   if(giftBusy||giftTries>=(fresh?90:1))return;giftBusy=true;giftTries++;
   try{const r=await api('claim',{order:p.order,deviceId:deviceId()});
-    if(r.ok&&r.gift){try{localStorage.removeItem(GIFT_KEY);}catch(e){}
-      const to=String(p.to||'').replace(/[<>&"]/g,'');sfx('star');burst(innerWidth/2,innerHeight/3,30);
-      const gw=$('#sheet .gift-wait');if(gw)gw.innerHTML=`<span class="ld-star">🎁</span><p><b>Готово! Подарунок оплачено.</b> Дякую! ✦</p>`;
-      if(r.code)showCodeCard({code:r.code,gift:true,to,mailLater:!!r.mailLater});
-      else toast('🎁 Подарунок оплачено – код надіслано'+(to?' на '+to:'')+'!');
+    if(r.ok&&r.gift){
+      const to=String(p.to||'').replace(/[<>&"]/g,'');
+      if(r.code){try{localStorage.setItem(GIFT_KEY,JSON.stringify({...p,done:{code:r.code,gift:true,to,mailLater:!!r.mailLater}}));}catch(e){}
+        if(showParked(GIFT_KEY)){sfx('star');burst(innerWidth/2,innerHeight/3,30);const gw=$('#sheet .gift-wait');if(gw)gw.innerHTML=`<span class="ld-star">🎁</span><p><b>Готово! Подарунок оплачено.</b> Дякую! ✦</p>`;}}
+      else{dropKey(GIFT_KEY);toast('🎁 Подарунок оплачено – код надіслано'+(to?' на '+to:'')+'!');}
       giftBusy=false;return;}
-    if(r.error==='not_found'){try{localStorage.removeItem(GIFT_KEY);}catch(e){}giftBusy=false;return;}
+    if(r.error==='not_found'){dropKey(GIFT_KEY);giftBusy=false;return;}
   }catch(e){}
   giftBusy=false;if(fresh)setTimeout(claimGift,giftTries<12?5000:10000);
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){claimTries=0;claimPending();giftTries=0;claimGift();}});
 window.addEventListener('focus',()=>{claimTries=0;claimPending();giftTries=0;claimGift();});
+/* another tab got the result while this one is visible → show the card here */
+window.addEventListener('storage',e=>{if((e.key===PENDING_KEY||e.key===GIFT_KEY)&&e.newValue&&e.newValue.indexOf('"done"')!==-1)setTimeout(()=>{claimPending();claimGift();},300);});
 /* Ein anderer Tab hat freigeschaltet (z. B. über den Link in der E-Mail) */
 window.addEventListener('storage',e=>{
   if(e.key!==KEY||!e.newValue)return;
@@ -1769,6 +1784,11 @@ function showSolved(d,body,snap,doneFn){
   /* stories stay playable */
   if($('.story',wrap)){try{const f=freshDoor(d);if(f){const fs=$$('.story',f);$$('.story',wrap).forEach((s,i)=>{if(fs[i])s.replaceWith(fs[i]);});}}catch(e){}}
   $$('[data-fx]',wrap).forEach(c=>{c.onclick=()=>wordFx(c.dataset.fx,c);c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();wordFx(c.dataset.fx,c);}};});
+    /* door 1: the envelope can still be closed and opened again */
+  const env=$('.envelope',wrap),lt=$('.letter',wrap);
+  if(env&&lt){env.setAttribute('aria-label','Umschlag schließen oder öffnen');
+    const tg=()=>{const o=!env.classList.contains('open');env.classList.toggle('open',o);if(o)setTimeout(()=>lt.classList.add('open'),500);else lt.classList.remove('open');sfx('open');};
+    env.onclick=tg;env.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg();}};}
   $('.again',bar).onclick=()=>{stopSpeech();body.innerHTML='';const D=dayData(d);
     if(D.render){try{body.append(D.render(doneFn));}catch(e){console.error(e);}}else loadPaid(d,body,doneFn);};
   body.append(bar,wrap);
