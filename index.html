@@ -290,7 +290,7 @@ h3.part{font-family:'Young Serif',serif;font-weight:400;font-size:1.2rem;margin:
 @keyframes blinkEye{0%,6%,100%{transform:scaleY(1)}3%{transform:scaleY(.1)}}
 .fxw{cursor:pointer;color:#9c6a14;background:linear-gradient(transparent 62%,rgba(240,207,126,.45) 62%);border-bottom:1.5px dotted #c99a3e;padding:0 .08em;border-radius:2px;transition:background .2s}
 .fxw:hover,.fxw:focus-visible{background:rgba(240,207,126,.55);outline:none}
-.letter .fx-hint{font-size:1rem;margin:12px 0 0}
+.letter .fx-hint{font-size:1rem;margin:12px 0 18px}
 /* Krümel: Plätzchen zerbröselt */
 .wfx .cookie{position:absolute;left:50%;top:40%;width:min(40vw,160px);margin-left:calc(min(40vw,160px)/-2);animation:ckIn .5s cubic-bezier(.3,1.5,.5,1) forwards}
 @keyframes ckIn{from{transform:scale(0) rotate(-30deg)}to{transform:scale(1) rotate(0)}}
@@ -1707,7 +1707,7 @@ async function claimPending(){
   if(!p||!p.order)return;
   if(ST.code||Date.now()-p.t>2*864e5){try{localStorage.removeItem(PENDING_KEY);}catch(e){}return;}
   const fresh=Date.now()-p.t<30*60*1000; // only right after returning from the payment page
-  if(claimBusy||claimTries>=(fresh?12:1))return;claimBusy=true;claimTries++;
+  if(claimBusy||claimTries>=(fresh?90:1))return;claimBusy=true;claimTries++;
   if(fresh&&claimTries===2)toast('Перевіряємо оплату …');
   try{const r=await api('claim',{order:p.order,deviceId:deviceId()});
     if(r.ok&&r.code){ST.code=r.code;save();clearDoorCache();try{localStorage.removeItem(PENDING_KEY);}catch(e){}
@@ -1716,7 +1716,7 @@ async function claimPending(){
       showCodeCard({code:r.code,mailLater:!!r.mailLater});claimBusy=false;return;}
     if(r.error==='not_found'){try{localStorage.removeItem(PENDING_KEY);}catch(e){}claimBusy=false;return;}
   }catch(e){}
-  claimBusy=false;if(fresh)setTimeout(claimPending,5000);
+  claimBusy=false;if(fresh)setTimeout(claimPending,claimTries<12?5000:10000);
 }
 /* Gift: after paying, only confirm – the buyer's own device stays as it is */
 const GIFT_KEY='dtfh-gift-pending';let giftTries=0,giftBusy=false;
@@ -1725,7 +1725,7 @@ async function claimGift(){
   if(!p||!p.order)return;
   if(Date.now()-p.t>2*864e5){try{localStorage.removeItem(GIFT_KEY);}catch(e){}return;}
   const fresh=Date.now()-p.t<30*60*1000;
-  if(giftBusy||giftTries>=(fresh?12:1))return;giftBusy=true;giftTries++;
+  if(giftBusy||giftTries>=(fresh?90:1))return;giftBusy=true;giftTries++;
   try{const r=await api('claim',{order:p.order,deviceId:deviceId()});
     if(r.ok&&r.gift){try{localStorage.removeItem(GIFT_KEY);}catch(e){}
       const to=String(p.to||'').replace(/[<>&"]/g,'');sfx('star');burst(innerWidth/2,innerHeight/3,30);
@@ -1735,7 +1735,7 @@ async function claimGift(){
       giftBusy=false;return;}
     if(r.error==='not_found'){try{localStorage.removeItem(GIFT_KEY);}catch(e){}giftBusy=false;return;}
   }catch(e){}
-  giftBusy=false;if(fresh)setTimeout(claimGift,5000);
+  giftBusy=false;if(fresh)setTimeout(claimGift,giftTries<12?5000:10000);
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){claimTries=0;claimPending();giftTries=0;claimGift();}});
 window.addEventListener('focus',()=>{claimTries=0;claimPending();giftTries=0;claimGift();});
@@ -1925,6 +1925,8 @@ window.addEventListener('hashchange',()=>{syncMode();refreshDoors();});
 /* ============ Init ============ */
 $('#sky').innerHTML=skySvg();
 applyToggles();buildGrid();claimPending();claimGift();
+/* Vorschau der Code-Karte ohne Zahlung: #codekarte (Geschenk) oder #codekarte-ich */
+if(/^#codekarte/.test(location.hash))setTimeout(()=>showCodeCard(location.hash==='#codekarte-ich'?{code:'HDT-TEST-0000',mailLater:false}:{code:'HDT-TEST-0000',gift:true,to:'podruga@example.com'}),600);
 $('#howBtn').onclick=openHowTo;
 if(location.hash==='#zugang'&&!winter())setTimeout(openAccess,400);
 (function(){const m=location.hash.match(/^#code=([A-Za-z0-9-]{8,20})$/);if(!m)return;
