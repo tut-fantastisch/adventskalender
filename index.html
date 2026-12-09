@@ -203,6 +203,10 @@ h3.part{font-family:'Young Serif',serif;font-weight:400;font-size:1.2rem;margin:
 .wcard.fin{font-family:'Kalam',cursive;color:var(--ok)}
 .arts{display:flex;justify-content:center;gap:10px;margin:10px 0}
 .arts.off{visibility:hidden}
+  .wcard.nope{animation:wcShake .6s ease-in-out,wcNope 1s ease-out}
+@keyframes wcShake{0%,100%{transform:none}15%{transform:translateX(-12px) rotate(-4deg)}30%{transform:translateX(10px) rotate(3deg)}45%{transform:translateX(-8px) rotate(-2deg)}60%{transform:translateX(5px) rotate(1deg)}80%{transform:translateX(-2px)}}
+@keyframes wcNope{0%,35%{border-color:#c0392b;background:#f9dcd6;box-shadow:4px 4px 0 rgba(192,57,43,.45)}}
+@media (prefers-reduced-motion:reduce){.wcard.nope{animation:wcNope 1s ease-out}}
 .art{min-width:84px;padding:.55em 1em;border-radius:3px;border:0;cursor:pointer;font-family:'Young Serif',serif;font-size:1.25rem;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.25)}
 .art.der{background:#3f6385}.art.die{background:#a8322a}.art.das{background:#3d6b4c}
 .baskets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
@@ -1314,7 +1318,7 @@ const DAYS=[
     card.innerHTML=`<span class="emo" aria-hidden="true">${list[i][3]}</span>${list[i][0]}`;card.classList.remove('pop');void card.offsetWidth;card.classList.add('pop');};
   $$('.art',w).forEach(b=>b.onclick=()=>{if(i>=list.length)return;const [word,a,tip,em]=list[i];
     if(b.dataset.a===a){sfx('right');$(`.baskets [data-a="${a}"] ul`,w).append(h(`<li>${em} ${word}</li>`));fb.className='fb good';fb.textContent=tip?'✦ '+tip:'✦ Richtig!';i++;show();}
-    else{sfx('wrong');card.classList.add('shake');setTimeout(()=>card.classList.remove('shake'),400);fb.className='fb';fb.textContent='Noch einmal!'+(tip?' Tipp: '+tip:'');}});
+    else{sfx('wrong');card.classList.remove('nope');void card.offsetWidth;card.classList.add('nope');setTimeout(()=>card.classList.remove('nope'),1000);fb.className='fb';fb.textContent='Noch einmal :)'+(tip?' Tipp: '+tip:'');}});
   show();return w;}},
 
 {d:3,fmt:'Hörgeschichte',title:'Post von früher',ic:'ear',ua:'Послухай історію про лист із минулого (кнопка ▶) і дай відповіді на запитання. Текст можна показати.',
