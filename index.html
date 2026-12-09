@@ -187,6 +187,7 @@ h3.part{font-family:'Young Serif',serif;font-weight:400;font-size:1.2rem;margin:
 /* Comic */
 .comic{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
 @media (max-width:620px){.comic{grid-template-columns:1fr}}
+  @media (max-width:620px){.panel svg{max-width:230px;margin:4px auto 0}}
 .panel{margin:0;background:#fbf6ea;border:2.5px solid var(--text);border-radius:3px;padding:10px;display:flex;flex-direction:column;gap:6px;opacity:0;animation:panelIn .6s forwards}
 .panel .cap{font-family:'Kalam',cursive;font-size:.95rem;color:var(--muted)}
 .bubble{position:relative;align-self:flex-start;max-width:96%;background:#fff;border:2px solid var(--text);border-radius:14px;padding:.4em .7em;font-family:'Kalam',cursive;font-size:1.2rem;line-height:1.3}
