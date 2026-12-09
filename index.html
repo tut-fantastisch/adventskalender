@@ -1678,7 +1678,7 @@ function showCodeCard(o){
   const e=t=>String(t||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'})[c]);
   const code=e(o.code),to=e(o.to);
   const link=location.origin+location.pathname+'#code='+encodeURIComponent(o.code);
-  const msg='Привіт! 🎁 У мене для тебе подарунок – адвент-календар німецької «Hinter dem Türchen» (A2–B1).\nВідкрий це посилання – календар відкриється сам:\n'+link+'\n\nТвій код доступу: '+o.code;
+  const msg='Привіт! 🎁 У мене для тебе подарунок – адвент-календар з німецької «Hinter dem Türchen» (A2–B1).\nВідкрий це посилання – календар відкриється сам:\n'+link+'\n\nТвій код доступу: '+o.code;
   const body=o.gift
     ?`<div class="ic">🎁</div><p class="t">Подарунок оплачено!</p><p>Подарунковий код:</p><div class="code">${code}</div>
       <div class="row"><button type="button" class="share">Поділитися</button><button type="button" class="copy">Копіювати код</button></div><p class="done" aria-live="polite"></p>
