@@ -385,6 +385,9 @@ textarea{width:100%;min-height:140px;font:inherit;font-size:1.05rem;padding:12px
 footer{position:relative;z-index:2;margin-top:auto;padding:18px 16px 22px;text-align:center;font-size:.9rem;color:#b9b2a2;border-top:1px solid rgba(240,207,126,.15);background:rgba(8,13,22,.6)}
 footer a,footer button.link{color:var(--gold2);background:none;border:0;padding:0;cursor:pointer;font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
 footer p{margin:.25em 0}
+footer .reset-btn{margin-top:12px;padding:.45em 1.1em;font:inherit;font-size:.9rem;color:#cfc6b2;background:rgba(255,255,255,.04);border:1px solid rgba(240,207,126,.35);border-radius:999px;cursor:pointer;transition:background .2s,border-color .2s}
+footer .reset-btn:hover{background:rgba(240,207,126,.12);border-color:rgba(240,207,126,.6)}
+footer .reset-btn.warn{color:#ffd9d0;border-color:#d0705a;background:rgba(208,112,90,.18)}
 
 /* Toast & sparkles */
 .toast{position:fixed;left:50%;bottom:24px;z-index:90;transform:translate(-50%,30px);opacity:0;transition:all .4s;background:var(--paper);color:var(--text);font-family:'Kalam',cursive;font-size:1.1rem;padding:.5em 1.1em;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.5);pointer-events:none;max-width:90vw;text-align:center}
@@ -861,7 +864,8 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 
 <footer>
   <p>© 2026 interactive tools by Ella · <a href="https://www.threads.com/@tut_fantastisch" rel="noopener">@tut_fantastisch</a></p>
-  <p lang="uk"><a href="rechtliches.html#oferta">Оферта</a> · <a href="rechtliches.html#datenschutz">Конфіденційність</a> · <button class="link" id="footReset">Скинути прогрес</button></p>
+  <p lang="uk"><a href="rechtliches.html#oferta">Оферта</a> · <a href="rechtliches.html#datenschutz">Конфіденційність</a></p>
+  <p><button class="reset-btn" id="footReset">↺ Скинути прогрес</button></p>
 </footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -1809,13 +1813,13 @@ function openPrivacy(){
 
 
 /* ============ Reset & test bar ============ */
-function resetProgress(btn,label){
-  if(!btn.dataset.sure){btn.dataset.sure=1;btn.textContent='Wirklich alles löschen? Noch einmal tippen';btn.classList.add('warn');
+function resetProgress(btn,label,ask){
+  if(!btn.dataset.sure){btn.dataset.sure=1;btn.textContent=ask||'Wirklich alles löschen? Noch einmal tippen';btn.classList.add('warn');
     setTimeout(()=>{if(btn.dataset.sure){delete btn.dataset.sure;btn.textContent=label;btn.classList.remove('warn');}},4000);return;}
   delete btn.dataset.sure;btn.textContent=label;btn.classList.remove('warn');
   ST.opened={};ST.done={};ST.wish='';save();clearSnaps();$$('.door').forEach(b=>b.classList.remove('open'));refreshDoors();$('.sky')&&$('.sky').classList.remove('full');toast('↺ Alles zurückgesetzt – der Himmel ist wieder dunkel.');
 }
-$('#footReset').onclick=e=>resetProgress(e.currentTarget,'Скинути прогрес');
+$('#footReset').onclick=e=>resetProgress(e.currentTarget,'↺ Скинути прогрес','Точно все скинути? Натисни ще раз');
 $('#tbReset').onclick=e=>resetProgress(e.currentTarget,'↺ Fortschritt zurücksetzen');
 (function(){const sel=$('#tbDay');
   sel.append(h('<option value="vorschau">alle Türchen offen</option>'),h('<option value="tag-0">20. November (vor dem Start)</option>'));
