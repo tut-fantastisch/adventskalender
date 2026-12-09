@@ -741,6 +741,7 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .pw-code{margin:2px auto 16px;max-width:26em;text-align:center}
 .pw-code summary{list-style:none;display:inline-flex;align-items:center;gap:.4em;position:relative;overflow:hidden;cursor:pointer;padding:.6em 1.4em;border-radius:999px;color:var(--red2);font-size:1rem;font-weight:600;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,246,222,.45) 55%,rgba(240,207,126,.28));border:1px solid rgba(201,154,62,.75);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 6px rgba(201,154,62,.18),0 4px 14px rgba(59,42,26,.16);transition:transform .2s,box-shadow .2s}
 .pw-code summary::-webkit-details-marker{display:none}
+.pw-code .spk.green{font-size:1.25em;line-height:1;background:linear-gradient(160deg,#9d8fd0 10%,#5e4f92 50%,#34295c 90%);-webkit-background-clip:text;background-clip:text}
 .pw-code summary::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:pillShine 5s ease-in-out 1.2s infinite}
 @keyframes pillShine{0%,70%{left:-60%}100%{left:130%}}
 .pw-code summary:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 6px rgba(201,154,62,.18),0 7px 18px rgba(59,42,26,.2)}
@@ -1537,7 +1538,7 @@ function checkMail(v){
 function paywall(d,msg,reEnter,giftOnly){
   const w=h(`<div class="paywall">
     ${d?'<div class="pw-star" aria-hidden="true">✦</div>':'<div class="pw-img"><img src="og-adventskalender.png" alt="Hinter dem Türchen – Adventskalender für Deutschlernende" width="1200" height="630"></div>'}
-        <details class="pw-code"${reEnter||msg?' open':''}><summary lang="uk"><span>У мене вже є код</span> <span aria-hidden="true">✨</span></summary>
+        <details class="pw-code"${reEnter||msg?' open':''}><summary lang="uk"><span>У мене вже є код</span> <span class="spk green" aria-hidden="true">✦</span></summary>
       <div class="pw-codebox"><div class="row"><input type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="HDT-XXXX-XXXX" aria-label="Код доступу"><button type="button" class="btn act">Активувати</button></div>
       <p class="pw-small" lang="uk">Код прийшов тобі на e-mail після оплати. Він працює одночасно щонайбільше на 3 пристроях.</p>
       <p class="pw-msg" aria-live="polite"></p></div></details>
