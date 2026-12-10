@@ -2140,20 +2140,21 @@ applyToggles();buildGrid();claimPending();claimGift();
 /* Samsung Internet im Dunkelmodus färbt Seiten selbst dunkel – das können wir nicht abschalten.
    Darum ein kurzer Hinweis, wie man es behebt (nur dort, nur einmal). */
 (function(){
-  if(!/SamsungBrowser/i.test(navigator.userAgent)||!window.matchMedia)return;
-  const mq=matchMedia('(prefers-color-scheme: dark)');let box=null;
+  /* Samsung meldet seinen Dunkelmodus der Seite nicht – darum bekommen alle Samsung-Internet-Nutzer
+     den Hinweis einmal, als Frage formuliert. Nach „Зрозуміло“ kommt er nie wieder. */
+  if(!/SamsungBrowser/i.test(navigator.userAgent))return;
+  let box=null;
   const off=()=>{try{return localStorage.getItem('dtfh-samsung-hint')==='1';}catch(e){return false;}};
   const hide=(remember)=>{if(box){box.remove();box=null;}if(remember)try{localStorage.setItem('dtfh-samsung-hint','1');}catch(e){}};
-  const show=()=>{if(box||off()||!mq.matches)return;
+  const show=()=>{if(box||off())return;
     const url=location.host+location.pathname+(ST.code?'?code='+encodeURIComponent(ST.code):'');
     const chrome='intent://'+url+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps/details?id=com.android.chrome')+';end';
-    box=h(`<div class="sam-hint" role="status" lang="uk"><p>🌙 Браузер Samsung затемнює календар, тому кольори виглядають не так, як задумано.</p>
-      <p><b>Як виправити за 5 секунд:</b> натисни <b>☰</b> внизу екрана → <b>«Світлий режим»</b>.</p>
+    box=h(`<div class="sam-hint" role="status" lang="uk"><p>🌙 Календар виглядає темним? Це браузер Samsung затемнює сайти – так він не задуманий.</p>
+      <p><b>Як виправити за 5 секунд:</b> натисни <b>⋮</b> (три крапки) внизу екрана → <b>«Світлі сайти»</b> <span style="white-space:nowrap">(Light sites)</span>.</p>
       <p class="sm">Або <a href="${chrome}">відкрий календар у Chrome →</a>${ST.code?' Доступ перенесеться сам (це буде ще один із 3 пристроїв).':''}</p>
       <button type="button">Зрозуміло ✕</button></div>`);
     $('button',box).onclick=()=>hide(true);document.body.append(box);};
-  mq.addEventListener&&mq.addEventListener('change',e=>{if(!e.matches)hide(false);else show();});
-  setTimeout(show,1500);
+  setTimeout(show,5500); /* erst nach dem UA-Hinweis, damit sich nichts überlappt */
 })();
 /* Vorschau der Code-Karte ohne Zahlung: #codekarte (Geschenk) oder #codekarte-ich */
 if(/^#codekarte/.test(location.hash))setTimeout(()=>showCodeCard(location.hash==='#codekarte-ich'?{code:'HDT-TEST-0000',mailLater:false}:{code:'HDT-TEST-0000',gift:true,to:'podruga@example.com'}),600);
