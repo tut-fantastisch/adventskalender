@@ -860,7 +860,8 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .pw-sug.bad{color:var(--red2)}
 .pw-sug button{font:inherit;font-size:.9rem;margin-left:4px;padding:.15em .6em;border:1px solid var(--red2);border-radius:2px;background:#fbf3de;color:var(--red2);cursor:pointer}
 
-.pw-giftlink{display:block;margin:.7em auto 0;background:none;border:0;padding:.3em .5em;font:inherit;font-size:1rem;color:var(--red2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.paywall .btn.buy{font-size:1.2rem;padding:.7em 1.3em}
+.pw-giftlink{display:block;margin:.7em auto 0;background:none;border:0;padding:.3em .5em;font:inherit;font-size:1.1rem;color:var(--red2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .pw-gift{margin-top:6px}
 .pw-giftlink[hidden],.pw-gift[hidden],.pw-code[hidden]{display:none}
 .pw-msg{min-height:1.4em;font-size:.95rem;color:var(--red2);margin:.6em 0 0}
@@ -1735,14 +1736,14 @@ function paywall(d,msg,reEnter,giftOnly){
     </div>
     <label class="pw-mail main-mail" lang="uk"><span>Твій e-mail – сюди прийде код доступу</span><input type="email" class="b-mail" inputmode="email" autocomplete="email" placeholder="name@gmail.com" aria-label="Твій e-mail"></label>
     <p class="pw-to" lang="uk" hidden></p>
-    <button type="button" class="btn buy">✦ Отримати доступ</button>
+    <button type="button" class="btn buy">✦ Хочу всі 24 віконця</button>
     <p class="pw-msg pw-bmsg" aria-live="polite"></p>
     <button type="button" class="pw-giftlink" lang="uk">🎁 Подарувати комусь</button>
     <p class="pw-small" lang="uk"><span class="pw-how">Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати повернися сюди – календар відкриється сам, а код доступу прийде на вказаний e-mail.</span> Доступ діє до 13 січня 2027 р., одночасно щонайбільше на 3 пристроях. Натискаючи кнопку оплати, ти погоджуєшся з <a href="rechtliches.html#oferta" target="_blank" rel="noopener">публічною офертою</a>.</p>
     </p></div>`);
   const m=$('.pw-msg:not(.pw-bmsg)',w),bm=$('.pw-bmsg',w),inp=$('.pw-code input',w),mail=$('.b-mail',w),buyB=$('.buy',w),actB=$('.act',w);
   const gBox=$('.pw-gift',w),gMail=$('.g-mail',w),gFrom=$('.g-from',w),gLink=$('.pw-giftlink',w);
-  let gift=false;const buyLabel=()=>gift?'🎁 Подарувати доступ':'✦ Отримати доступ';
+  let gift=false;const buyLabel=()=>gift?'🎁 Подарувати доступ':'✦ Хочу всі 24 віконця';
   const setGift=on=>{gift=on;gBox.hidden=!on;buyB.textContent=buyLabel();bm.textContent='';
     $('.main-mail span',w).textContent=on?'Твій e-mail – сюди прийде підтвердження з копією коду':'Твій e-mail – сюди прийде код доступу';
     $('.pw-how',w).textContent=on?'Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати код одразу прийде отримувачу на вказаний e-mail, а тобі – підтвердження з копією коду. Твій власний доступ це не змінює.':'Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати повернися сюди – календар відкриється сам, а код доступу прийде на вказаний e-mail.';
