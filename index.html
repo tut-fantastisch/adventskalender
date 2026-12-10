@@ -189,6 +189,9 @@ h3.part{font-family:'Young Serif',serif;font-weight:400;font-size:1.2rem;margin:
 .transcript span{transition:background .3s,color .3s;border-radius:2px}
 .transcript span.on{background:rgba(240,207,126,.28);color:#fff}
 .story .note{font-size:.9rem;color:#c7cfdb;margin:.5em 0 0}
+.story .aufail{margin:.7em 0 .2em;padding:10px 12px;border:1px dashed rgba(240,207,126,.55);border-radius:3px;background:rgba(240,207,126,.08)}
+.story .aufail p{margin:0 0 .35em;font-size:1rem;color:#f3ead3}
+.story .tts-alt{background:none;border:0;padding:0;font:inherit;font-size:.95rem;color:#c7cfdb;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* Hörgeschichten: Bilder, die sich mit der Geschichte ändern */
 .stsc{position:relative;aspect-ratio:16/9;margin:-4px -4px 14px;border-radius:3px;overflow:hidden;background:#1d1838;box-shadow:inset 0 0 0 1px rgba(240,207,126,.35),0 6px 18px rgba(0,0,0,.25);animation:stscIn 1.4s ease both}
 .stsc>svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.8s ease;transform-origin:50% 60%}
@@ -1193,13 +1196,22 @@ const AUDIO_DIR='audio/';
 const AUDIO_INTRO=1.0, AUDIO_OUTRO=2.5; /* Musik vor/nach der Stimme (Sekunden) */
 const audioFile=d=>`${AUDIO_DIR}tuer-${String(d).padStart(2,'0')}.mp3`;
 const AUDIO_MEM={};
-function paidAudio(day){
-  if(AUDIO_MEM[day])return Promise.resolve(AUDIO_MEM[day]);
-  if(!ST.code)return Promise.reject(new Error('no_code'));
-  return api('audio',{code:ST.code,deviceId:deviceId(),day}).then(r=>{
-    if(!r.ok||!r.data)throw new Error(r.error||'no_audio');
-    const bin=atob(r.data),buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
-    return AUDIO_MEM[day]=URL.createObjectURL(new Blob([buf],{type:r.mime||'audio/mpeg'}));});
+/* Aufnahmen der bezahlten Türchen: einmal geladen, bleiben sie im Browser gespeichert
+   (beim nächsten Hören sofort da, auch bei schwachem Internet). Nach der Saison und bei „Скинути прогрес“ wird aufgeräumt. */
+const AUDIO_STORE='dtfh-audio-v1',audKey=d=>new URL('aud-store/tuer-'+d,location.href).href;
+async function audioFromStore(day){try{if(!('caches' in window))return null;const c=await caches.open(AUDIO_STORE),r=await c.match(audKey(day));if(!r)return null;const b=await r.blob();return b.size>10000?URL.createObjectURL(b):null;}catch(e){return null;}}
+async function audioToStore(day,blob){try{if(!('caches' in window))return;const c=await caches.open(AUDIO_STORE);await c.put(audKey(day),new Response(blob,{headers:{'Content-Type':'audio/mpeg'}}));}catch(e){}}
+function clearAudioStore(){try{if('caches' in window)caches.delete(AUDIO_STORE);}catch(e){}Object.keys(AUDIO_MEM).forEach(k=>delete AUDIO_MEM[k]);}
+async function paidAudio(day){
+  if(AUDIO_MEM[day])return AUDIO_MEM[day];
+  if(!ST.code)throw new Error('no_code');
+  const stored=await audioFromStore(day);if(stored)return AUDIO_MEM[day]=stored;
+  const once=()=>api('audio',{code:ST.code,deviceId:deviceId(),day}).then(r=>{if(!r||!r.ok||!r.data)throw new Error((r&&r.error)||'no_audio');return r;});
+  let r;try{r=await once();}
+  catch(e){if(/invalid_code|device|not_yet|season_over|no_code/.test(e.message))throw e;await new Promise(z=>setTimeout(z,1500));r=await once();} /* ein stiller zweiter Versuch */
+  const bin=atob(r.data),buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
+  const blob=new Blob([buf],{type:r.mime||'audio/mpeg'});audioToStore(day,blob);
+  return AUDIO_MEM[day]=URL.createObjectURL(blob);
 }
 /* ---- Story-Szenen: kleines Zeichen-Set (SC) für animierte Bilder zu den Hörgeschichten ---- */
 const SC=(()=>{
@@ -1306,6 +1318,7 @@ function story(sents,day,scn){
   const w=h(`<div class="story">${scs?`<div class="stsc" aria-hidden="true">${scs.map(x=>x.svg).join('')}<div class="stsc-end"><span class="e">Ende</span>${[[18,30,0],[80,24,.5],[26,72,.9],[76,70,.3],[50,14,1.2],[90,48,.7],[10,52,1.5]].map(([x,y,d])=>`<i style="left:${x}%;top:${y}%;animation-delay:${d}s">✦</i>`).join('')}</div></div>`:''}<div class="row"><button type="button" class="btn play">▶ Anhören</button><button type="button" class="btn ghost slow" aria-pressed="false">langsamer</button><button type="button" class="btn ghost txt">Text zeigen</button></div>
     <div class="wave" aria-hidden="true">${'<i></i>'.repeat(18)}</div>
     <div class="seek"><button type="button" class="sk-btn rw" aria-label="5 Sekunden zurück">⟲ 5 s</button><input type="range" class="pos" min="0" max="1000" value="0" step="1" aria-label="Position in der Geschichte" hidden><span class="tm" hidden>0:00 / 0:00</span><button type="button" class="sk-btn ff" aria-label="5 Sekunden vor">5 s ⟳</button></div>
+    <div class="aufail" hidden><p>🎧 Запис не завантажився – мабуть, інтернет зараз слабкий. Натисни <b>«↻ Спробувати ще раз»</b>.</p><button type="button" class="tts-alt">або послухати голос пристрою замість запису</button></div>
     <div class="transcript" hidden>${sents.map((s,i)=>`<span data-i="${i}">${s}</span>`).join(' ')}</div><p class="note">Tipp: Hör zuerst nur zu. Dann lies mit.</p><p class="note ua-note">UA · Покажи текст і торкнись речення, щоб побачити переклад.</p></div>`);
   if(sents.some(x=>UA_TR[x]))$$('.transcript span[data-i]',w).forEach(sp=>{sp.classList.add('trn');sp.onclick=()=>{if(!document.body.classList.contains('ua-on'))return;const t=UA_TR[sents[+sp.dataset.i]];if(!t)return;const nx=sp.nextElementSibling;if(nx&&nx.classList.contains('tr')){nx.remove();return;}const el=document.createElement('span');el.className='tr';el.lang='uk';el.textContent=t;sp.after(el);};});
   $$('.wave i',w).forEach((b,i)=>b.style.animationDelay=(i*0.07%0.9)+'s');
@@ -1333,13 +1346,19 @@ function story(sents,day,scn){
   au.addEventListener('seeked',()=>{showPos();mark(sentAt(au.currentTime));});
   pos.addEventListener('input',()=>{dragging=true;if(isFinite(au.duration))tm.textContent=fmt(pos.value/1000*au.duration)+' / '+fmt(au.duration);});
   pos.addEventListener('change',()=>{dragging=false;if(mode==='audio'&&isFinite(au.duration))au.currentTime=pos.value/1000*au.duration;});
-  au.addEventListener('error',()=>{mode='tts';});
+  const fail=$('.aufail',w);let tries=0;
+  function failed(){if(mode==='tts')return;mode='failed';stop();play.disabled=false;play.innerHTML='↻ Спробувати ще раз';fail.hidden=false;}
+  function loadAudio(){
+    fail.hidden=true;mode='pending';
+    if(day<4){play.innerHTML='▶ Anhören';au.src=audioFile(day)+(tries?'?r='+tries:'');tries++;return;}
+    play.disabled=true;play.innerHTML='⏳ Аудіо завантажується …';
+    paidAudio(day).then(url=>{au.src=url;play.disabled=false;play.innerHTML='▶ Anhören';}).catch(()=>failed());
+  }
+  $('.tts-alt',w).onclick=()=>{fail.hidden=true;mode='tts';play.innerHTML='▶ Anhören';play.click();};
+  au.addEventListener('error',()=>{if(au.getAttribute('src'))failed();});
   au.addEventListener('timeupdate',()=>{showPos();if(mode==='audio'&&playing)mark(sentAt(au.currentTime));});
   au.addEventListener('ended',()=>{stop();mark(-1);fin(true);});
-  if(day&&day<4)au.src=audioFile(day);
-  else if(day){play.disabled=true;play.innerHTML='⏳ Аудіо завантажується …';
-    paidAudio(day).then(url=>{au.src=url;}).catch(()=>{mode='tts';note.textContent='Аудіо зараз недоступне – слухай голос пристрою або читай текст.';})
-      .finally(()=>{play.disabled=false;play.innerHTML='▶ Anhören';});}
+  if(day)loadAudio();
 
   /* --- Gerätestimme (Ersatz) --- */
   const has='speechSynthesis' in window;
@@ -1356,10 +1375,11 @@ function story(sents,day,scn){
 
   play.onclick=()=>{
     if(playing){tok++;if(mode==='audio')au.pause();else speechSynthesis.cancel();stop();play.innerHTML='▶ Weiter';return;}
-    if(mode==='pending'){play.disabled=true;let n=0;const iv=setInterval(()=>{if(mode!=='pending'||++n>40){clearInterval(iv);if(mode==='pending')mode='tts';play.disabled=false;play.click();}},100);return;}
+    if(mode==='failed'){loadAudio();return;}
+    if(mode==='pending'){play.disabled=true;let n=0;const iv=setInterval(()=>{if(mode!=='pending'||++n>200){clearInterval(iv);play.disabled=false;if(mode==='pending')failed();else if(mode==='audio')play.click();}},150);return;}
     stopSpeech();tok++;playing=true;fin(false);w.classList.add('playing');play.innerHTML='❚❚ Pause';
     currentSpeech=()=>{tok++;au.pause();stop();};
-    if(mode==='audio'){au.playbackRate=rate<.9?.85:1;au.preservesPitch=true;au.play().catch(()=>{mode='tts';stop();play.click();});return;}
+    if(mode==='audio'){au.playbackRate=rate<.9?.85:1;au.preservesPitch=true;au.play().catch(()=>{stop();});return;}
     if(!has){stop();tr.hidden=false;note.textContent='Dein Browser kann leider nicht vorlesen – lies die Geschichte einfach mit.';return;}
     if(!germanVoice())note.textContent='Hinweis: Auf deinem Gerät ist keine deutsche Stimme installiert – die Aussprache kann ungewohnt klingen.';
     speakFrom(idx,tok);
@@ -1610,7 +1630,7 @@ function refreshDoors(){
   else if(nw.getMonth()===11&&nw.getDate()<=24)line=`Heute ist der ${nw.getDate()}. Dezember – Türchen ${nw.getDate()} wartet auf dich.`;
   else line='Alle Türchen sind offen – bis zum 13. Januar. Frohe Weihnachten!';
   st.innerHTML=line!==null?`${line}<br><b>${n}</b> von 24 Sternen leuchten.`:FAREWELL(n);
-  document.body.classList.toggle('winter',winter());
+  document.body.classList.toggle('winter',winter());if(winter())clearAudioStore();
   litSky($('#sky svg'));litVillage();document.body.classList.toggle('allDone',n>=24);document.body.classList.toggle('xmasOn',!!ST.done[24]);
   {const left=24-n,W=winter()&&left>0;$('.xmas .xm-de').textContent=W?'Dein Weihnachtsstern leuchtet weiter. Bis zum nächsten Advent! ✦':left<=0?'Alle 24 Türchen geschafft – dein Himmel leuchtet. ✦':`Dein Weihnachtsstern leuchtet! ${left===1?'Ein Türchen wartet':'Noch '+left+' Türchen warten'} bis zum 13. Januar auf dich. ✦`;
    $('.xmas .xm-ua').textContent=W?'Твоя різдвяна зірка сяє й далі. До наступного адвенту! ✦':left<=0?'Усі 24 віконця пройдено – твоє небо сяє. Веселого Різдва!':`Твоя різдвяна зірка сяє! ${left===1?'Ще одне віконце чекає':'Ще '+left+' '+uaWindows(left)+' чекають'} на тебе до 13 січня.`;}
@@ -1739,7 +1759,7 @@ function paywall(d,msg,reEnter,giftOnly){
     <button type="button" class="btn buy">✦ Хочу всі 24 віконця</button>
     <p class="pw-msg pw-bmsg" aria-live="polite"></p>
     <button type="button" class="pw-giftlink" lang="uk">🎁 Подарувати комусь</button>
-    <p class="pw-small" lang="uk"><span class="pw-how">Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати повернися сюди – календар відкриється сам, а код доступу прийде на вказаний e-mail.</span> Доступ діє до 13 січня 2027 р., одночасно щонайбільше на 3 пристроях. Натискаючи кнопку оплати, ти погоджуєшся з <a href="rechtliches.html#oferta" target="_blank" rel="noopener">публічною офертою</a>.</p>
+    <p class="pw-small" lang="uk"><span class="pw-how">Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати повернися сюди – календар відкриється сам, а код доступу прийде на вказаний e-mail.</span>Доступ діє до 13 січня 2027 р., одночасно щонайбільше на 3 пристроях. Натискаючи кнопку оплати, ти погоджуєшся з <a href="rechtliches.html#oferta" target="_blank" rel="noopener">публічною офертою</a>.</p>
     </p></div>`);
   const m=$('.pw-msg:not(.pw-bmsg)',w),bm=$('.pw-bmsg',w),inp=$('.pw-code input',w),mail=$('.b-mail',w),buyB=$('.buy',w),actB=$('.act',w);
   const gBox=$('.pw-gift',w),gMail=$('.g-mail',w),gFrom=$('.g-from',w),gLink=$('.pw-giftlink',w);
@@ -2085,7 +2105,7 @@ function resetProgress(btn,label,ask){
   if(!btn.dataset.sure){btn.dataset.sure=1;btn.textContent=ask||'Wirklich alles löschen? Noch einmal tippen';btn.classList.add('warn');
     setTimeout(()=>{if(btn.dataset.sure){delete btn.dataset.sure;btn.textContent=label;btn.classList.remove('warn');}},4000);return;}
   delete btn.dataset.sure;btn.textContent=label;btn.classList.remove('warn');
-  ST.opened={};ST.done={};ST.wish='';save();clearSnaps();$$('.door').forEach(b=>b.classList.remove('open'));refreshDoors();$('.sky')&&$('.sky').classList.remove('full');toast('↺ Alles zurückgesetzt – der Himmel ist wieder dunkel.');
+  ST.opened={};ST.done={};ST.wish='';save();clearSnaps();clearAudioStore();$$('.door').forEach(b=>b.classList.remove('open'));refreshDoors();$('.sky')&&$('.sky').classList.remove('full');toast('↺ Alles zurückgesetzt – der Himmel ist wieder dunkel.');
 }
 $('#footReset').onclick=e=>resetProgress(e.currentTarget,'↺ Скинути прогрес','Точно все скинути? Натисни ще раз');
 $('#tbReset').onclick=e=>resetProgress(e.currentTarget,'↺ Fortschritt zurücksetzen');
