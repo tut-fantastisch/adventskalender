@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="only light">
+<meta name="color-scheme" content="light dark">
 <title>Hinter dem Türchen – Adventskalender für Deutschlernende</title>
 <script>/* nach dem Neuladen oben beginnen */if('scrollRestoration' in history)history.scrollRestoration='manual';</script>
 <meta name="description" content="24 kleine Deutsch-Aufgaben für jeden Tag im Advent – je 2–7 Minuten: Hörgeschichten, Mini-Comics, Rätsel und Weihnachtsfakten für Deutschlernende (Niveau A2–B1). Türchen 1–3 kostenlos.">
@@ -27,7 +27,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+Double+Pica:ital@0;1&family=IM+Fell+English+SC&family=Kalam:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Pinyon+Script&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:only light}
+:root{color-scheme:light dark}
+/* Der Kalender hat sein eigenes "Nacht"-Design. Wir melden dem Browser "light dark",
+   damit Samsung Internet & Co. die Seite nicht selbst einfärben – sehen soll man aber
+   in beiden Modi genau dasselbe: Formularfelder, Scrollbalken usw. bleiben hell. */
+html{background:#24170e}
+body *{color-scheme:light}
+@media (prefers-color-scheme:dark){html{background:#24170e}}
 :root{
   --ink:#0d1726; --ink2:#15243a; --pine:#11281f; --pine2:#1a3a2c;
   --paper:#f4ead3; --paper2:#eadcbc; --text:#2b211a; --muted:#6b5a48;
@@ -629,8 +635,16 @@ body:not(.ua-on) .transcript .tr{display:none}
 .vin{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s}
 .vcard.on .vin{transform:rotateY(180deg)}
 .vf,.vb{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;text-align:center}
-.vf{background:#fbf6ea;border:1.5px solid rgba(43,33,26,.2);box-shadow:4px 4px 0 rgba(214,165,72,.45)}
-.vb{transform:rotateY(180deg);background:#24402f;color:var(--paper)}
+.vf,.vb{overflow:hidden}
+/* Vokabelrunde: goldene Glaskarten */
+.vf{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0) 46%),radial-gradient(ellipse at 30% 20%,#fff6dc 0%,#f6e2ac 45%,#e7c477 100%);border:1px solid #c99a3e;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 4px rgba(255,248,226,.55),inset 0 -10px 24px rgba(201,154,62,.28),0 10px 24px rgba(120,80,20,.22)}
+.vf::before,.vb::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-70%;width:45%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:vShine 6s ease-in-out 1s infinite}
+.vb::before{background:linear-gradient(100deg,transparent,rgba(255,231,163,.22),transparent)}
+@keyframes vShine{0%,72%{left:-70%}100%{left:130%}}
+.vf>*,.vb>*{position:relative}
+.vf .vtag,.vf .vtap{color:#7a5a28}
+.vb{transform:rotateY(180deg);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 45%),radial-gradient(ellipse at 70% 20%,#4a3d80 0%,#2e2660 50%,#1d1840 100%);color:var(--paper);border:1px solid #c99a3e;box-shadow:inset 0 0 0 4px rgba(240,207,126,.18),0 10px 24px rgba(20,14,40,.35)}
+@media (prefers-reduced-motion:reduce){.vf::before,.vb::before{animation:none;opacity:0}}
 .vtag{font-size:.9rem;color:var(--muted);letter-spacing:.05em}
 .vemo{font-size:2.4rem;line-height:1.1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .vword{font-family:'IM Fell Double Pica','Young Serif',serif;font-weight:400;font-size:clamp(1.7rem,6vw,2.2rem);color:var(--red)}
@@ -831,6 +845,12 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 @keyframes ccIn{from{opacity:0}to{opacity:1}}
 @keyframes ccPop{from{transform:translateY(14px) scale(.96);opacity:0}to{transform:none;opacity:1}}
 .pw-have a{color:#f0cf7e}
+.sam-hint{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:30em;margin:0 auto;padding:14px 16px 12px;background:#1d1838;color:#f3ead3;border:1px solid #c99a3e;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:1rem;line-height:1.5;animation:ccPop .45s cubic-bezier(.2,1.4,.4,1) both}
+.sam-hint p{margin:0 0 .5em}
+.sam-hint b{color:#ffe7a3}
+.sam-hint a{color:#f0cf7e}
+.sam-hint .sm{font-size:.95rem;color:#cfc6b2}
+.sam-hint button{margin-top:4px;font:inherit;font-size:1rem;padding:.4em 1em;background:#2f2a55;color:#f3ead3;border:1px solid #c99a3e;border-radius:3px;cursor:pointer}
 .pw-have .tw.a{left:18px;top:10px;animation-delay:.3s}.pw-have .tw.b{right:18px;top:14px;animation-delay:.8s;font-size:.75rem}
 .main-mail[hidden],.pw-to[hidden],.buy[hidden],.pw-how[hidden]{display:none}
 
@@ -2117,12 +2137,30 @@ window.addEventListener('hashchange',()=>{syncMode();refreshDoors();});
 /* ============ Init ============ */
 $('#sky').innerHTML=skySvg();
 applyToggles();buildGrid();claimPending();claimGift();
+/* Samsung Internet im Dunkelmodus färbt Seiten selbst dunkel – das können wir nicht abschalten.
+   Darum ein kurzer Hinweis, wie man es behebt (nur dort, nur einmal). */
+(function(){
+  if(!/SamsungBrowser/i.test(navigator.userAgent)||!window.matchMedia)return;
+  const mq=matchMedia('(prefers-color-scheme: dark)');let box=null;
+  const off=()=>{try{return localStorage.getItem('dtfh-samsung-hint')==='1';}catch(e){return false;}};
+  const hide=(remember)=>{if(box){box.remove();box=null;}if(remember)try{localStorage.setItem('dtfh-samsung-hint','1');}catch(e){}};
+  const show=()=>{if(box||off()||!mq.matches)return;
+    const url=location.host+location.pathname+(ST.code?'?code='+encodeURIComponent(ST.code):'');
+    const chrome='intent://'+url+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps/details?id=com.android.chrome')+';end';
+    box=h(`<div class="sam-hint" role="status" lang="uk"><p>🌙 Браузер Samsung затемнює календар, тому кольори виглядають не так, як задумано.</p>
+      <p><b>Як виправити за 5 секунд:</b> натисни <b>☰</b> внизу екрана → <b>«Світлий режим»</b>.</p>
+      <p class="sm">Або <a href="${chrome}">відкрий календар у Chrome →</a>${ST.code?' Доступ перенесеться сам (це буде ще один із 3 пристроїв).':''}</p>
+      <button type="button">Зрозуміло ✕</button></div>`);
+    $('button',box).onclick=()=>hide(true);document.body.append(box);};
+  mq.addEventListener&&mq.addEventListener('change',e=>{if(!e.matches)hide(false);else show();});
+  setTimeout(show,1500);
+})();
 /* Vorschau der Code-Karte ohne Zahlung: #codekarte (Geschenk) oder #codekarte-ich */
 if(/^#codekarte/.test(location.hash))setTimeout(()=>showCodeCard(location.hash==='#codekarte-ich'?{code:'HDT-TEST-0000',mailLater:false}:{code:'HDT-TEST-0000',gift:true,to:'podruga@example.com'}),600);
 $('#howBtn').onclick=openHowTo;
 if(location.hash==='#zugang'&&!winter())setTimeout(openAccess,400);
-(function(){const m=location.hash.match(/^#code=([A-Za-z0-9-]{8,20})$/);if(!m)return;
-  history.replaceState(null,'',location.pathname+location.search);
+(function(){const qc=new URLSearchParams(location.search).get('code');const m=location.hash.match(/^#code=([A-Za-z0-9-]{8,20})$/)||(qc&&/^[A-Za-z0-9-]{8,20}$/.test(qc)?[0,qc]:null);if(!m)return;
+  history.replaceState(null,'',location.pathname);
   const code=m[1].toUpperCase();if(ST.code===code)return;
   toast('Активуємо твій код …');
   api('activate',{code,deviceId:deviceId()}).then(r=>{
