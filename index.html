@@ -138,7 +138,7 @@ button{font:inherit;color:inherit}
 .navrow button{background:none;border:0;cursor:pointer;color:var(--red2);font-size:.95rem;padding:.4em 0}
 .navrow button:disabled{opacity:.3;cursor:default}
 .solved-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:0 0 14px;padding:10px 12px;border:1.5px dashed #3f5a43;border-radius:3px;background:rgba(63,90,67,.08);color:#2f4734;font-style:italic;font-size:1rem}
-.replay button:not(.sk-btn):not(.play):not(.slow):not(.txt),.replay input,.replay .mitem,.replay .opt,.replay .tile,.replay .art,.replay .vcard{pointer-events:none}
+.replay button:not(.sk-btn):not(.play):not(.slow):not(.txt),.replay input:not(.pos),.replay .mitem,.replay .opt,.replay .tile,.replay .art,.replay .vcard{pointer-events:none}
 .replay .story button,.replay .story input{pointer-events:auto}
 .replay [data-fx]{pointer-events:auto;cursor:pointer}
 .donebar{display:none;margin-top:20px;padding:12px 14px;border-radius:3px;background:#24402f;color:var(--paper);font-family:'Kalam',cursive;font-size:1.15rem;align-items:center;gap:10px}
@@ -183,11 +183,54 @@ h3.part{font-family:'Young Serif',serif;font-weight:400;font-size:1.2rem;margin:
 .transcript span{transition:background .3s,color .3s;border-radius:2px}
 .transcript span.on{background:rgba(240,207,126,.28);color:#fff}
 .story .note{font-size:.9rem;color:#c7cfdb;margin:.5em 0 0}
+/* Hörgeschichten: Bilder, die sich mit der Geschichte ändern */
+.stsc{position:relative;aspect-ratio:16/9;margin:-4px -4px 14px;border-radius:3px;overflow:hidden;background:#1d1838;box-shadow:inset 0 0 0 1px rgba(240,207,126,.35),0 6px 18px rgba(0,0,0,.25);animation:stscIn 1.4s ease both}
+.stsc>svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.8s ease;transform-origin:50% 60%}
+.stsc>svg.on{opacity:1;animation:stscKB 28s ease-out both}
+.stsc>svg:not(.on) *{animation-play-state:paused!important}
+.stsc-end{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity 1.4s;background:radial-gradient(circle at 8% 14%,rgba(255,248,224,0.9) 0 1px,transparent 1.6px),radial-gradient(circle at 22% 40%,rgba(255,248,224,0.6) 0 1px,transparent 1.6px),radial-gradient(circle at 35% 10%,rgba(255,248,224,0.8) 0 1px,transparent 1.6px),radial-gradient(circle at 47% 28%,rgba(255,248,224,0.5) 0 1px,transparent 1.6px),radial-gradient(circle at 63% 12%,rgba(255,248,224,0.9) 0 1px,transparent 1.6px),radial-gradient(circle at 74% 36%,rgba(255,248,224,0.6) 0 1px,transparent 1.6px),radial-gradient(circle at 88% 18%,rgba(255,248,224,0.8) 0 1px,transparent 1.6px),radial-gradient(circle at 93% 48%,rgba(255,248,224,0.5) 0 1px,transparent 1.6px),radial-gradient(circle at 14% 70%,rgba(255,248,224,0.5) 0 1px,transparent 1.6px),radial-gradient(circle at 30% 82%,rgba(255,248,224,0.6) 0 1px,transparent 1.6px),radial-gradient(circle at 58% 78%,rgba(255,248,224,0.5) 0 1px,transparent 1.6px),radial-gradient(circle at 81% 72%,rgba(255,248,224,0.7) 0 1px,transparent 1.6px),radial-gradient(circle at 68% 56%,rgba(255,248,224,0.4) 0 1px,transparent 1.6px),radial-gradient(circle at 5% 52%,rgba(255,248,224,0.6) 0 1px,transparent 1.6px),radial-gradient(ellipse at 50% 55%,#3a2f68 0%,#241c4a 55%,#15112e 100%)}
+.stsc.fin .stsc-end{opacity:1}
+.stsc-end .e{font-family:'Pinyon Script',cursive;font-size:clamp(2.6rem,13vw,4.4rem);line-height:1.2;padding:0 .2em;background:linear-gradient(160deg,#fff3c4 15%,#f0cf7e 45%,#c8922e 85%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(255,214,120,.55));transform:scale(.85);opacity:0}
+.stsc.fin .stsc-end .e{animation:endIn 1.8s cubic-bezier(.2,1.2,.4,1) .3s forwards}
+.stsc-end i{position:absolute;font-style:normal;color:#ffe7a3;font-size:1.1rem;opacity:0;text-shadow:0 0 8px rgba(255,214,120,.9)}
+.stsc.fin .stsc-end i{animation:endTw 2.2s ease-in-out infinite}
+@keyframes endIn{from{opacity:0;transform:scale(.85);letter-spacing:.15em}to{opacity:1;transform:none;letter-spacing:0}}
+@keyframes endTw{0%,100%{opacity:0;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(20deg)}}
+@media (prefers-reduced-motion:reduce){.stsc.fin .stsc-end .e{animation:none;opacity:1;transform:none}.stsc.fin .stsc-end i{animation:none;opacity:.8}}
+/* bis ▶ gedrückt wird: nur Schnee, Sterne und Fensterlicht bewegen sich */
+.story:not(.playing) .stsc>svg.on,.story:not(.playing) .stsc>svg.on *:not(.sc-fl):not(.sc-tw):not(.sc-win):not(.sc-pulse){animation-play-state:paused!important}
+@keyframes stscIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes stscKB{from{transform:scale(1)}to{transform:scale(1.07)}}
+.stsc .sc-tw{animation:scTw 3.2s ease-in-out infinite;animation-delay:var(--d,0s);transform-box:fill-box;transform-origin:center}
+@keyframes scTw{0%,100%{opacity:.35}50%{opacity:1}}
+.stsc .sc-fl{animation:scFall var(--t,9s) linear infinite;animation-delay:var(--d,0s)}
+@keyframes scFall{from{transform:translate(0,0)}to{transform:translate(var(--x,0px),196px)}}
+.stsc .sc-win{animation:scWin 4s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes scWin{0%,100%{opacity:1}50%{opacity:.78}}
+.stsc .sc-pulse{animation:scPulse 3s ease-in-out infinite;animation-delay:var(--d,0s);transform-box:fill-box;transform-origin:center}
+@keyframes scPulse{0%,100%{opacity:.12;transform:scale(.9)}50%{opacity:.3;transform:scale(1.1)}}
+.stsc .sc-float{animation:scFloat 5s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes scFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.stsc .sc-drift{animation:scDrift 9s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes scDrift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(6px,-8px) rotate(6deg)}}
+.stsc .sc-dash{animation:scDash 2.4s linear infinite}
+@keyframes scDash{to{stroke-dashoffset:-22}}
+.stsc .sc-flick{animation:scFlick 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes scFlick{0%{transform:scale(1,1)}50%{transform:scale(.88,1.08)}100%{transform:scale(1.06,.94)}}
+.stsc .sc-walk{animation:scWalk 14s linear infinite;animation-delay:var(--d,0s)}
+@keyframes scWalk{from{transform:translateX(0)}to{transform:translateX(var(--w,60px))}}
+.stsc .sc-in{opacity:0}
+.stsc>svg.on .sc-in{animation:scIn 1.6s ease forwards;animation-delay:var(--d,.9s)}
+@keyframes scIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.stsc .sc-grow{opacity:0}
+.stsc>svg.on .sc-grow{animation:scGrow 6s ease forwards;animation-delay:var(--d,.6s)}
+@keyframes scGrow{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.stsc>svg.on{animation:none}.stsc .sc-fl,.stsc .sc-walk,.stsc .sc-drift,.stsc .sc-float{animation:none}.stsc .sc-in,.stsc .sc-grow{opacity:1}}
 
 /* Comic */
 .comic{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
 @media (max-width:620px){.comic{grid-template-columns:1fr}}
-  @media (max-width:620px){.panel svg{max-width:230px;margin:4px auto 0}}
+@media (max-width:620px){.panel svg{max-width:230px;margin:4px auto 0}}
 .panel{margin:0;background:#fbf6ea;border:2.5px solid var(--text);border-radius:3px;padding:10px;display:flex;flex-direction:column;gap:6px;opacity:0;animation:panelIn .6s forwards}
 .panel .cap{font-family:'Kalam',cursive;font-size:.95rem;color:var(--muted)}
 .bubble{position:relative;align-self:flex-start;max-width:96%;background:#fff;border:2px solid var(--text);border-radius:14px;padding:.4em .7em;font-family:'Kalam',cursive;font-size:1.2rem;line-height:1.3}
@@ -203,7 +246,8 @@ h3.part{font-family:'Young Serif',serif;font-weight:400;font-size:1.2rem;margin:
 .wcard.fin{font-family:'Kalam',cursive;color:var(--ok)}
 .arts{display:flex;justify-content:center;gap:10px;margin:10px 0}
 .arts.off{visibility:hidden}
-  .wcard.nope{animation:wcShake .6s ease-in-out,wcNope 1s ease-out}
+/* Tür 2: falscher Artikel – Karte wackelt rot, Knopf zuckt, Hinweis springt auf */
+.wcard.nope{animation:wcShake .6s ease-in-out,wcNope 1s ease-out}
 @keyframes wcShake{0%,100%{transform:none}15%{transform:translateX(-12px) rotate(-4deg)}30%{transform:translateX(10px) rotate(3deg)}45%{transform:translateX(-8px) rotate(-2deg)}60%{transform:translateX(5px) rotate(1deg)}80%{transform:translateX(-2px)}}
 @keyframes wcNope{0%,35%{border-color:#c0392b;background:#f9dcd6;box-shadow:4px 4px 0 rgba(192,57,43,.45)}}
 @media (prefers-reduced-motion:reduce){.wcard.nope{animation:wcNope 1s ease-out}}
@@ -389,7 +433,7 @@ textarea{width:100%;min-height:140px;font:inherit;font-size:1.05rem;padding:12px
 footer{position:relative;z-index:2;margin-top:auto;padding:18px 16px 22px;text-align:center;font-size:.9rem;color:#b9b2a2;border-top:1px solid rgba(240,207,126,.15);background:rgba(8,13,22,.6)}
 footer a,footer button.link{color:var(--gold2);background:none;border:0;padding:0;cursor:pointer;font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
 footer p{margin:.25em 0}
-footer .reset-btn{margin-top:12px;padding:.45em 1.1em;font:inherit;font-size:.9rem;color:#cfc6b2;background:rgba(255,255,255,.04);border:1px solid rgba(240,207,126,.35);border-radius:999px;cursor:pointer;transition:background .2s,border-color .2s}
+footer .reset-btn{margin-top:12px;padding:.45em 1.1em;font:inherit;font-size:.9rem;color:#cfc6b2;background:rgba(255,255,255,.04);border:1px solid rgba(240,207,126,.35);border-radius:3px;cursor:pointer;transition:background .2s,border-color .2s}
 footer .reset-btn:hover{background:rgba(240,207,126,.12);border-color:rgba(240,207,126,.6)}
 footer .reset-btn.warn{color:#ffd9d0;border-color:#d0705a;background:rgba(208,112,90,.18)}
 
@@ -739,10 +783,16 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .paywall .pw-small{font-size:.9rem;color:var(--muted)}
 .paywall .pw-small a{color:var(--red2)}
 .pw-code{margin:2px auto 16px;max-width:26em;text-align:center}
-.pw-code summary{list-style:none;display:inline-flex;align-items:center;gap:.4em;position:relative;overflow:hidden;cursor:pointer;padding:.6em 1.4em;border-radius:999px;color:var(--red2);font-size:1rem;font-weight:600;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,246,222,.45) 55%,rgba(240,207,126,.28));border:1px solid rgba(201,154,62,.75);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 6px rgba(201,154,62,.18),0 4px 14px rgba(59,42,26,.16);transition:transform .2s,box-shadow .2s}
+/* „У мене вже є код“ – glass pill under the picture */
+.pw-code summary{list-style:none;display:inline-flex;align-items:center;gap:.4em;position:relative;overflow:hidden;cursor:pointer;
+  padding:.6em 1.4em;border-radius:3px;color:var(--red2);font-size:1rem;font-weight:600;
+  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,246,222,.45) 55%,rgba(240,207,126,.28));
+  border:1px solid rgba(201,154,62,.75);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 6px rgba(201,154,62,.18),0 4px 14px rgba(59,42,26,.16);
+  transition:transform .2s,box-shadow .2s}
 .pw-code summary::-webkit-details-marker{display:none}
 .pw-code .spk.green{font-size:1.25em;line-height:1;background:linear-gradient(160deg,#9d8fd0 10%,#5e4f92 50%,#34295c 90%);-webkit-background-clip:text;background-clip:text}
-.pw-code summary::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:pillShine 5s ease-in-out 1.2s infinite}
+.pw-code summary::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:pillShine 5s ease-in-out 1.2s infinite}
 @keyframes pillShine{0%,70%{left:-60%}100%{left:130%}}
 .pw-code summary:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 6px rgba(201,154,62,.18),0 7px 18px rgba(59,42,26,.2)}
 .pw-code summary:focus-visible{outline:2px dashed var(--gold);outline-offset:3px}
@@ -817,7 +867,7 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 /* open doors: flat perspective at the hinge, so the open leaf stays a slim strip; closed doors keep the lively 3D */
 .door.open{perspective:2200px;perspective-origin:0% 50%}
 /* closed doors that may be opened: they peek open now and then, each at its own moment */
-.door.avail:not(.open) .leaf{animation:peek 7s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.door.avail:not(.open) .leaf{animation:peek 9s ease-in-out infinite;animation-delay:var(--dl,0s)}
 @keyframes peek{0%,84%,100%{transform:rotateY(0)}91%{transform:rotateY(-22deg)}98%{transform:rotateY(0)}}
 .door.avail:not(.open):hover .leaf,.door.avail:not(.open):focus-visible .leaf{animation:none;transform:rotateY(-24deg)}
 @media (prefers-reduced-motion:reduce){.door.avail:not(.open) .leaf{animation:none}}
@@ -826,14 +876,14 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
   background:linear-gradient(90deg,transparent 55%,rgba(255,190,90,.55) 78%,rgba(255,232,160,.98) 94%,#fff6d8),
              radial-gradient(ellipse 60% 80% at 100% 50%,rgba(255,236,170,.9),transparent 70%)}
 .door .inside::after{content:"✦  ·  ✦";position:absolute;right:6%;top:30%;font-size:.8rem;letter-spacing:.1em;color:#fff3c4;text-shadow:0 0 8px #ffd37a;opacity:0;pointer-events:none;writing-mode:vertical-rl}
-.door.avail:not(.open) .inside::before,.door.avail:not(.open) .inside::after{animation:peekLight 7s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.door.avail:not(.open) .inside::before,.door.avail:not(.open) .inside::after{animation:peekLight 9s ease-in-out infinite;animation-delay:var(--dl,0s)}
 @keyframes peekLight{0%,84%,100%{opacity:0}91%{opacity:1}98%{opacity:0}}
 .door.avail.today:not(.open) .inside::before{filter:brightness(1.15) saturate(1.1)}
 .door.avail:not(.open):hover .inside::before,.door.avail:not(.open):hover .inside::after,.door.avail:not(.open):focus-visible .inside::before{animation:none;opacity:1;transition:opacity .4s}
 @media (prefers-reduced-motion:reduce){.door .inside::before,.door .inside::after{animation:none!important}}
 .door .spill{position:absolute;top:2%;bottom:2%;right:-16px;width:34px;z-index:2;opacity:0;pointer-events:none;
   background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,240,190,.95),rgba(255,200,100,.5) 40%,transparent 72%)}
-.door.avail:not(.open) .spill{animation:peekLight 7s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.door.avail:not(.open) .spill{animation:peekLight 9s ease-in-out infinite;animation-delay:var(--dl,0s)}
 .door.avail.today:not(.open) .spill{width:42px;right:-20px}
 .door.avail:not(.open):hover .spill,.door.avail:not(.open):focus-visible .spill{animation:none;opacity:1;transition:opacity .4s}
 @media (prefers-reduced-motion:reduce){.door .spill{animation:none!important}}
@@ -1130,9 +1180,109 @@ function paidAudio(day){
     const bin=atob(r.data),buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
     return AUDIO_MEM[day]=URL.createObjectURL(new Blob([buf],{type:r.mime||'audio/mpeg'}));});
 }
-function story(sents,day){
+/* ---- Story-Szenen: kleines Zeichen-Set (SC) für animierte Bilder zu den Hörgeschichten ---- */
+const SC=(()=>{
+  let uid=0;
+  const R=seed=>()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const id=p=>p+(++uid);
+  const svg=inner=>`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+  /* Himmel (Verlauf von oben nach unten) */
+  const sky=(a='#2a2152',b='#463a72',c='#6c5a8e')=>{const g=id('scg');return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".6" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><rect width="320" height="180" fill="url(#${g})"/>`;};
+  const stars=(n=26,seed=3,maxY=95)=>{const r=R(seed);let s='';for(let i=0;i<n;i++){const x=r()*320,y=r()*maxY,big=r()<.18;
+    s+=big?`<path class="sc-tw" style="--d:${(r()*3).toFixed(2)}s" d="M${x.toFixed(1)} ${(y-3).toFixed(1)}l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="#fff3c4"/>`
+          :`<circle class="sc-tw" style="--d:${(r()*3).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r()*.8+.5).toFixed(2)}" fill="#fff8e0"/>`;}return `<g>${s}</g>`;};
+  const moon=(x=270,y=34,r=13)=>`<circle cx="${x}" cy="${y}" r="${r*2.2}" fill="#fff3c4" opacity=".08"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fbeec2"/><circle cx="${x-r*.3}" cy="${y-r*.2}" r="${r*.18}" fill="#efdca6"/><circle cx="${x+r*.3}" cy="${y+r*.35}" r="${r*.12}" fill="#efdca6"/>`;
+  const snow=(n=30,seed=7)=>{const r=R(seed);let s='';for(let i=0;i<n;i++)s+=`<circle class="sc-fl" style="--d:-${(r()*10).toFixed(1)}s;--t:${(7+r()*6).toFixed(1)}s;--x:${(r()*14-7).toFixed(1)}px" cx="${(r()*320).toFixed(1)}" cy="-6" r="${(r()*1.1+.7).toFixed(2)}" fill="#fff" opacity="${(r()*.4+.55).toFixed(2)}"/>`;return `<g>${s}</g>`;};
+  const mountains=(y=120,c='#5d5a86',c2='#7a76a3')=>`<path d="M0 ${y}L38 ${y-34}L70 ${y-12}L112 ${y-46}L150 ${y-14}L196 ${y-40}L236 ${y-10}L280 ${y-38}L320 ${y-16}V180H0z" fill="${c}"/><path d="M112 ${y-46}l-10 12 6-2 4 5 5-6 6 3zM196 ${y-40}l-9 11 6-1 3 4 5-5 5 2zM280 ${y-38}l-9 10 6-1 4 4 4-5 5 2z" fill="#eef0f8" opacity=".85"/>`;
+  const ground=(y=146,c='#eef1f7',c2='#d9deec')=>`<path d="M0 ${y}Q80 ${y-10} 160 ${y-2}T320 ${y-4}V180H0z" fill="${c2}"/><path d="M0 ${y+6}Q90 ${y-2} 170 ${y+5}T320 ${y+3}V180H0z" fill="${c}"/>`;
+  /* Haus: x,y = linke untere Ecke */
+  const house=(x,y,w=26,h=20,roof='#a8322a',wall='#efe2c4',lit=true)=>{const win=lit?'#ffd36b':'#3a3550';
+    return `<g><rect x="${x}" y="${y-h}" width="${w}" height="${h}" fill="${wall}"/><path d="M${x-3} ${y-h}L${x+w/2} ${y-h-w*.5}L${x+w+3} ${y-h}z" fill="${roof}"/><path d="M${x-3} ${y-h}L${x+w/2} ${y-h-w*.5}L${x+w+3} ${y-h}" fill="none" stroke="#fff" stroke-width="2" opacity=".85"/>`+
+      `<rect x="${x+w*.18}" y="${y-h*.72}" width="${w*.26}" height="${h*.32}" fill="${win}"${lit?' class="sc-win"':''}/><rect x="${x+w*.56}" y="${y-h*.72}" width="${w*.26}" height="${h*.32}" fill="${win}"${lit?' class="sc-win" style="--d:1.3s"':''}/><rect x="${x+w*.4}" y="${y-h*.32}" width="${w*.2}" height="${h*.32}" fill="#6b4a2e"/></g>`;};
+  const church=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-9" y="-56" width="18" height="56" fill="#efe2c4"/><path d="M-12 -56L0 -80L12 -56z" fill="#3e5a7a"/><path d="M0 -80v-8M-3 -85h6" stroke="#e8c56f" stroke-width="1.6"/><circle cx="0" cy="-44" r="4.5" fill="#fff8e0" stroke="#6b4a2e" stroke-width="1"/><path d="M0 -44v-3M0 -44h2.5" stroke="#6b4a2e" stroke-width=".9"/><path d="M-4 -26a4 4 0 0 1 8 0v8h-8z" fill="#ffd36b" class="sc-win"/></g>`;
+  const tree=(x,y,s=1,c='#2f5d3a')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -30L-10 -12h5L-13 0h26L5 -12h5z" fill="${c}"/><path d="M-6 -16l6-3 6 3M-9 -4l9-3 9 3" stroke="#fff" stroke-width="1.6" fill="none" opacity=".8"/><rect x="-2" y="0" width="4" height="4" fill="#5a3b22"/></g>`;
+  const village=(y=140,seed=2)=>{const r=R(seed);let s='';const xs=[18,52,88,196,232,268];xs.forEach((x,i)=>{const w=22+r()*8,h=16+r()*8;s+=house(x,y,w,h,['#a8322a','#3e5a7a','#7a4a2a','#a8322a','#2f5d3a','#3e5a7a'][i]);});
+    return s+church(160,y,1)+tree(8,y+2,.7)+tree(130,y+2,.8)+tree(312,y+2,.75);};
+  /* Laterne */
+  const lamp=(x,y,lit=true,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-1.4" y="-40" width="2.8" height="40" fill="#2b2a3a"/><path d="M-6 -48h12l-2 9h-8z" fill="${lit?'#ffd36b':'#4a4660'}" stroke="#2b2a3a" stroke-width="1.4"${lit?' class="sc-win"':''}/><path d="M-7 -48h14l-7 -5z" fill="#2b2a3a"/>${lit?'<circle cx="0" cy="-43" r="14" fill="#ffd36b" opacity=".18" class="sc-pulse"/>':''}</g>`;
+  /* Person (sehr einfach, freundlich). x,y = Füße */
+  const person=({x=0,y=0,s=1,coat='#a8322a',hair='#4a2c16',skin='#f3c7a6',hat='',scarf='',flip=false,arm='',extra='',old=false}={})=>{
+    const f=flip?-1:1;
+    return `<g transform="translate(${x} ${y}) scale(${s*f} ${s})"><ellipse cx="0" cy="0" rx="9" ry="2" fill="rgba(0,0,0,.18)"/>`+
+      `<rect x="-5" y="-9" width="3.6" height="9" rx="1.2" fill="#2b2a3a"/><rect x="1.4" y="-9" width="3.6" height="9" rx="1.2" fill="#2b2a3a"/>`+
+      `<path d="M-8 -8C-8 -22 -6 -30 0 -31C6 -30 8 -22 8 -8z" fill="${coat}"/>`+
+      (scarf?`<path d="M-5 -30h10v4h-10zM2 -27l3 9-3 1-2-9z" fill="${scarf}"/>`:'')+
+      (arm||`<path d="M-6 -27l-4 12M6 -27l4 12" stroke="${coat}" stroke-width="3.4" stroke-linecap="round"/>`)+
+      `<circle cx="0" cy="-37" r="6.5" fill="${skin}"/>`+
+      (hat||`<path d="M-6.8 -37c0-6 3-9 6.8-9s6.8 3 6.8 9c-2-3-5-4-6.8-4s-4.8 1-6.8 4z" fill="${hair}"/>`)+
+      (old?`<path d="M-3 -33.5q3 2.4 6 0" stroke="#e8e4dc" stroke-width="2" fill="none" stroke-linecap="round"/>`:'')+
+      `<circle cx="-2.2" cy="-37" r=".9" fill="#2b211a"/><circle cx="2.2" cy="-37" r=".9" fill="#2b211a"/><path d="M-1.8 -34.2q1.8 1.4 3.6 0" stroke="#8a2f28" stroke-width=".9" fill="none" stroke-linecap="round"/>${extra}</g>`;};
+  const envelope=(x,y,s=1,rot=0,cls='',st='')=>`<g class="${cls}" style="${st}"><g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><rect x="-12" y="-8" width="24" height="16" rx="1.5" fill="#fbf3e2" stroke="#c99a3e" stroke-width="1"/><path d="M-12 -8l12 9 12-9" fill="none" stroke="#c99a3e" stroke-width="1"/><circle cx="0" cy="1" r="2.6" fill="#a8322a"/></g></g>`;
+  /* goldener Lichtfaden */
+  const thread=(d,w=1.6,cls='')=>`<g class="${cls}"><path d="${d}" fill="none" stroke="#ffd36b" stroke-width="${w*4}" opacity=".18" stroke-linecap="round"/><path class="sc-dash" d="${d}" fill="none" stroke="#ffe7a3" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="6 5"/></g>`;
+  const sparkle=(x,y,s=1,d=0,c='#ffe7a3')=>`<path class="sc-tw" style="--d:${d}s" transform="translate(${x} ${y}) scale(${s})" d="M0 -6l1.6 4.4 4.4 1.6-4.4 1.6L0 8l-1.6-4.4L-6 2l4.4-1.6z" fill="${c}"/>`;
+  return {R,id,svg,sky,stars,moon,snow,mountains,ground,house,church,tree,village,lamp,person,envelope,thread,sparkle};
+})();
+/* Tür 3 – Post von früher */
+function scenes3(){const S=SC;
+ /* große, krumme Kinderschrift: jeder Buchstabe etwas schief, die Zeile wackelt */
+ const crook=(t,x,y,fs,seed)=>{const r=S.R(seed*977+13),ch=[...t];let dy=0;
+   const rot=ch.map(()=>(r()*24-12).toFixed(0)).join(' '),dys=ch.map(()=>{const v=(r()*4-2)-dy*.4;dy+=v;return v.toFixed(1);}).join(' '),dxs=ch.map((c,i)=>i?(r()*2.4-.6).toFixed(1):0).join(' ');
+   return `<text x="${x}" y="${y}" rotate="${rot}" dy="${dys}" dx="${dxs}" font-family="Kalam,cursive" font-weight="700" font-size="${fs}" fill="#2a4a8a" opacity=".92">${t}</text>`;};
+ /* geschmückter Weihnachtsbaum, x,y = Fuß */
+ const xtree=(x,y,sc,night)=>`<g transform="translate(${x} ${y}) scale(${sc})"><rect x="-4" y="-6" width="8" height="8" fill="#5a3b22"/>`+
+   `<path d="M0 -78L-16 -52h8L-24 -30h9L-32 -6h64L15 -30h9L8 -52h8z" fill="#2f5d3a"/>`+
+   `<path d="M-14 -50q14 6 26 -2M-21 -28q20 8 40 -3M-28 -8q28 8 56 -2" stroke="${night?'#e8c56f':'#fff'}" stroke-width="${night?1.4:2.4}" fill="none" opacity=".9"/>`+
+   [[-8,-56,'#c83a3a'],[7,-44,'#e8c56f'],[-14,-36,'#3e8ad0'],[12,-24,'#c83a3a'],[-4,-20,'#e8c56f'],[-20,-12,'#c83a3a'],[20,-10,'#3e8ad0'],[3,-34,'#c83a3a']].map(([a,b,c],i)=>`<circle class="sc-win" style="--d:${(i*.45).toFixed(2)}s" cx="${a}" cy="${b}" r="3.2" fill="${c}"/>`).join('')+
+   `<path class="sc-tw" d="M0 -88l2.6 6 6.4.6-4.8 4.2 1.4 6.4L0 -74l-5.6 3.2 1.4-6.4-4.8-4.2 6.4-.6z" fill="#ffd36b"/>`+(night?`<circle cx="0" cy="-80" r="12" fill="#ffd36b" opacity=".25" class="sc-pulse"/>`:'')+`</g>`;
+ return [
+ {from:0,svg:S.svg(S.sky()+S.stars(30,4)+S.moon(272,32,12)+S.mountains(122)+S.ground(150)+S.village(150,3)+
+   `<g class="sc-walk" style="--w:70px">`+S.person({x:24,y:172,s:1.25,coat:'#3e5a7a',scarf:'#a8322a',
+     hat:'<path d="M-7.5 -40h15v-3.5c0-4-3.4-6.5-7.5-6.5s-7.5 2.5-7.5 6.5zM-9.5 -40h12v2h-12z" fill="#2b3550"/>',
+     arm:'<path d="M-6 -27l-3 12" stroke="#3e5a7a" stroke-width="3.4" stroke-linecap="round"/><path d="M6 -27l8 6" stroke="#3e5a7a" stroke-width="3.4" stroke-linecap="round"/>',
+     extra:'<path d="M-9 -24l-4 14h14l-2-14z" fill="#7a4a2a"/><path d="M-11 -18h10" stroke="#5a3418" stroke-width="1"/><path d="M14 -21v6" stroke="#2b2a3a" stroke-width="1"/><rect x="11" y="-15" width="6" height="8" rx="1" fill="#ffd36b" class="sc-win"/><circle cx="14" cy="-11" r="9" fill="#ffd36b" opacity=".2" class="sc-pulse"/>'})+`</g>`+
+   S.snow(34,11))},
+ {from:2,svg:S.svg(S.sky('#1f1a40','#3a3168','#5b4c84')+S.stars(34,8)+S.moon(52,34,10)+
+   S.envelope(70,60,1.1,-12,'sc-drift','--d:0s')+S.envelope(160,40,1.3,8,'sc-drift','--d:-3s')+S.envelope(250,72,1,-6,'sc-drift','--d:-5s')+S.envelope(120,104,.9,14,'sc-drift','--d:-1.5s')+S.envelope(210,118,.8,-16,'sc-drift','--d:-6s')+
+   S.sparkle(98,48,.8,.2)+S.sparkle(200,30,.7,1.1)+S.sparkle(280,104,.8,.7)+S.sparkle(150,128,.6,1.6)+
+   `<path d="M0 162Q80 150 160 158T320 154V180H0z" fill="#d9deec"/>`+S.snow(18,5))},
+ {from:4,svg:S.svg(S.sky('#8fb0d8','#c9dcef','#f3e7d4')+
+   `<rect x="96" y="18" width="128" height="140" fill="#e9d9b8"/><rect x="88" y="12" width="144" height="10" fill="#7a4a2a"/>`+
+   `<rect x="128" y="44" width="64" height="104" rx="3" fill="#6b4a2e"/><rect x="134" y="50" width="52" height="44" rx="2" fill="#7d5838"/><rect x="134" y="100" width="52" height="42" rx="2" fill="#7d5838"/><circle cx="182" cy="100" r="2.6" fill="#e8c56f"/>`+
+   `<path d="M100 40h20v28h-20zM200 40h20v28h-20z" fill="#bcd3ea" stroke="#7a4a2a" stroke-width="3"/><path d="M110 40v28M210 40v28" stroke="#7a4a2a" stroke-width="2"/>`+
+   `<rect x="112" y="148" width="96" height="7" fill="#cfc3ad"/><rect x="104" y="155" width="112" height="8" fill="#bfb29a"/><path d="M0 163h320v17H0z" fill="#eef1f7"/><path d="M112 148q48-6 96 0" stroke="#fff" stroke-width="3" fill="none"/>`+
+   `<g class="sc-in" style="--d:.6s">`+S.envelope(160,141,1.3,-4)+`<circle cx="160" cy="141" r="20" fill="#ffd36b" opacity=".22" class="sc-pulse"/></g>`+
+   S.snow(14,9))},
+ {from:5,svg:S.svg(`<rect width="320" height="180" fill="#c9a46a"/><rect width="320" height="180" fill="#b08550" opacity=".35"/>`+
+   `<g transform="translate(160 92) rotate(-3)"><rect x="-118" y="-78" width="236" height="156" fill="#fffdf3"/><rect x="-118" y="-78" width="236" height="156" fill="none" stroke="#e3d6b8"/>`+
+   [-50,-24,2,28,54].map(y=>`<path d="M-108 ${y}h216" stroke="#c9d8ec" stroke-width="1"/>`).join('')+`<path d="M-92 -78v156" stroke="#f0b4b4" stroke-width="1"/></g>`+
+   `<g class="sc-in" style="--d:.4s">`+crook('Liebe große Marta,',52,40,19,1)+`</g>`+
+   `<g class="sc-in" style="--d:2s">`+crook('ich bin 7 Jahre alt.',58,68,17,2)+`</g>`+
+   `<g class="sc-in" style="--d:3.6s">`+crook('Bist du mutig',60,98,22,3)+crook('geworden?',92,126,22,4)+`</g>`+
+   `<g class="sc-in" style="--d:5.2s">`+crook('deine kleine Marta',120,154,14,5)+`<path d="M262 142c-3-5-11-3-10 3 1 5 10 10 10 10s9-5 10-10c1-6-7-8-10-3z" fill="none" stroke="#e45b5b" stroke-width="2" transform="rotate(8 262 148)"/></g>`+
+   `<g class="sc-in" style="--d:4.4s"><path d="M272 52l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="none" stroke="#f0a92b" stroke-width="1.8" stroke-linejoin="round"/></g>`)},
+ {from:9,svg:S.svg(S.sky('#f2d9a8','#f6e5c4','#f3ead9')+
+   `<rect x="0" y="0" width="320" height="180" fill="#f3e3c3"/><path d="M210 0h110v180H210z" fill="#e8d4ad"/><rect x="226" y="22" width="70" height="60" rx="3" fill="#bcd3ea" stroke="#7a4a2a" stroke-width="4"/><path d="M261 22v60M226 52h70" stroke="#7a4a2a" stroke-width="3"/>`+
+   `<path d="M20 132h170v10H20zM30 142h170v10H30zM40 152h170v10H40zM50 162h170v18H50z" fill="#b48a5e"/><path d="M20 132h170M30 142h170M40 152h170M50 162h170" stroke="#8a6440" stroke-width="1.5"/>`+
+   xtree(268,172,1.05,true)+`<g transform="translate(112 142) scale(1.5)"><path d="M-2 -2h16l1 14h-4l-1-10H-2z" fill="#2b2a3a"/><ellipse cx="14" cy="12.5" rx="4" ry="1.8" fill="#2b211a"/><path d="M-9 0C-9 -14 -7 -22 0 -23C7 -22 9 -14 9 0z" fill="#2f5d3a"/><path d="M-5 -22h10v4h-10zM2 -19l3 9-3 1-2-9z" fill="#e8c56f"/><path d="M-6 -18l9 7M6 -18l4 8" stroke="#2f5d3a" stroke-width="3.4" stroke-linecap="round"/><g transform="translate(9 -14) rotate(-10)"><rect x="-2" y="-6" width="16" height="12" fill="#fffdf5" stroke="#d8cdb4" stroke-width=".6"/><path d="M0 -2h12M0 1h10M0 4h11" stroke="#2a4a8a" stroke-width=".6"/></g><circle cx="0" cy="-29" r="6.5" fill="#f3c7a6"/><path d="M-6.8 -29c0-6 3-9 6.8-9s6.8 3 6.8 9c-2-3-5-4-6.8-4s-4.8 1-6.8 4zM-6.8 -29c-1 6 0 10 2 12l1-10z" fill="#6b3a1e"/><path d="M-2.8 -28.5q1-1 2 0M1 -28.5q1-1 2 0" stroke="#2b211a" stroke-width=".9" fill="none"/><path d="M-1.8 -26q1.8 1.4 3.6 0" stroke="#8a2f28" stroke-width=".9" fill="none" stroke-linecap="round"/></g>`+
+   `<g class="sc-in" style="--d:1s"><g class="sc-float"><circle cx="70" cy="46" r="20" fill="#fff8e6" stroke="#e8c56f" stroke-width="1.5"/><path d="M58 54v-10h5v-6h5v16M70 54v-14h6v14M78 54v-8h4v8" fill="#3e5a7a"/></g></g>`+
+   `<g class="sc-in" style="--d:2.4s"><g class="sc-float" style="--d:-1.5s"><circle cx="122" cy="30" r="20" fill="#fff8e6" stroke="#e8c56f" stroke-width="1.5"/><text x="122" y="35" text-anchor="middle" font-family="Young Serif,serif" font-size="13" fill="#a8322a">ABC</text></g></g>`+
+   `<g class="sc-in" style="--d:3.8s"><g class="sc-float" style="--d:-3s"><circle cx="176" cy="52" r="20" fill="#fff8e6" stroke="#e8c56f" stroke-width="1.5"/><circle cx="176" cy="58" r="7" fill="#ffc94d"/><path d="M162 60h28" stroke="#e8a33d" stroke-width="2"/><path d="M176 45v-4M167 49l-3-3M185 49l3-3" stroke="#e8a33d" stroke-width="1.6" stroke-linecap="round"/></g></g>`)},
+ {from:11,svg:S.svg(`<rect width="320" height="180" fill="#c9a46a"/><rect width="320" height="180" fill="#b08550" opacity=".35"/>`+
+   `<g transform="translate(160 90) rotate(2)"><rect x="-118" y="-76" width="236" height="152" fill="#fbf6e6"/><rect x="-118" y="-76" width="236" height="152" fill="none" stroke="#e3d6b8"/>`+
+   [-44,-14,16,46].map(y=>`<path d="M-108 ${y}h216" stroke="#d7e1ee" stroke-width="1"/>`).join('')+`</g>`+
+   `<g class="sc-in" style="--d:.5s"><text x="62" y="52" font-family="Pinyon Script,cursive" font-size="21" fill="#2b2a3a" transform="rotate(2 160 90)">Ja, kleine Marta.</text></g>`+
+   `<g class="sc-in" style="--d:2.1s"><text x="62" y="82" font-family="Pinyon Script,cursive" font-size="21" fill="#2b2a3a" transform="rotate(2 160 90)">Wir sind mutig geworden.</text></g>`+
+   `<g class="sc-in" style="--d:3.7s"><text x="62" y="112" font-family="Pinyon Script,cursive" font-size="21" fill="#2b2a3a" transform="rotate(2 160 90)">Danke fürs Üben.</text></g>`+
+   `<g class="sc-in" style="--d:5.2s"><text x="200" y="142" font-family="Pinyon Script,cursive" font-size="20" fill="#2b2a3a" transform="rotate(2 160 90)">Marta ♡</text></g>`+
+   `<g transform="translate(206 132) rotate(-18)"><rect x="0" y="-2.6" width="40" height="5.2" rx="1.6" fill="#a8322a"/><rect x="40" y="-2.6" width="6" height="5.2" rx="1.4" fill="#e8c56f"/><path d="M0 -2.6v5.2L-8 0z" fill="#e9d9b8"/><path d="M-5.4 -.9v1.8L-8 0z" fill="#2b2a3a"/><rect x="2" y="3.4" width="44" height="2" rx="1" fill="#000" opacity=".12"/></g>`)},
+ {from:12,svg:S.svg(S.sky('#1d1840','#2f2a5e','#4a3f78')+S.stars(28,51,60)+S.moon(282,26,9)+`<path d="M0 140Q160 132 320 140V180H0z" fill="#c9d0e4"/>`+xtree(36,156,.9,true)+`<rect x="70" y="36" width="180" height="106" fill="#d9c9a6"/><path d="M58 38L160 6L262 38z" fill="#a8322a"/><path d="M58 38L160 6L262 38" stroke="#fff" stroke-width="5" fill="none"/><rect x="88" y="54" width="32" height="30" fill="#ffd36b" stroke="#7a4a2a" stroke-width="3"/><path d="M104 54v30M88 69h32" stroke="#7a4a2a" stroke-width="2"/><rect x="200" y="54" width="32" height="30" fill="#ffd36b" stroke="#7a4a2a" stroke-width="3"/><path d="M216 54v30M200 69h32" stroke="#7a4a2a" stroke-width="2"/><rect x="140" y="76" width="40" height="66" rx="3" fill="#6b4a2e"/><rect x="145" y="82" width="30" height="24" rx="2" fill="#7d5838"/><circle cx="174" cy="114" r="2.2" fill="#e8c56f"/><path d="M88 50q16-5 32 0M200 50q16-5 32 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="122" y="142" width="76" height="8" fill="#cfc3ad"/><rect x="112" y="150" width="96" height="9" fill="#bfb29a"/><rect x="102" y="159" width="116" height="9" fill="#b0a288"/><path d="M122 142q38-5 76 0M112 150q48-4 96 0M102 159q58-4 116 0" stroke="#fff" stroke-width="2.6" fill="none"/><path d="M0 160Q60 150 102 164V180H0zM218 164Q270 150 320 158V180H218z" fill="#c9d0e4"/><path d="M0 168h320v12H0z" fill="#dde3f0"/>`+`<g class="sc-in" style="--d:.6s">`+S.envelope(258,166,1.1,12)+`<circle cx="258" cy="166" r="16" fill="#ffd36b" opacity=".25" class="sc-pulse"/></g>`+S.snow(22,17))},
+ {from:13,svg:S.svg(S.sky('#9cc0e6','#cfe0f2','#f6eedd')+`<path d="M0 140Q160 132 320 140V180H0z" fill="#eef1f7"/>`+xtree(36,156,.9,false)+`<rect x="70" y="36" width="180" height="106" fill="#efe2c4"/><path d="M58 38L160 6L262 38z" fill="#a8322a"/><path d="M58 38L160 6L262 38" stroke="#fff" stroke-width="5" fill="none"/><rect x="88" y="54" width="32" height="30" fill="#bcd3ea" stroke="#7a4a2a" stroke-width="3"/><path d="M104 54v30M88 69h32" stroke="#7a4a2a" stroke-width="2"/><rect x="200" y="54" width="32" height="30" fill="#bcd3ea" stroke="#7a4a2a" stroke-width="3"/><path d="M216 54v30M200 69h32" stroke="#7a4a2a" stroke-width="2"/><rect x="140" y="76" width="40" height="66" rx="3" fill="#6b4a2e"/><rect x="145" y="82" width="30" height="24" rx="2" fill="#7d5838"/><circle cx="174" cy="114" r="2.2" fill="#e8c56f"/><path d="M88 50q16-5 32 0M200 50q16-5 32 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="122" y="142" width="76" height="8" fill="#cfc3ad"/><rect x="112" y="150" width="96" height="9" fill="#bfb29a"/><rect x="102" y="159" width="116" height="9" fill="#b0a288"/><path d="M122 142q38-5 76 0M112 150q48-4 96 0M102 159q58-4 116 0" stroke="#fff" stroke-width="2.6" fill="none"/><path d="M0 160Q60 150 102 164V180H0zM218 164Q270 150 320 158V180H218z" fill="#eef1f7"/><path d="M0 168h320v12H0z" fill="#f4f6fb"/>`+`<g class="sc-in" style="--d:1s"><g transform="translate(130 118) rotate(-5)"><rect width="60" height="40" fill="#fffdf5" stroke="#d8cdb4"/><circle cx="13" cy="10" r="5" fill="none" stroke="#f0a92b" stroke-width="1.8"/><path d="M13 2v-2M20 5l2-2M22 10h2M6 5l-2-2" stroke="#f0a92b" stroke-width="1.4" stroke-linecap="round"/><circle cx="38" cy="13" r="6" fill="none" stroke="#2a4a8a" stroke-width="1.5"/><path d="M35 14q3 3.5 6 0" stroke="#e45b5b" stroke-width="1.5" fill="none"/><circle cx="36" cy="11.5" r=".9" fill="#2a4a8a"/><circle cx="40" cy="11.5" r=".9" fill="#2a4a8a"/><path d="M31 10c-2-5 2-8 7-8s9 3 7 8" stroke="#a8322a" stroke-width="1.8" fill="none"/><path d="M38 19l-1 10M37 29l-4 7M37 29l5 7M38 22l-7 3M38 22l7-4" stroke="#e45b5b" stroke-width="1.6" stroke-linecap="round"/><path d="M4 38q10-6 20 0" stroke="#3c8a4e" stroke-width="1.5" fill="none"/></g><circle cx="160" cy="138" r="30" fill="#ffe7a3" opacity=".2" class="sc-pulse"/></g>`+S.sparkle(116,112,.9,.3)+S.sparkle(206,108,.8,1.1)+S.sparkle(150,96,.7,.7))}
+];}
+function story(sents,day,scn){
   day=day||curDay;
-  const w=h(`<div class="story"><div class="row"><button type="button" class="btn play">▶ Anhören</button><button type="button" class="btn ghost slow" aria-pressed="false">langsamer</button><button type="button" class="btn ghost txt">Text zeigen</button></div>
+  const scs=Array.isArray(scn)&&scn.length?scn:null;
+  const w=h(`<div class="story">${scs?`<div class="stsc" aria-hidden="true">${scs.map(x=>x.svg).join('')}<div class="stsc-end"><span class="e">Ende</span>${[[18,30,0],[80,24,.5],[26,72,.9],[76,70,.3],[50,14,1.2],[90,48,.7],[10,52,1.5]].map(([x,y,d])=>`<i style="left:${x}%;top:${y}%;animation-delay:${d}s">✦</i>`).join('')}</div></div>`:''}<div class="row"><button type="button" class="btn play">▶ Anhören</button><button type="button" class="btn ghost slow" aria-pressed="false">langsamer</button><button type="button" class="btn ghost txt">Text zeigen</button></div>
     <div class="wave" aria-hidden="true">${'<i></i>'.repeat(18)}</div>
     <div class="seek"><button type="button" class="sk-btn rw" aria-label="5 Sekunden zurück">⟲ 5 s</button><input type="range" class="pos" min="0" max="1000" value="0" step="1" aria-label="Position in der Geschichte" hidden><span class="tm" hidden>0:00 / 0:00</span><button type="button" class="sk-btn ff" aria-label="5 Sekunden vor">5 s ⟳</button></div>
     <div class="transcript" hidden>${sents.map((s,i)=>`<span data-i="${i}">${s}</span>`).join(' ')}</div><p class="note">Tipp: Hör zuerst nur zu. Dann lies mit.</p><p class="note ua-note">UA · Покажи текст і торкнись речення, щоб побачити переклад.</p></div>`);
@@ -1140,7 +1290,13 @@ function story(sents,day){
   $$('.wave i',w).forEach((b,i)=>b.style.animationDelay=(i*0.07%0.9)+'s');
   const play=$('.play',w),tr=$('.transcript',w),note=$('.note',w),slow=$('.slow',w),pos=$('.pos',w),tm=$('.tm',w);
   let playing=false,idx=0,rate=.9,tok=0;
-  function mark(i){$$('span[data-i]',tr).forEach(s=>s.classList.toggle('on',+s.dataset.i===i));}
+  /* Bilder zur Geschichte: das passende Bild blendet ein, das alte aus */
+  const scEls=scs?$$('.stsc>svg',w):[];let scCur=-1;
+  function scene(i){if(!scs)return;let k=scCur<0?0:scCur;if(i>=0){k=0;scs.forEach((x,j)=>{if(i>=x.from)k=j;});}
+    if(k===scCur)return;scCur=k;scEls.forEach((e,j)=>e.classList.toggle('on',j===k));}
+  scene(-1);
+  const fin=on=>{const b=scs&&$('.stsc',w);if(b)b.classList.toggle('fin',on);};
+  function mark(i){$$('span[data-i]',tr).forEach(s=>s.classList.toggle('on',+s.dataset.i===i));scene(i);}
   function stop(){playing=false;w.classList.remove('playing');play.innerHTML='▶ Anhören';}
 
   /* --- eigene Aufnahme (MP3) --- */
@@ -1148,7 +1304,7 @@ function story(sents,day){
   const lens=sents.map(s=>s.length),tot=lens.reduce((x,y)=>x+y,0);
   function sentAt(t){ /* Satz ungefähr nach Textlänge bestimmen */
     const span=Math.max(1,au.duration-AUDIO_INTRO-AUDIO_OUTRO),p=(t-AUDIO_INTRO)/span*tot;
-    if(p<0)return -1;let c=0;for(let i=0;i<lens.length;i++){c+=lens[i];if(p<c)return i;}return -1;}
+    if(p<0)return -1;let c=0;for(let i=0;i<lens.length;i++){c+=lens[i];if(p<c)return i;}return Infinity;} /* Infinity = Musik nach dem letzten Satz */
   const fmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');};
   let dragging=false;
   function showPos(){if(!isFinite(au.duration))return;if(!dragging)pos.value=Math.round(au.currentTime/au.duration*1000);tm.textContent=fmt(au.currentTime)+' / '+fmt(au.duration);}
@@ -1158,7 +1314,7 @@ function story(sents,day){
   pos.addEventListener('change',()=>{dragging=false;if(mode==='audio'&&isFinite(au.duration))au.currentTime=pos.value/1000*au.duration;});
   au.addEventListener('error',()=>{mode='tts';});
   au.addEventListener('timeupdate',()=>{showPos();if(mode==='audio'&&playing)mark(sentAt(au.currentTime));});
-  au.addEventListener('ended',()=>{stop();mark(-1);});
+  au.addEventListener('ended',()=>{stop();mark(-1);fin(true);});
   if(day&&day<4)au.src=audioFile(day);
   else if(day){play.disabled=true;play.innerHTML='⏳ Аудіо завантажується …';
     paidAudio(day).then(url=>{au.src=url;}).catch(()=>{mode='tts';note.textContent='Аудіо зараз недоступне – слухай голос пристрою або читай текст.';})
@@ -1168,7 +1324,7 @@ function story(sents,day){
   const has='speechSynthesis' in window;
   function speakFrom(i,t){
     if(t!==tok)return;
-    if(i>=sents.length){stop();idx=0;mark(-1);return;}
+    if(i>=sents.length){stop();idx=0;mark(-1);fin(true);return;}
     idx=i;mark(i);
     const u=new SpeechSynthesisUtterance(sents[i].replace(/[„“»«]/g,''));u.lang='de-DE';const v=germanVoice();if(v)u.voice=v;u.rate=rate;
     u.onend=()=>{if(playing&&t===tok)setTimeout(()=>speakFrom(i+1,t),260);};
@@ -1180,7 +1336,7 @@ function story(sents,day){
   play.onclick=()=>{
     if(playing){tok++;if(mode==='audio')au.pause();else speechSynthesis.cancel();stop();play.innerHTML='▶ Weiter';return;}
     if(mode==='pending'){play.disabled=true;let n=0;const iv=setInterval(()=>{if(mode!=='pending'||++n>40){clearInterval(iv);if(mode==='pending')mode='tts';play.disabled=false;play.click();}},100);return;}
-    stopSpeech();tok++;playing=true;w.classList.add('playing');play.innerHTML='❚❚ Pause';
+    stopSpeech();tok++;playing=true;fin(false);w.classList.add('playing');play.innerHTML='❚❚ Pause';
     currentSpeech=()=>{tok++;au.pause();stop();};
     if(mode==='audio'){au.playbackRate=rate<.9?.85:1;au.preservesPitch=true;au.play().catch(()=>{mode='tts';stop();play.click();});return;}
     if(!has){stop();tr.hidden=false;note.textContent='Dein Browser kann leider nicht vorlesen – lies die Geschichte einfach mit.';return;}
@@ -1334,7 +1490,7 @@ const DAYS=[
 {d:3,fmt:'Hörgeschichte',title:'Post von früher',ic:'ear',ua:'Послухай історію про лист із минулого (кнопка ▶) і дай відповіді на запитання. Текст можна показати.',
  render(done){
   const w=h('<div></div>');
-  w.append(story(['In Winterhain gibt es einen Briefträger, der nur einmal im Jahr kommt.','Er kommt in der ersten Dezembernacht, wenn der erste Schnee fällt.','Seine Briefe kommen nicht von Freunden und nicht von der Bank.','Seine Briefe kommen von früher.','Auch Marta findet an diesem Morgen einen Umschlag vor ihrer Tür.','Die Schrift ist groß und krumm, wie von einem Kind.','Marta erkennt sie sofort: Es ist ihre eigene Schrift.','„Liebe große Marta“, steht da, „ich bin sieben Jahre alt und ich habe eine Frage an dich.','Bist du mutig geworden? Ich hoffe, ja. Ich übe jeden Tag.“','Marta setzt sich auf die Treppe und liest den Brief noch einmal.','Sie denkt an alles, was sie in den letzten Jahren geschafft hat: die neue Stadt, die neue Sprache, die vielen ersten Tage.','Dann holt sie einen Stift und schreibt auf die Rückseite: „Ja, kleine Marta. Wir sind mutig geworden. Danke fürs Üben.“','Sie legt den Brief in den Schnee.','Am nächsten Morgen ist er weg – und auf der Treppe liegt eine kleine, krumme Zeichnung von einem Mädchen, das lacht.']));
+  w.append(story(['In Winterhain gibt es einen Briefträger, der nur einmal im Jahr kommt.','Er kommt in der ersten Dezembernacht, wenn der erste Schnee fällt.','Seine Briefe kommen nicht von Freunden und nicht von der Bank.','Seine Briefe kommen von früher.','Auch Marta findet an diesem Morgen einen Umschlag vor ihrer Tür.','Die Schrift ist groß und krumm, wie von einem Kind.','Marta erkennt sie sofort: Es ist ihre eigene Schrift.','„Liebe große Marta“, steht da, „ich bin sieben Jahre alt und ich habe eine Frage an dich.','Bist du mutig geworden? Ich hoffe, ja. Ich übe jeden Tag.“','Marta setzt sich auf die Treppe und liest den Brief noch einmal.','Sie denkt an alles, was sie in den letzten Jahren geschafft hat: die neue Stadt, die neue Sprache, die vielen ersten Tage.','Dann holt sie einen Stift und schreibt auf die Rückseite: „Ja, kleine Marta. Wir sind mutig geworden. Danke fürs Üben.“','Sie legt den Brief in den Schnee.','Am nächsten Morgen ist er weg – und auf der Treppe liegt eine kleine, krumme Zeichnung von einem Mädchen, das lacht.'],undefined,scenes3()));
   w.append(quiz([{q:'Wer hat den Brief geschrieben?',o:['Marta selbst, als sie sieben Jahre alt war','Martas Mutter','Der Briefträger'],a:0},
     {q:'Was möchte die kleine Marta wissen?',o:['Ob die große Marta mutig geworden ist','Ob die große Marta einen Hund hat','Wann der Schnee kommt'],a:0},
     {q:'Ergänze: „Die Schrift ist groß und krumm, ___ von einem Kind.“',o:['wie','als','so'],a:0,ex:'Für einen Vergleich ohne Komparativ nimmt man „wie“: groß wie ein Haus, krumm wie von einem Kind.'}],done,'Hast du alles verstanden?'));
@@ -1538,7 +1694,7 @@ function checkMail(v){
 function paywall(d,msg,reEnter,giftOnly){
   const w=h(`<div class="paywall">
     ${d?'<div class="pw-star" aria-hidden="true">✦</div>':'<div class="pw-img"><img src="og-adventskalender.png" alt="Hinter dem Türchen – Adventskalender für Deutschlernende" width="1200" height="630"></div>'}
-        <details class="pw-code"${reEnter||msg?' open':''}><summary lang="uk"><span>У мене вже є код</span> <span class="spk green" aria-hidden="true">✦</span></summary>
+    <details class="pw-code"${reEnter||msg?' open':''}><summary lang="uk"><span>У мене вже є код</span> <span class="spk green" aria-hidden="true">✦</span></summary>
       <div class="pw-codebox"><div class="row"><input type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="HDT-XXXX-XXXX" aria-label="Код доступу"><button type="button" class="btn act">Активувати</button></div>
       <p class="pw-small" lang="uk">Код прийшов тобі на e-mail після оплати. Він працює одночасно щонайбільше на 3 пристроях.</p>
       <p class="pw-msg" aria-live="polite"></p></div></details>
@@ -1562,7 +1718,7 @@ function paywall(d,msg,reEnter,giftOnly){
     <button type="button" class="btn buy">✦ Отримати доступ</button>
     <p class="pw-msg pw-bmsg" aria-live="polite"></p>
     <button type="button" class="pw-giftlink" lang="uk">🎁 Подарувати комусь</button>
-    <p class="pw-small" lang="uk"><span class="pw-how">Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати повернися сюди – календар відкриється сам, а код доступу прийде на вказаний e-mail.</span>
+    <p class="pw-small" lang="uk"><span class="pw-how">Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати повернися сюди – календар відкриється сам, а код доступу прийде на вказаний e-mail.</span>Доступ діє до 13 січня 2027 р., одночасно щонайбільше на 3 пристроях. Натискаючи кнопку оплати, ти погоджуєшся з <a href="rechtliches.html#oferta" target="_blank" rel="noopener">публічною офертою</a>.</p>
     </p></div>`);
   const m=$('.pw-msg:not(.pw-bmsg)',w),bm=$('.pw-bmsg',w),inp=$('.pw-code input',w),mail=$('.b-mail',w),buyB=$('.buy',w),actB=$('.act',w);
   const gBox=$('.pw-gift',w),gMail=$('.g-mail',w),gFrom=$('.g-from',w),gLink=$('.pw-giftlink',w);
@@ -1800,7 +1956,7 @@ function showSolved(d,body,snap,doneFn){
   /* stories stay playable */
   if($('.story',wrap)){try{const f=freshDoor(d);if(f){const fs=$$('.story',f);$$('.story',wrap).forEach((s,i)=>{if(fs[i])s.replaceWith(fs[i]);});}}catch(e){}}
   $$('[data-fx]',wrap).forEach(c=>{c.onclick=()=>wordFx(c.dataset.fx,c);c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();wordFx(c.dataset.fx,c);}};});
-    /* door 1: the envelope can still be closed and opened again */
+  /* door 1: the envelope can still be closed and opened again */
   const env=$('.envelope',wrap),lt=$('.letter',wrap);
   if(env&&lt){env.setAttribute('aria-label','Umschlag schließen oder öffnen');
     const tg=()=>{const o=!env.classList.contains('open');env.classList.toggle('open',o);if(o)setTimeout(()=>lt.classList.add('open'),500);else lt.classList.remove('open');sfx('open');};
