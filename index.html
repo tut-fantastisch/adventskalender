@@ -1399,19 +1399,19 @@ function vocabRound(){
     </div></div>
     <div class="row vbtns" style="justify-content:center"><button type="button" class="btn ghost vagain">↺ Nochmal üben</button><button type="button" class="btn vknown">✓ Gewusst</button></div>
     <div class="vdone" hidden><p class="hand" style="text-align:center">✦ Alle 12 Wörter sitzen! Wunderbar.</p><ul class="vlist"></ul><div class="fin-close"><p class="hand">Das war das letzte Türchen. Frohe Weihnachten! ✦</p><p class="ua" lang="uk">Це було останнє віконце. Веселого Різдва!</p><button type="button" class="btn fin-btn">✦ Zurück zu meinem Sternenhimmel</button></div></div></div>`);
-  let queue=VOKABELN.map((_,i)=>i),known=0,flipped=false;const card=$('.vcard',w),btns=$('.vbtns',w),prog=$('.vprog',w);
+  let queue=VOKABELN.map((_,i)=>i),known=0,flipped=false,seen=false;const card=$('.vcard',w),btns=$('.vbtns',w),prog=$('.vprog',w);
   function show(){
     if(!queue.length){card.hidden=true;card.style.display='none';btns.hidden=true;btns.style.display='none';prog.textContent='12 von 12 gewusst';const d=$('.vdone',w);d.hidden=false;
       $('.vlist',d).innerHTML=VOKABELN.map(v=>`<li><b>${v[0]}</b> – ${v[3]}<span class="vua" lang="uk"> · ${v[5]}</span></li>`).join('');sfx('star');const r=d.getBoundingClientRect();burst(r.left+r.width/2,r.top+20,24);snowShower(true);setTimeout(()=>snowShower(true),1700);$('.fin-btn',d).onclick=finishCalendar;return;}
-    const v=VOKABELN[queue[0]];flipped=false;card.classList.remove('on');
+    const v=VOKABELN[queue[0]];flipped=false;seen=false;card.classList.remove('on');
     $('.vtag',w).textContent=v[2];$('.vemo',w).textContent=v[1];$('.vword',w).textContent=v[0];
     $('.vword2',w).textContent=v[0];$('.vdef',w).textContent=v[3];$('.vex',w).textContent='„'+v[4]+'“';$('.vua',w).textContent='UA · '+v[5];
     btns.classList.add('wait');prog.textContent=`${known} von 12 gewusst`;
   }
-  const flip=()=>{flipped=!flipped;card.classList.toggle('on',flipped);if(flipped)btns.classList.remove('wait');sfx('right');};
+  const flip=()=>{flipped=!flipped;card.classList.toggle('on',flipped);if(flipped){seen=true;btns.classList.remove('wait');}sfx('right');};
   card.onclick=flip;card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}};
-  $('.vknown',w).onclick=()=>{if(!flipped)return;queue.shift();known++;show();};
-  $('.vagain',w).onclick=()=>{if(!flipped)return;queue.push(queue.shift());show();};
+  $('.vknown',w).onclick=()=>{if(!seen)return;queue.shift();known++;show();};
+  $('.vagain',w).onclick=()=>{if(!seen)return;queue.push(queue.shift());show();};
   show();return w;
 }
 
