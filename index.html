@@ -1682,8 +1682,9 @@ function retryNote(d,body,doneFn,err){
 function openNowText(){
   const n=now(),y=(n.getMonth()===0&&n.getDate()<=13)?n.getFullYear()-1:n.getFullYear();
   let k=0;for(let d=1;d<=24;d++)if(n>=new Date(y,11,d))k++;
-  if(k>=24)return 'Зараз відкриті всі 24 віконця.';
-  return k?`Сьогодні вже відкрито ${k} з 24 – решта з’являтиметься щодня до Святвечора.`:'Перше віконце відкриється 1 грудня.';
+  const till=` Всі віконця доступні до 13.01.${y+1}.`;
+  if(k>=24)return `Зараз відкриті всі 24 віконця – до 13.01.${y+1}.`;
+  return k?`Сьогодні вже відкрито ${k} з 24 – решта з’являтиметься щодня до Святвечора.`+till:'Перше віконце відкриється 1 грудня.';
 }
 
 /* Wartezeit im neuen Tab, bis die Zahlungsseite bereit ist */
@@ -1728,7 +1729,6 @@ function paywall(d,msg,reEnter,giftOnly){
     </ul>
     <p lang="uk">Нове віконце відкривається щодня опівночі за київським часом – не раніше своєї дати. ${openNowText()}</p>
     <p class="pw-price" lang="uk">Доступ на сезон 2026/27 – ${PRICE_LABEL}</p>
-    <p class="pw-small" lang="uk" style="margin-top:-.3em">послуга з надання доступу до повної версії календаря</p>
     <div class="pw-gift" lang="uk" hidden>
       <label class="pw-mail"><span>E-mail людини, якій даруєш – туди прийде код</span><input type="email" class="g-mail" inputmode="email" autocomplete="off" placeholder="podruga@gmail.com" aria-label="E-mail отримувача"></label>
       <label class="pw-mail"><span>Від кого (необов’язково) – напр. «Олени»</span><input type="text" class="g-from" maxlength="40" autocomplete="off" placeholder="Олени" aria-label="Від кого подарунок"></label>
@@ -1738,7 +1738,7 @@ function paywall(d,msg,reEnter,giftOnly){
     <button type="button" class="btn buy">✦ Отримати доступ</button>
     <p class="pw-msg pw-bmsg" aria-live="polite"></p>
     <button type="button" class="pw-giftlink" lang="uk">🎁 Подарувати комусь</button>
-    <p class="pw-small" lang="uk"><span class="pw-how">Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати повернися сюди – календар відкриється сам, а код доступу прийде на вказаний e-mail.</span>Доступ діє до 13 січня 2027 р., одночасно щонайбільше на 3 пристроях. Натискаючи кнопку оплати, ти погоджуєшся з <a href="rechtliches.html#oferta" target="_blank" rel="noopener">публічною офертою</a>.</p>
+    <p class="pw-small" lang="uk"><span class="pw-how">Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати повернися сюди – календар відкриється сам, а код доступу прийде на вказаний e-mail.</span> Доступ діє до 13 січня 2027 р., одночасно щонайбільше на 3 пристроях. Натискаючи кнопку оплати, ти погоджуєшся з <a href="rechtliches.html#oferta" target="_blank" rel="noopener">публічною офертою</a>.</p>
     </p></div>`);
   const m=$('.pw-msg:not(.pw-bmsg)',w),bm=$('.pw-bmsg',w),inp=$('.pw-code input',w),mail=$('.b-mail',w),buyB=$('.buy',w),actB=$('.act',w);
   const gBox=$('.pw-gift',w),gMail=$('.g-mail',w),gFrom=$('.g-from',w),gLink=$('.pw-giftlink',w);
