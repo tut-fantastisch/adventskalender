@@ -1692,9 +1692,12 @@ function loadPaid(d,body,doneFn){
   if(!ST.code){body.append(paywall(d));return;}
   const c=cachedDoor(d);
   if(c&&show(c)){
-    /* still check quietly in the background: a corrected door is saved for next time, an invalid code is removed */
+    /* still check quietly in the background: a corrected door replaces the old one right away –
+       as long as the learner has not started yet (otherwise it is saved for next time); an invalid code is removed */
+    let touched=false;const mark=()=>{touched=true;};['pointerdown','keydown'].forEach(ev=>body.addEventListener(ev,mark,{once:true,capture:true}));
     api('door',{code:ST.code,deviceId:deviceId(),day:d}).then(res=>{
-      if(res.ok&&res.content&&res.content!==c)cacheDoor(d,res.content);
+      if(res.ok&&res.content&&res.content!==c){cacheDoor(d,res.content);
+        if(!touched&&curDay===d){body.style.transition='opacity .25s';body.style.opacity='0';setTimeout(()=>{if(!touched&&curDay===d)show(res.content);body.style.opacity='';},260);}}
       else if(res.error==='invalid_code'){ST.code='';save();clearDoorCache();refreshFullBtn&&refreshFullBtn();}
       else if(res.error==='device'){try{localStorage.removeItem(DOOR_CACHE+d);}catch(e){}}
     }).catch(()=>{});
