@@ -1846,7 +1846,7 @@ function paywall(d,msg,reEnter,giftOnly){
     }catch(e){if(win)try{win.close();}catch(x){}bm.textContent=e.message==='not_configured'?'Повна версія ще не підключена.':'Немає з’єднання із сервером. Спробуй ще раз.';}
     buyB.disabled=false;buyB.textContent=buyLabel();};
   const activate=async()=>{
-    const code=inp.value.trim().toUpperCase();if(code.length<8){m.className='pw-msg';m.textContent='Введи код повністю, наприклад HDT-K7PM-3QXA.';return;}
+    const code=inp.value.trim().toUpperCase();if(code.length<8){m.className='pw-msg';m.textContent='Введи код повністю, наприклад HDT-1A2B-3C0D.';return;}
     actB.disabled=true;m.className='pw-msg';m.textContent='Перевіряємо …';
     try{const r=await api('activate',{code,deviceId:deviceId()});
       if(r.ok){clearDoorCache();ST.code=r.code||code;save();m.className='pw-msg good';m.textContent='✦ Код активовано!';sfx('star');toast('✦ Повна версія відкрита!');setTimeout(()=>{refreshFullBtn();if(d)openModal(d);else closeModal();},700);return;}
