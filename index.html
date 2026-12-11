@@ -2049,7 +2049,7 @@ function openModal(d){
       setTimeout(()=>toast(/iPhone|iPad|iPod/i.test(navigator.userAgent)?'📱 Додай календар на головний екран («Поділитися» → «На початковий екран») – і завтра відкриєш віконце одним дотиком ✦':'📱 Додай календар на головний екран (меню ⋮ → «Додати на головний екран») – і завтра відкриєш віконце одним дотиком ✦'),3200);}
   };
   const snap=ST.done[d]?getSnap(d):null,fresh=snap&&snap.s&&snap.s===doorSig(d);
-  if(snap&&!fresh){dropSnap(d);body.dataset.upd='1';}
+  if(snap&&!fresh){dropSnap(d);if(snap.s)body.dataset.upd='1';/* note only when we know the door really changed; old-format solutions are replaced silently */}
   if(fresh){showSolved(d,body,snap.h,doneFn);
     /* paid door: quietly ask the server whether the door has changed; if so and nothing was tapped yet, show the new version */
     if(!FREE_DOORS.has(d)&&ST.code){let touched=false;['pointerdown','keydown'].forEach(ev=>body.addEventListener(ev,()=>{touched=true;},{once:true,capture:true}));
