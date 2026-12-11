@@ -1756,7 +1756,7 @@ function checkMail(v){
 
 function paywall(d,msg,reEnter,giftOnly){
   const w=h(`<div class="paywall">
-    ${d?'<div class="pw-star" aria-hidden="true">✦</div>':'<div class="pw-img"><img src="og-adventskalender.png" alt="Hinter dem Türchen – Adventskalender für Deutschlernende" width="1200" height="630"></div>'}
+    ${d?'<div class="pw-star" aria-hidden="true">✦</div>':'<div class="pw-img"><picture><source srcset="kalender-bild.webp" type="image/webp"><img src="kalender-bild.jpg" alt="Hinter dem Türchen – Adventskalender für Deutschlernende" width="840" height="441" decoding="async"></picture></div>'}
     <details class="pw-code"${reEnter||msg?' open':''}><summary lang="uk"><span>У мене вже є код</span> <span class="spk green" aria-hidden="true">✦</span></summary>
       <div class="pw-codebox"><div class="row"><input type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="HDT-XXXX-XXXX" aria-label="Код доступу"><button type="button" class="btn act">Активувати</button></div>
       <p class="pw-small" lang="uk">Код прийшов тобі на e-mail після оплати. Він працює одночасно щонайбільше на 3 пристроях.</p>
@@ -2286,6 +2286,7 @@ try{if(window.speechSynthesis)speechSynthesis.getVoices();}catch(e){}
  wrap(document.body);
  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)wrap(n);else if(n.nodeType===3&&n.parentNode)wrap(n.parentNode);}))).observe(document.body,{childList:true,subtree:true});
 })();
+   (window.requestIdleCallback||function(f){setTimeout(f,2500);})(()=>{try{const i=new Image();i.src='kalender-bild.webp';}catch(e){}});
 </script>
 </body>
 </html>
