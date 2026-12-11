@@ -1624,6 +1624,7 @@ const SPAN={24:'w2 h2',6:'w2',13:'h2',1:'w2',18:'h2',10:'w2',20:'w2',3:'h2',21:'
 const FACES=[['#f2e4c0','',''],['#e2b9a8','',''],['#c9d2bb','',''],['#c3cfd8','',''],['#ecd9a9','','']];
 const LEVEL={1:"A2",2:"A2",3:"B1",4:"A2",5:"A2",6:"A2",7:"A2",8:"A2",9:"A2",10:"B1",11:"B1",12:"B1",13:"A2",14:"A2",15:"A2",16:"B1",17:"B1",18:"B1",19:"A2",20:"A2",21:"A2",22:"B1",23:"A2",24:"B1"};
 function dayData(d){return DAYS.find(x=>x.d===d);}
+const FREE_DOORS=new Set(DAYS.filter(x=>x.render).map(x=>x.d));
 function buildGrid(){
   const g=$('#grid');g.innerHTML='';
   ORDER.forEach((d,i)=>{const D=dayData(d),[face,pat,ps]=FACES[(d*7)%FACES.length];
@@ -1687,7 +1688,7 @@ function loadPaid(d,body,doneFn){
   const show=src=>{
     let obj;try{obj=new Function('return '+src)();}catch(e){console.error(e);body.innerHTML='<p>Hoppla, hier ist etwas schiefgelaufen. Bitte lade die Seite neu.</p>';return false;}
     D.render=obj.render;if(curDay!==d)return true;body.innerHTML='';
-    try{body.append(D.render(doneFn));}catch(e){console.error(e);body.append(h('<p>Hoppla, hier ist etwas schiefgelaufen. Bitte lade die Seite neu.</p>'));}
+    try{body.append(D.render(doneFn));if(body.dataset.upd)body.prepend(updBar());}catch(e){console.error(e);body.append(h('<p>Hoppla, hier ist etwas schiefgelaufen. Bitte lade die Seite neu.</p>'));}
     return true;};
   if(!ST.code){body.append(paywall(d));return;}
   const c=cachedDoor(d);
@@ -2003,10 +2004,17 @@ let curDay=null,lastFocus=null;
    Door 24 (finale) always starts fresh. Test mode keeps its own copies. */
 const SNAP='dtfh-solved-v1-';
 function snapKey(d){return SNAP+(TESTP?'t-':'')+d;}
+/* each saved solution remembers which version of the door it belongs to (a short fingerprint of the door's code);
+   if the door has been updated since, the old solution is not shown again */
+function doorSig(d){const D=dayData(d);const src=cachedDoor(d)||(FREE_DOORS.has(d)&&D.render?String(D.render):'');if(!src)return '';
+  let x=5381;for(let i=0;i<src.length;i++)x=((x<<5)+x+src.charCodeAt(i))|0;return (x>>>0).toString(36);}
 function saveSnap(d,body){if(d===24||curDay!==d)return;try{const c=body.cloneNode(true);
-  $$('.playing',c).forEach(x=>x.classList.remove('playing'));$$('audio',c).forEach(x=>x.remove());
-  localStorage.setItem(snapKey(d),c.innerHTML);}catch(e){}}
-function getSnap(d){if(d===24)return null;try{return localStorage.getItem(snapKey(d));}catch(e){return null;}}
+  $$('.playing',c).forEach(x=>x.classList.remove('playing'));$$('audio',c).forEach(x=>x.remove());$$('.upd-bar',c).forEach(x=>x.remove());
+  localStorage.setItem(snapKey(d),JSON.stringify({s:doorSig(d),h:c.innerHTML}));}catch(e){}}
+function getSnap(d){if(d===24)return null;try{const v=localStorage.getItem(snapKey(d));if(!v)return null;
+  try{const o=JSON.parse(v);if(o&&typeof o.h==='string')return o;}catch(e){}return {s:'',h:v};/* old format = before versions existed */}catch(e){return null;}}
+function dropSnap(d){try{localStorage.removeItem(snapKey(d));}catch(e){}}
+const updBar=()=>h('<div class="solved-bar upd-bar"><span>✦ Gelöst! Inzwischen gibt es eine neue Version von diesem Türchen – probier sie aus.<span class="glua" lang="uk"> (Віконце оновилося – спробуй нову версію.)</span></span></div>');
 function clearSnaps(){try{Object.keys(localStorage).filter(k=>k.indexOf(SNAP+(TESTP?'t-':''))===0&&(TESTP||k.indexOf(SNAP+'t-')!==0)).forEach(k=>localStorage.removeItem(k));}catch(e){}}
 function freshDoor(d,doneFn){const D=dayData(d);let r=D.render;
   if(!r){const c=cachedDoor(d);if(c){try{r=new Function('return '+c)().render;}catch(e){}}}
@@ -2023,7 +2031,7 @@ function showSolved(d,body,snap,doneFn){
     const tg=()=>{const o=!env.classList.contains('open');env.classList.toggle('open',o);if(o)setTimeout(()=>lt.classList.add('open'),500);else lt.classList.remove('open');sfx('open');};
     env.onclick=tg;env.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg();}};}
   $('.again',bar).onclick=()=>{stopSpeech();body.innerHTML='';const D=dayData(d);
-    if(D.render){try{body.append(D.render(doneFn));}catch(e){console.error(e);}}else loadPaid(d,body,doneFn);};
+    if(FREE_DOORS.has(d)&&D.render){try{body.append(D.render(doneFn));}catch(e){console.error(e);}}else loadPaid(d,body,doneFn);};
   body.append(bar,wrap);
 }
 
@@ -2035,14 +2043,19 @@ function openModal(d){
   sh.append(h(`<p class="ua">${D.ua}</p>`));
   const body=h('<div class="body"></div>');sh.append(body);
   const bar=h(`<div class="donebar${ST.done[d]?' show':''}"><span class="st">✦</span><span class="tw a" aria-hidden="true">✦</span><span class="tw b" aria-hidden="true">✦</span><span class="tw c" aria-hidden="true">✦</span><span>${ST.done[d]?'Gelöst! Dein Stern leuchtet schon.':''}</span></div>`);
-  const doneFn=()=>{if(ST.done[d]){return;}ST.done[d]=1;save();setTimeout(()=>saveSnap(d,body),1600);sfx('star');bar.querySelector(':scope > span:last-child').textContent='Wunderbar! Ein neuer Stern leuchtet an deinem Himmel.';bar.classList.add('show','fresh');
+  const doneFn=()=>{if(ST.done[d]){setTimeout(()=>saveSnap(d,body),1600);return;}/* solved again (e.g. after „Nochmal üben“): keep the newest solution */ST.done[d]=1;save();setTimeout(()=>saveSnap(d,body),1600);sfx('star');bar.querySelector(':scope > span:last-child').textContent='Wunderbar! Ein neuer Stern leuchtet an deinem Himmel.';bar.classList.add('show','fresh');
     const r=bar.getBoundingClientRect();burst(r.left+30,r.top+20,22);litSky($('#sky svg'),d);refreshDoors();toast('✦ Ein neuer Stern leuchtet!');
     if(!ST.a2hs&&Object.keys(ST.done).length===1&&matchMedia('(max-width:760px)').matches&&!matchMedia('(display-mode: standalone)').matches){ST.a2hs=1;save();
       setTimeout(()=>toast(/iPhone|iPad|iPod/i.test(navigator.userAgent)?'📱 Додай календар на головний екран («Поділитися» → «На початковий екран») – і завтра відкриєш віконце одним дотиком ✦':'📱 Додай календар на головний екран (меню ⋮ → «Додати на головний екран») – і завтра відкриєш віконце одним дотиком ✦'),3200);}
   };
-  const snap=ST.done[d]?getSnap(d):null;
-  if(snap)showSolved(d,body,snap,doneFn);
-  else if(D.render){try{body.append(D.render(doneFn));}catch(e){body.append(h('<p>Hoppla, hier ist etwas schiefgelaufen. Bitte lade die Seite neu.</p>'));console.error(e);}}
+  const snap=ST.done[d]?getSnap(d):null,fresh=snap&&snap.s&&snap.s===doorSig(d);
+  if(snap&&!fresh){dropSnap(d);body.dataset.upd='1';}
+  if(fresh){showSolved(d,body,snap.h,doneFn);
+    /* paid door: quietly ask the server whether the door has changed; if so and nothing was tapped yet, show the new version */
+    if(!FREE_DOORS.has(d)&&ST.code){let touched=false;['pointerdown','keydown'].forEach(ev=>body.addEventListener(ev,()=>{touched=true;},{once:true,capture:true}));
+      api('door',{code:ST.code,deviceId:deviceId(),day:d}).then(res=>{if(!(res.ok&&res.content)||res.content===cachedDoor(d))return;cacheDoor(d,res.content);dropSnap(d);
+        if(!touched&&curDay===d){stopSpeech();body.innerHTML='';body.dataset.upd='1';loadPaid(d,body,doneFn);}}).catch(()=>{});}}
+  else if(FREE_DOORS.has(d)&&D.render){try{body.append(D.render(doneFn));if(body.dataset.upd)body.prepend(updBar());}catch(e){body.append(h('<p>Hoppla, hier ist etwas schiefgelaufen. Bitte lade die Seite neu.</p>'));console.error(e);}}
   else loadPaid(d,body,doneFn);
   sh.append(bar);
   const prev=[...Array(d-1).keys()].map(i=>i+1).reverse().find(x=>unlocked(x));
