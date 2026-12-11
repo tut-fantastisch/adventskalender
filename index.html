@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <title>Hinter dem Türchen – Adventskalender für Deutschlernende</title>
 <script>/* nach dem Neuladen oben beginnen */if('scrollRestoration' in history)history.scrollRestoration='manual';</script>
 <meta name="description" content="24 kleine Deutsch-Aufgaben für jeden Tag im Advent – je 2–7 Minuten: Hörgeschichten, Mini-Comics, Rätsel und Weihnachtsfakten für Deutschlernende (Niveau A2–B1). Türchen 1–3 kostenlos.">
@@ -27,13 +27,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+Double+Pica:ital@0;1&family=IM+Fell+English+SC&family=Kalam:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Pinyon+Script&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark}
-/* Der Kalender hat sein eigenes "Nacht"-Design. Wir melden dem Browser "light dark",
-   damit Samsung Internet & Co. die Seite nicht selbst einfärben – sehen soll man aber
-   in beiden Modi genau dasselbe: Formularfelder, Scrollbalken usw. bleiben hell. */
+:root{color-scheme:only dark}
+/* Wir melden dem Browser "dark", damit Samsung Internet, Chrome & WebViews die
+   Pergament-Karte nicht einfärben – mit "only light" bleiben Formularfelder und
+   Scrollbalken in der Karte und den Modals trotzdem hell. */
 html{background:#24170e}
-body *{color-scheme:light}
-@media (prefers-color-scheme:dark){html{background:#24170e}}
+.card,.sheet,input,select,textarea,button{color-scheme:only light}
 :root{
   --ink:#0d1726; --ink2:#15243a; --pine:#11281f; --pine2:#1a3a2c;
   --paper:#f4ead3; --paper2:#eadcbc; --text:#2b211a; --muted:#6b5a48;
