@@ -116,6 +116,13 @@ button{font:inherit;color:inherit}
 .door.w2.h2 .fi{width:40px;height:40px}
 .door .knob{position:absolute;right:9px;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:var(--gold);box-shadow:0 1px 0 rgba(0,0,0,.35);z-index:1}
 .door.open .leaf{transform:rotateY(-97deg)}
+/* Geschenk-Anhänger: zeigt Neuen, dass Türchen 1–3 kostenlos sind (verschwindet mit Code) */
+.door .freetag{position:absolute;right:6px;bottom:2px;z-index:6;display:flex;flex-direction:column;align-items:center;pointer-events:none;animation:ftWig 3.2s ease-in-out infinite;transform-origin:50% 100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.door .freetag svg{width:32px;height:32px}
+.door .freetag i{margin-top:-3px;padding:.05em .45em .1em;font-style:normal;font-family:'IM Fell English SC',Georgia,serif;font-size:.9rem;line-height:1.1;letter-spacing:.04em;color:#6b2a1f;background:#fbf4e2;border:1px solid #c99a3e;border-radius:2px}
+@keyframes ftWig{0%,82%,100%{transform:rotate(0)}86%{transform:rotate(-9deg)}90%{transform:rotate(7deg)}94%{transform:rotate(-4deg)}}
+body.hascode .door .freetag{display:none}
+@media (prefers-reduced-motion:reduce){.door .freetag{animation:none}}
 .door.today:not(.open) .front{animation:glow 2.6s ease-in-out infinite}
 .door.today:not(.open)::after{content:"heute";position:absolute;left:50%;top:-11px;transform:translateX(-50%);z-index:3;background:var(--gold2);color:var(--text);font-family:'Kalam',cursive;font-size:.9rem;line-height:1.3;padding:0 .5em;border-radius:3px;pointer-events:none}
 .door.locked .front{filter:saturate(.75) brightness(.92)}
@@ -1630,7 +1637,7 @@ function buildGrid(){
   ORDER.forEach((d,i)=>{const D=dayData(d),[face,pat,ps]=FACES[(d*7)%FACES.length];
     const b=h(`<button type="button" class="door ${SPAN[d]||''}" data-d="${d}" aria-label="Türchen ${d}">
       <span class="inside"><span class="innum" aria-hidden="true">${d}</span>${icon(D.ic)}<span class="ok" hidden>✦</span></span>
-      <span class="spill" aria-hidden="true"></span><span class="leaf"><span class="front"><span class="num"><b>${d}</b></span><span class="knob"></span><span class="fi">${icon(D.ic)}</span></span><span class="back"></span></span></button>`);
+      ${FREE_DOORS.has(d)?'<span class="freetag" aria-hidden="true"><svg viewBox="0 0 40 40"><defs><linearGradient id="ftg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fbf7a"/><stop offset=".55" stop-color="#2f8a4a"/><stop offset="1" stop-color="#1d5a32"/></linearGradient></defs><path d="M20 12c-3-7-11-8-11-3 0 3 5 4 11 3zM20 12c3-7 11-8 11-3 0 3-5 4-11 3z" fill="#e8c56f" stroke="#b88a2a" stroke-width="1.2"/><rect x="6" y="12" width="28" height="8" rx="1.5" fill="url(#ftg)"/><rect x="8" y="20" width="24" height="15" rx="1.5" fill="url(#ftg)"/><path d="M8 20h24" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/><rect x="18" y="12" width="4" height="23" fill="#f0cf7e"/><path d="M10 14h8" stroke="#fff" stroke-width="1.4" opacity=".35" stroke-linecap="round"/></svg></span>':''}<span class="spill" aria-hidden="true"></span><span class="leaf"><span class="front"><span class="num"><b>${d}</b></span><span class="knob"></span><span class="fi">${icon(D.ic)}</span></span><span class="back"></span></span></button>`);
     b.style.setProperty('--face',face);if(pat){b.style.setProperty('--pat',pat);b.style.setProperty('--ps',ps);}
     b.onclick=()=>clickDoor(d,b);g.append(b);});
   refreshDoors();
@@ -1639,7 +1646,8 @@ function refreshDoors(){
   $$('.door').forEach(b=>{const d=+b.dataset.d,u=unlocked(d);
     b.classList.toggle('locked',!u);b.classList.toggle('open',u&&!!ST.opened[d]);b.classList.toggle('today',isToday(d)&&u);b.classList.toggle('start',d===1&&u&&!ST.opened[1]&&!isToday(1));b.classList.toggle('avail',u&&!ST.opened[d]);
     $('.ok',b).hidden=!ST.done[d];b.classList.toggle('solved',!!ST.done[d]);if(!b.style.getPropertyValue('--dl'))b.style.setProperty('--dl',(-((d*2.9)%7)).toFixed(1)+'s');
-    b.setAttribute('aria-label',`Türchen ${d}`+(!u?' – noch verschlossen':ST.done[d]?' – gelöst':ST.opened[d]?' – geöffnet':''));});
+    b.setAttribute('aria-label',`Türchen ${d}`+(FREE_DOORS.has(d)&&!ST.code?' – kostenlos':'')+(!u?' – noch verschlossen':ST.done[d]?' – gelöst':ST.opened[d]?' – geöffnet':''));});
+  document.body.classList.toggle('hascode',!!ST.code);
   const n=Object.keys(ST.done).length,st=$('#status'),nw=now();
   let line;
   if(PREVIEW())line=`Vorschau: Alle Türchen sind offen.`;
@@ -2286,7 +2294,9 @@ try{if(window.speechSynthesis)speechSynthesis.getVoices();}catch(e){}
  wrap(document.body);
  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)wrap(n);else if(n.nodeType===3&&n.parentNode)wrap(n.parentNode);}))).observe(document.body,{childList:true,subtree:true});
 })();
-   (window.requestIdleCallback||function(f){setTimeout(f,2500);})(()=>{try{const i=new Image();i.src='kalender-bild.webp';}catch(e){}});
+
+/* das Bild im Fenster „Повна версія / Подарунок“ schon vorab laden, wenn der Browser gerade nichts zu tun hat */
+(window.requestIdleCallback||function(f){setTimeout(f,2500);})(()=>{try{const i=new Image();i.src='kalender-bild.webp';}catch(e){}});
 </script>
 </body>
 </html>
