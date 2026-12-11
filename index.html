@@ -2089,9 +2089,9 @@ function wordFx(kind,chip){
       <ellipse cx="0" cy="${-hgt}" rx="${wd/2}" ry="${3*sc}" fill="#cf3b41"/><path d="M0 ${-hgt}v${-5*sc}" stroke="#2b211a" stroke-width="1.6"/>
       <path class="fl" style="animation-delay:${d}s,${d}s" d="M0 ${-hgt-4*sc}c${-6*sc} ${-7*sc} ${-5*sc} ${-14*sc} 0 ${-20*sc} ${5*sc} ${6*sc} ${6*sc} ${13*sc} 0 ${20*sc}z" fill="#ffc94a"/>
       <path class="fl" style="animation-delay:${d}s,${d}s" d="M0 ${-hgt-5*sc}c${-2.5*sc} ${-4*sc} ${-2*sc} ${-8*sc} 0 ${-11*sc} ${2*sc} ${3*sc} ${2.5*sc} ${7*sc} 0 ${11*sc}z" fill="#fff6d8"/></g>`;};
-    const cs=[[-2.25,0,.86],[-.9,1,.86],[.55,2,1],[2.6,3,1]].sort((p,q)=>Math.sin(p[0])-Math.sin(q[0])).map(([a,i,s])=>cand(a,i,s));
+    const cs=[[-2.79,0,.9],[-1.22,1,.86],[.35,2,.96],[1.92,3,1]].sort((p,q)=>Math.sin(p[0])-Math.sin(q[0])).map(([a,i,s])=>cand(a,i,s));
     L.innerHTML=`<div class="c"><svg class="wreath" viewBox="0 0 300 200"><defs><radialGradient id="wrG"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffcc55" stop-opacity="0"/></radialGradient></defs>
-      <ellipse cx="${cx}" cy="${cy+16}" rx="${rx+18}" ry="${ry+12}" fill="rgba(0,0,0,.18)"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#1d3b24" stroke-width="26"/>
+      <ellipse cx="${cx}" cy="${cy+12}" rx="${rx+4}" ry="${ry+4}" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="34"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#1d3b24" stroke-width="26"/>
       ${back}${decB}${cs.slice(0,2).join('')}${front}${decF}${cs.slice(2).join('')}
       <g transform="translate(${cx} ${cy+ry+4})"><path d="M0 0c-14-10-28-8-30 0s14 10 30 0c14-10 28-8 30 0s-14 10-30 0z" fill="#b3262c"/><path d="M-3 2l-10 22 8-4 3 7zM3 2l10 22-8-4-3 7z" fill="#9c1f25"/><circle r="5" fill="#cf3b41"/></g></svg></div>`;dur=4200;}
   else if(kind==='market'){L.classList.add('dusk');
