@@ -890,6 +890,11 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .paywall .btn.buy{font-size:1.2rem;padding:.7em 1.3em}
 .pw-giftlink{display:block;margin:.7em auto 0;background:none;border:0;padding:.3em .5em;font:inherit;font-size:1.1rem;color:var(--red2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .pw-gift{margin-top:6px}
+.pw-gmode{display:flex;gap:8px;margin:2px 0 10px;flex-wrap:wrap}
+.pw-gmode .gm{flex:1 1 140px;padding:.55em .7em;border:1.5px solid rgba(43,33,26,.25);border-radius:3px;background:#fbf6ea;font:inherit;font-size:1rem;cursor:pointer;color:var(--text)}
+.pw-gmode .gm.on{border-color:#2f7a45;background:#e7f0e6;color:#1f4a2c;box-shadow:0 0 0 1px #2f7a45}
+.pw-gnote{margin:0 0 10px;font-size:.95rem;color:#5a4630}
+.pw-gnote[hidden],.g-mailbox[hidden],.g-frombox[hidden]{display:none}
 .pw-giftlink[hidden],.pw-gift[hidden],.pw-code[hidden]{display:none}
 .pw-msg{min-height:1.4em;font-size:.95rem;color:var(--red2);margin:.6em 0 0}
 .pw-msg.good{color:var(--ok)}
@@ -1780,8 +1785,10 @@ function paywall(d,msg,reEnter,giftOnly){
     <p lang="uk">Нове віконце відкривається щодня опівночі за київським часом – не раніше своєї дати. ${openNowText()}</p>
     <p class="pw-price" lang="uk">Доступ на сезон 2026/27 – ${PRICE_LABEL}</p>
     <div class="pw-gift" lang="uk" hidden>
-      <label class="pw-mail"><span>E-mail людини, якій даруєш – туди прийде код</span><input type="email" class="g-mail" inputmode="email" autocomplete="off" placeholder="podruga@gmail.com" aria-label="E-mail отримувача"></label>
-      <label class="pw-mail"><span>Від кого (необов’язково) – напр. «Олени»</span><input type="text" class="g-from" maxlength="40" autocomplete="off" placeholder="Олени" aria-label="Від кого подарунок"></label>
+      <div class="pw-gmode" role="radiogroup" aria-label="Як передати подарунок"><button type="button" class="gm on" data-m="mail" role="radio" aria-checked="true">📧 На e-mail друга</button><button type="button" class="gm" data-m="hand" role="radio" aria-checked="false">💌 Передам сам(а)</button></div>
+      <p class="pw-gnote" hidden>Не знаєш e-mail? Не страшно: після оплати подарунок з’явиться тут – і ти перешлеш його в Telegram, Viber чи WhatsApp.</p>
+      <label class="pw-mail g-mailbox"><span>E-mail людини, якій даруєш – туди прийде код</span><input type="email" class="g-mail" inputmode="email" autocomplete="off" placeholder="podruga@gmail.com" aria-label="E-mail отримувача"></label>
+      <label class="pw-mail g-frombox"><span>Від кого (необов’язково) – напр. «Олени»</span><input type="text" class="g-from" maxlength="40" autocomplete="off" placeholder="Олени" aria-label="Від кого подарунок"></label>
     </div>
     <label class="pw-mail main-mail" lang="uk"><span>Твій e-mail – сюди прийде код доступу</span><input type="email" class="b-mail" inputmode="email" autocomplete="email" placeholder="name@gmail.com" aria-label="Твій e-mail"></label>
     <p class="pw-to" lang="uk" hidden></p>
@@ -1792,18 +1799,25 @@ function paywall(d,msg,reEnter,giftOnly){
     </p></div>`);
   const m=$('.pw-msg:not(.pw-bmsg)',w),bm=$('.pw-bmsg',w),inp=$('.pw-code input',w),mail=$('.b-mail',w),buyB=$('.buy',w),actB=$('.act',w);
   const gBox=$('.pw-gift',w),gMail=$('.g-mail',w),gFrom=$('.g-from',w),gLink=$('.pw-giftlink',w);
-  let gift=false;const buyLabel=()=>gift?'🎁 Подарувати доступ':'✦ Хочу всі 24 віконця';
+  let gift=false,hand=false;const buyLabel=()=>gift?'🎁 Подарувати доступ':'✦ Хочу всі 24 віконця';
+  const howText=()=>!gift?'':hand?'Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати повернися сюди – подарунок з’явиться тут, і ти перешлеш його другу. Копія прийде тобі на e-mail. Твій власний доступ це не змінює.':'Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати код одразу прийде отримувачу на вказаний e-mail, а тобі – підтвердження з копією коду. Твій власний доступ це не змінює.';
+  const setHand=on=>{hand=on;$$('.pw-gmode .gm',w).forEach(b=>{const a=(b.dataset.m==='hand')===on;b.classList.toggle('on',a);b.setAttribute('aria-checked',a);});
+    $('.g-mailbox',w).hidden=on;$('.g-frombox',w).hidden=on;$('.pw-gnote',w).hidden=!on;bm.textContent='';
+    $('.main-mail span',w).textContent=on?'Твій e-mail – сюди прийде подарунок із кодом (копія)':'Твій e-mail – сюди прийде підтвердження з копією коду';
+    $('.pw-how',w).textContent=howText();upd();};
+  $$('.pw-gmode .gm',w).forEach(b=>b.onclick=()=>setHand(b.dataset.m==='hand'));
   const setGift=on=>{gift=on;gBox.hidden=!on;buyB.textContent=buyLabel();bm.textContent='';
-    $('.main-mail span',w).textContent=on?'Твій e-mail – сюди прийде підтвердження з копією коду':'Твій e-mail – сюди прийде код доступу';
+    $('.main-mail span',w).textContent=on?(hand?'Твій e-mail – сюди прийде подарунок із кодом (копія)':'Твій e-mail – сюди прийде підтвердження з копією коду'):'Твій e-mail – сюди прийде код доступу';
     $('.pw-how',w).textContent=on?'Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати код одразу прийде отримувачу на вказаний e-mail, а тобі – підтвердження з копією коду. Твій власний доступ це не змінює.':'Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати повернися сюди – календар відкриється сам, а код доступу прийде на вказаний e-mail.';
     gLink.textContent=on?'← Ні, доступ для мене':'🎁 Подарувати комусь';gLink.hidden=!!giftOnly;
     const pc=$('.pw-code',w);if(pc)pc.hidden=on;
-    if(on)setTimeout(()=>gMail.focus({preventScroll:true}),50);};
+    if(on){$('.pw-how',w).textContent=howText();if(!hand)setTimeout(()=>gMail.focus({preventScroll:true}),50);}};
   gLink.onclick=()=>{setGift(!gift);upd();};
   const to=$('.pw-to',w),seen=new Set();
   const esc2=t=>String(t).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'})[c]);
   function upd(){const a=checkMail(mail.value),g=checkMail(gMail.value);
-    if(gift){to.hidden=!g.ok;to.innerHTML=g.ok?`Код прийде на: <b>${esc2(g.v)}</b>`+(a.ok?`<br><span>підтвердження – на ${esc2(a.v)}</span>`:''):'';}
+    if(gift&&hand){to.hidden=!a.ok;to.innerHTML=a.ok?`Копія подарунка прийде на: <b>${esc2(a.v)}</b>`:'';}
+    else if(gift){to.hidden=!g.ok;to.innerHTML=g.ok?`Код прийде на: <b>${esc2(g.v)}</b>`+(a.ok?`<br><span>підтвердження – на ${esc2(a.v)}</span>`:''):'';}
     else{to.hidden=!a.ok;to.innerHTML=a.ok?`Код прийде на: <b>${esc2(a.v)}</b>`:'';}}
   /* typo hint under a field: one tap fixes it */
   function hint(inp){let box=inp.parentNode.querySelector('.pw-sug');const r=checkMail(inp.value);
@@ -1818,17 +1832,17 @@ function paywall(d,msg,reEnter,giftOnly){
   if(reEnter&&ST.code)inp.value=ST.code;
   buyB.onclick=async()=>{
     const cg=checkMail(gMail.value),cm=checkMail(mail.value),em=mail.value.trim(),ge=gMail.value.trim();bm.className='pw-msg pw-bmsg';
-    if(gift&&!cg.ok){bm.textContent=cg.msg==='empty'?'Введи, будь ласка, e-mail людини, якій даруєш – туди прийде код.':cg.msg;gMail.focus();return;}
+    if(gift&&!hand&&!cg.ok){bm.textContent=cg.msg==='empty'?'Введи, будь ласка, e-mail людини, якій даруєш – туди прийде код.':cg.msg;gMail.focus();return;}
     if(!cm.ok){bm.textContent=cm.msg==='empty'?(gift?'Введи, будь ласка, свій e-mail – туди прийде підтвердження.':'Введи, будь ласка, свій e-mail – туди прийде код доступу.'):cm.msg;mail.focus();return;}
     /* typo hints are shown while typing – they never block the purchase */
-    if(gift&&em.toLowerCase()===ge.toLowerCase()){bm.className='pw-msg pw-bmsg';bm.textContent='E-mail отримувача збігається з твоїм. Якщо доступ для тебе, натисни «← Ні, доступ для мене».';return;}
+    if(gift&&!hand&&em.toLowerCase()===ge.toLowerCase()){bm.className='pw-msg pw-bmsg';bm.textContent='E-mail отримувача збігається з твоїм. Якщо доступ для тебе, натисни «← Ні, доступ для мене».';return;}
     let win=null;try{win=window.open('pay.html','_blank');}catch(e){}
     buyB.disabled=true;buyB.textContent='Готуємо сторінку оплати …';bm.className='pw-msg pw-bmsg';bm.textContent='';
-    try{const r=await api('buy',gift?{deviceId:deviceId(),email:em,gift:true,giftEmail:ge,from:gFrom.value.trim().slice(0,40)}:{deviceId:deviceId(),email:em});
-      if(r.ok&&r.url){try{localStorage.setItem(gift?GIFT_KEY:PENDING_KEY,JSON.stringify({order:r.order,t:Date.now(),to:gift?ge:''}));}catch(e){}
+    try{const r=await api('buy',gift?{deviceId:deviceId(),email:em,gift:true,handover:hand,giftEmail:hand?'':ge,from:gFrom.value.trim().slice(0,40)}:{deviceId:deviceId(),email:em});
+      if(r.ok&&r.url){try{localStorage.setItem(gift?GIFT_KEY:PENDING_KEY,JSON.stringify({order:r.order,t:Date.now(),to:gift&&!hand?ge:'',hand:gift&&hand}));}catch(e){}
         const esc=t=>t.replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'})[c]);
         if(win&&!win.closed){try{win.location.href=r.url;}catch(e){location.href=r.url;return;}
-          const box=h(gift?`<div class="pw-wait gift-wait" lang="uk"><span class="ld-star">🎁</span><p><b>Сторінка оплати відкрилася в новій вкладці.</b><br>Після оплати подарунок одразу полетить на ${esc(ge)}, а тобі прийде підтвердження.</p><p><a href="${r.url}" target="_blank" rel="noopener">Вкладка не відкрилася? Перейти до оплати</a></p></div>`
+          const box=h(gift?`<div class="pw-wait gift-wait" lang="uk"><span class="ld-star">🎁</span><p><b>Сторінка оплати відкрилася в новій вкладці.</b><br>${hand?'Після оплати повернися сюди – тут з’явиться подарунок, який ти перешлеш другу.':`Після оплати подарунок одразу полетить на ${esc(ge)}, а тобі прийде підтвердження.`}</p><p><a href="${r.url}" target="_blank" rel="noopener">Вкладка не відкрилася? Перейти до оплати</a></p></div>`
             :`<div class="pw-wait" lang="uk"><span class="ld-star">✦</span><p><b>Сторінка оплати відкрилася в новій вкладці.</b><br>Після оплати просто повернися сюди – календар відкриється сам, а код прийде на ${esc(em)}.</p><p><a href="${r.url}" target="_blank" rel="noopener">Вкладка не відкрилася? Перейти до оплати</a></p></div>`);
           buyB.replaceWith(box);gLink.hidden=true;
           if(gift){giftTries=0;setTimeout(claimGift,8000);}else{claimTries=0;setTimeout(claimPending,8000);}return;}
@@ -1920,8 +1934,15 @@ function showCodeCard(o){
   const e=t=>String(t||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'})[c]);
   const code=e(o.code),to=e(o.to);
   const link=location.origin+location.pathname+'#code='+encodeURIComponent(o.code);
-  const msg='Привіт! 🎁 У мене для тебе подарунок – адвент-календар з німецької «Hinter dem Türchen» (A2–B1).\nВідкрий це посилання – календар відкриється сам:\n'+link+'\n\nТвій код доступу: '+o.code;
-  const body=o.gift
+  const msg='Frohe Weihnachten! 🎄\nУ мене для тебе подарунок – адвент-календар з німецької «Hinter dem Türchen» (A2–B1).\nВідкрий це посилання – календар відкриється сам:\n'+link+'\n\nТвій код доступу: '+o.code;
+  const body=o.gift&&o.hand
+    ?`<div class="ic">🎁</div><p class="t">Подарунок оплачено!</p><p>Тепер перешли його другу – у Telegram, Viber чи WhatsApp:</p>
+      <div class="row"><button type="button" class="share">🎁 Поділитися подарунком</button></div>
+      <div class="row"><button type="button" class="copylink">Копіювати посилання</button><button type="button" class="copy">Копіювати код</button></div><p class="done" aria-live="polite"></p>
+      <p>Подарунковий код: </p><div class="code">${code}</div>
+      <p>${o.mailLater?'Копія з кодом прийде тобі на e-mail трохи пізніше – тож збережи код уже зараз.':'Копію з кодом і готовим текстом ми надіслали тобі на e-mail.'}</p>
+      <p class="s">Будь ласка, не відкривай посилання сам(а) – інакше календар активується на твоєму пристрої (код працює на 3 пристроях).</p>`
+    :o.gift
     ?`<div class="ic">🎁</div><p class="t">Подарунок оплачено!</p><p>Подарунковий код:</p><div class="code">${code}</div>
       <div class="row"><button type="button" class="share">Поділитися</button><button type="button" class="copy">Копіювати код</button></div><p class="done" aria-live="polite"></p>
       <p>${o.mailLater?(to?`Лист для <b>${to}</b> прийде трохи пізніше.`:'Лист прийде трохи пізніше.')+' Хочеш передати подарунок уже зараз? Просто перешли код через «Поділитися».'
@@ -1934,6 +1955,7 @@ function showCodeCard(o){
   document.body.append(bg);
   const done=$('.done',bg),say=t=>{done.textContent=t;};
   $('.copy',bg).onclick=()=>copyText(o.code).then(ok=>say(ok?'✓ Код скопійовано':'Виділи код і скопіюй вручну'));
+  const cl=$('.copylink',bg);if(cl)cl.onclick=()=>copyText(link).then(ok=>say(ok?'✓ Посилання скопійовано – встав його в месенджер':'Виділи код і скопіюй вручну'));
   const sh=$('.share',bg);if(sh)sh.onclick=async()=>{
     if(navigator.share){try{await navigator.share({title:'Hinter dem Türchen 🎁',text:msg});say('✓ Готово!');return;}catch(err){if(err&&err.name==='AbortError')return;}}
     const ok=await copyText(msg);say(ok?'✓ Текст із посиланням і кодом скопійовано – встав його в месенджер':'Виділи код і скопіюй вручну');};
@@ -1984,7 +2006,7 @@ async function claimGift(){
   try{const r=await api('claim',{order:p.order,deviceId:deviceId()});
     if(r.ok&&r.gift){
       const to=String(p.to||'').replace(/[<>&"]/g,'');
-      if(r.code){try{localStorage.setItem(GIFT_KEY,JSON.stringify({...p,done:{code:r.code,gift:true,to,mailLater:!!r.mailLater}}));}catch(e){}
+      if(r.code){try{localStorage.setItem(GIFT_KEY,JSON.stringify({...p,done:{code:r.code,gift:true,hand:!!(p.hand||r.handover),to,mailLater:!!r.mailLater}}));}catch(e){}
         if(showParked(GIFT_KEY)){sfx('star');burst(innerWidth/2,innerHeight/3,30);const gw=$('#sheet .gift-wait');if(gw)gw.innerHTML=`<span class="ld-star">🎁</span><p><b>Готово! Подарунок оплачено.</b> Дякую! ✦</p>`;}}
       else{dropKey(GIFT_KEY);toast('🎁 Подарунок оплачено – код надіслано'+(to?' на '+to:'')+'!');}
       giftBusy=false;return;}
@@ -2269,7 +2291,7 @@ applyToggles();buildGrid();claimPending();claimGift();
   setTimeout(show,5500); /* erst nach dem UA-Hinweis, damit sich nichts überlappt */
 })();
 /* Vorschau der Code-Karte ohne Zahlung: #codekarte (Geschenk) oder #codekarte-ich */
-if(/^#codekarte/.test(location.hash))setTimeout(()=>showCodeCard(location.hash==='#codekarte-ich'?{code:'HDT-TEST-0000',mailLater:false}:{code:'HDT-TEST-0000',gift:true,to:'podruga@example.com'}),600);
+if(/^#codekarte/.test(location.hash))setTimeout(()=>showCodeCard(location.hash==='#codekarte-ich'?{code:'HDT-TEST-0000',mailLater:false}:location.hash==='#codekarte-hand'?{code:'HDT-TEST-0000',gift:true,hand:true}:{code:'HDT-TEST-0000',gift:true,to:'podruga@example.com'}),600);
 $('#howBtn').onclick=openHowTo;
 if(location.hash==='#zugang'&&!winter())setTimeout(openAccess,400);
 (function(){const qc=new URLSearchParams(location.search).get('code');const m=location.hash.match(/^#code=([A-Za-z0-9-]{8,20})$/)||(qc&&/^[A-Za-z0-9-]{8,20}$/.test(qc)?[0,qc]:null);if(!m)return;
