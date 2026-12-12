@@ -1793,7 +1793,7 @@ function paywall(d,msg,reEnter,giftOnly){
     <p class="pw-to" lang="uk" hidden></p>
     <button type="button" class="btn buy">✦ Хочу всі 24 віконця</button>
     <p class="pw-msg pw-bmsg" aria-live="polite"></p>
-    <button type="button" class="pw-giftlink" lang="uk">🎁 Подарувати комусь</button>
+    <button type="button" class="pw-giftlink" lang="uk">🎁 Подарувати</button>
     <p class="pw-small" lang="uk"><span class="pw-how">Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати повернися сюди – календар відкриється сам, а код доступу прийде на вказаний e-mail.</span> Доступ діє до 13 січня 2027 р., одночасно щонайбільше на 3 пристроях. Натискаючи кнопку оплати, ти погоджуєшся з <a href="rechtliches.html#oferta" target="_blank" rel="noopener">публічною офертою</a>.</p>
     </p></div>`);
   const m=$('.pw-msg:not(.pw-bmsg)',w),bm=$('.pw-bmsg',w),inp=$('.pw-code input',w),mail=$('.b-mail',w),buyB=$('.buy',w),actB=$('.act',w);
@@ -1808,7 +1808,7 @@ function paywall(d,msg,reEnter,giftOnly){
   const setGift=on=>{gift=on;gBox.hidden=!on;buyB.textContent=buyLabel();bm.textContent='';
     $('.main-mail span',w).textContent=on?(hand?'Твій e-mail – сюди прийде подарунок із кодом (копія)':'Твій e-mail – сюди прийде підтвердження з копією коду'):'Твій e-mail – сюди прийде код доступу';
     $('.pw-how',w).textContent=on?'Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати код одразу прийде отримувачу на вказаний e-mail, а тобі – підтвердження з копією коду. Твій власний доступ це не змінює.':'Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати повернися сюди – календар відкриється сам, а код доступу прийде на вказаний e-mail.';
-    gLink.textContent=on?'← Ні, доступ для мене':'🎁 Подарувати комусь';gLink.hidden=!!giftOnly;
+    gLink.textContent=on?'← Ні, доступ для мене':'🎁 Подарувати';gLink.hidden=!!giftOnly;
     const pc=$('.pw-code',w);if(pc)pc.hidden=on;
     if(on){$('.pw-how',w).textContent=howText();if(!hand)setTimeout(()=>gMail.focus({preventScroll:true}),50);}};
   gLink.onclick=()=>{setGift(!gift);upd();};
