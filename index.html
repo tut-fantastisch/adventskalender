@@ -762,14 +762,7 @@ body.allDone footer{background:rgba(8,24,16,.7)}
 .fv-btn{font-family:'IM Fell English SC',serif;font-size:1rem;letter-spacing:.03em;color:#f7e7c0;background:linear-gradient(#3f5a43,#2f4734);border:0;border-radius:2px;padding:.5em 1.1em;cursor:pointer;box-shadow:0 0 0 2px var(--gold),0 3px 0 #1f3324}
 .farewell{display:block}.farewell .fw-ua{display:block;margin-top:.6em;font-size:1.05rem}.farewell .fw-ua a{color:var(--red2)}.farewell .fw-n{display:block;margin-top:.5em}
 body.winter .fv-btn,body.winter .howto-btn{display:none}
-.fv-btn.on{position:relative;overflow:hidden;background:radial-gradient(ellipse at 20% 0%,rgba(255,236,170,.22),transparent 65%),rgba(63,107,74,.1);color:var(--ok);box-shadow:inset 0 0 0 1.5px rgba(63,107,74,.55),0 2px 8px rgba(63,107,74,.12);cursor:default}
-.fv-btn.on.spark::after{content:"";position:absolute;top:-15%;bottom:-15%;left:-50%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,244,195,.75),transparent);transform:skewX(-18deg);animation:fvShine 1.4s ease-out .45s forwards;pointer-events:none}
-.fv-btn.on .fv-tw{position:absolute;font-style:normal;font-size:.75rem;color:#c99a3e;opacity:0;pointer-events:none;animation:fvTw 1.8s ease-in-out forwards}
-.fv-btn.on .fv-tw.a{left:7px;top:2px;animation-delay:.55s}
-.fv-btn.on .fv-tw.b{right:8px;bottom:2px;font-size:.65rem;animation-delay:.95s}
-@keyframes fvShine{to{left:130%}}
-@keyframes fvTw{0%,100%{opacity:0;transform:scale(.4) rotate(-20deg)}50%{opacity:1;transform:scale(1.15) rotate(12deg)}}
-@media (prefers-reduced-motion:reduce){.fv-btn.on.spark::after,.fv-btn.on .fv-tw{animation:none}}
+.fv-btn.on{background:transparent;color:var(--ok);box-shadow:inset 0 0 0 1.5px rgba(63,107,74,.5);cursor:default}
 /* „heute“-Schild: lila, größer, bleibt auch nach dem Öffnen */
 .door.today::after,.door.today:not(.open)::after{content:"heute";position:absolute;left:50%;top:-16px;transform:translateX(-50%);z-index:4;pointer-events:none;white-space:nowrap;
  font-family:'IM Fell Double Pica','Young Serif',serif;font-style:italic;font-size:1.2rem;line-height:1.25;padding:.06em .8em .12em;
@@ -1889,9 +1882,8 @@ function paywall(d,msg,reEnter,giftOnly){
 /* Knopf unter dem Status: Vollversion jederzeit erreichbar */
 function refreshFullBtn(){const b=$('#fvBtn');if(!b)return;
   const g=$('#giftBtn');if(g){g.hidden=!ST.code;g.onclick=()=>openAccess(true);}
-  if(ST.code){b.classList.add('on');b.onclick=null;b.setAttribute('lang','uk');
-    if(!b.dataset.spk){b.dataset.spk='1';b.classList.add('spark');b.innerHTML='✦ Повна версія активна<i class="fv-tw a" aria-hidden="true">✦</i><i class="fv-tw b" aria-hidden="true">✦</i>';}}
-  else{delete b.dataset.spk;b.textContent='✦ Повна версія';b.classList.remove('on','spark');b.onclick=openAccess;b.setAttribute('lang','uk');}}
+  if(ST.code){b.textContent='✦ Повна версія активна';b.classList.add('on');b.onclick=null;b.setAttribute('lang','uk');}
+  else{b.textContent='✦ Повна версія';b.classList.remove('on');b.onclick=openAccess;b.setAttribute('lang','uk');}}
 function openAccess(giftMode){giftMode=giftMode===true;
   stopSpeech();curDay=null;const sh=$('#sheet');lastFocus=lastFocus||document.activeElement;sh.innerHTML='';sh.scrollTop=0;
   sh.append(h('<button type="button" class="close" aria-label="Schließen">×</button>'));
