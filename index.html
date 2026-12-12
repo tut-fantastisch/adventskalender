@@ -972,7 +972,7 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
     <p class="sub">Jeden Tag ein neues Türchen mit einer kleinen Aufgabe – 2 bis 7 Minuten Deutsch bis Heiligabend.</p>
     <p class="divider" aria-hidden="true">✦ ❦ ✦</p>
     <p class="status" id="status"></p>
-    <p class="fullv" id="fullv"><button type="button" class="howto-btn" id="howBtn" lang="uk">ⓘ Як це працює?</button><button type="button" class="fv-btn" id="fvBtn"></button><button type="button" class="howto-btn gift-btn" id="giftBtn" lang="uk" hidden>🎁 Подарувати другу</button></p>
+    <p class="fullv" id="fullv"><button type="button" class="howto-btn" id="howBtn" lang="uk">ⓘ Як це працює?</button><button type="button" class="fv-btn" id="fvBtn"></button><button type="button" class="howto-btn gift-btn" id="giftBtn" lang="uk" hidden>🎁 Подарувати</button></p>
     <div class="testbar" role="group" aria-label="Testmodus">
       <b>🧪 Testmodus</b>
       <label>Datum: <select id="tbDay"></select></label>
@@ -1883,7 +1883,7 @@ function paywall(d,msg,reEnter,giftOnly){
 function refreshFullBtn(){const b=$('#fvBtn');if(!b)return;
   const g=$('#giftBtn');if(g){g.hidden=!ST.code;g.onclick=()=>openAccess(true);}
   if(ST.code){b.textContent='✦ Повна версія активна';b.classList.add('on');b.onclick=null;b.setAttribute('lang','uk');}
-  else{b.textContent='✦ Повна версія – '+PRICE_LABEL;b.classList.remove('on');b.onclick=openAccess;b.setAttribute('lang','uk');}}
+  else{b.textContent='✦ Повна версія';b.classList.remove('on');b.onclick=openAccess;b.setAttribute('lang','uk');}}
 function openAccess(giftMode){giftMode=giftMode===true;
   stopSpeech();curDay=null;const sh=$('#sheet');lastFocus=lastFocus||document.activeElement;sh.innerHTML='';sh.scrollTop=0;
   sh.append(h('<button type="button" class="close" aria-label="Schließen">×</button>'));
