@@ -2281,6 +2281,13 @@ function applyToggles(){$('#tgUa').setAttribute('aria-pressed',ST.ua);$('#tgSoun
 $('#tgUa').onclick=()=>{ST.ua=!ST.ua;save();applyToggles();};
 $('#tgSound').onclick=()=>{ST.sound=!ST.sound;save();applyToggles();if(ST.sound)sfx('right');};
 window.addEventListener('hashchange',()=>{syncMode();refreshDoors();});
+/* Neuer Tag, während die Seite offen bleibt (Tab im Hintergrund, App nicht geschlossen): Türchen und „heute“ neu setzen */
+(function(){let day=new Date().toDateString();
+  const check=()=>{const d=new Date().toDateString();if(d!==day){day=d;refreshDoors();}};
+  const plan=()=>{const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,2);setTimeout(()=>{check();plan();},m-n);};
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
+  window.addEventListener('focus',check);window.addEventListener('pageshow',check);
+  setInterval(check,60000);plan();})();
 
 /* ============ Snow ============ */
 (function(){
