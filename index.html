@@ -962,6 +962,21 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .door.avail.today:not(.open) .spill{width:42px;right:-20px}
 .door.avail:not(.open):hover .spill,.door.avail:not(.open):focus-visible .spill{animation:none;opacity:1;transition:opacity .4s}
 @media (prefers-reduced-motion:reduce){.door .spill{animation:none!important}}
+.vcard{transition:opacity .32s ease,transform .34s cubic-bezier(.25,.9,.3,1.2),filter .32s ease,box-shadow .32s ease}
+.vcard.vvanish{opacity:0;transform:translateY(-18px) scale(1.06);filter:blur(4px) brightness(1.25);box-shadow:0 0 34px rgba(240,207,126,.95)}
+.vcard.vtuck{opacity:0;transform:translateX(-34px) rotate(-5deg) scale(.92);filter:blur(2px)}
+.vcard.vappear{animation:vpop .32s cubic-bezier(.2,1.35,.4,1)}
+@keyframes vpop{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
+.vlist{
+  list-style:none;margin:12px 0;padding:14px 18px;border-radius:4px;
+  background:radial-gradient(circle at 95% 8%,rgba(240,207,126,.32),transparent 35%),linear-gradient(180deg,#fcf5e3 0%,#f4e4c1 100%);
+  border:1.5px solid #c99a3e;
+  box-shadow:inset 0 0 0 3px rgba(255,250,238,.75),0 3px 10px rgba(70,45,20,.1);
+}
+.vlist li{padding:7px 2px;border-bottom:1px dashed rgba(156,47,42,.22);line-height:1.45}
+.vlist li:last-child{border-bottom:none}
+.vlist li b{color:#7a2e22}
+</style>
 </style>
 </head>
 <body>
@@ -1460,33 +1475,37 @@ function seq(...steps){/* chains blocks: each step(next) returns element; next b
 const UA_TR={"In Winterhain gibt es einen Briefträger, der nur einmal im Jahr kommt.": "У Вінтергайні є листоноша, який приходить лише раз на рік.", "Er kommt in der ersten Dezembernacht, wenn der erste Schnee fällt.": "Він приходить у першу грудневу ніч, коли падає перший сніг.", "Seine Briefe kommen nicht von Freunden und nicht von der Bank.": "Його листи — не від друзів і не з банку.", "Seine Briefe kommen von früher.": "Його листи приходять із минулого.", "Auch Marta findet an diesem Morgen einen Umschlag vor ihrer Tür.": "Цього ранку Марта теж знаходить конверт під своїми дверима.", "Die Schrift ist groß und krumm, wie von einem Kind.": "Почерк великий і кривий, наче дитячий.", "Marta erkennt sie sofort: Es ist ihre eigene Schrift.": "Марта одразу його впізнає: це її власний почерк.", "„Liebe große Marta“, steht da, „ich bin sieben Jahre alt und ich habe eine Frage an dich.": "«Люба доросла Марто, — написано там, — мені сім років, і я маю до тебе запитання.", "Bist du mutig geworden? Ich hoffe, ja. Ich übe jeden Tag.“": "Ти стала сміливою? Сподіваюся, що так. Я тренуюся щодня».", "Marta setzt sich auf die Treppe und liest den Brief noch einmal.": "Марта сідає на сходи й перечитує лист ще раз.", "Sie denkt an alles, was sie in den letzten Jahren geschafft hat: die neue Stadt, die neue Sprache, die vielen ersten Tage.": "Вона думає про все, що їй вдалося за останні роки: нове місто, нова мова, стільки перших днів.", "Dann holt sie einen Stift und schreibt auf die Rückseite: „Ja, kleine Marta. Wir sind mutig geworden. Danke fürs Üben.“": "Тоді вона бере ручку й пише на звороті: «Так, маленька Марто. Ми стали сміливими. Дякую, що тренувалася».", "Sie legt den Brief in den Schnee.": "Вона кладе лист у сніг.", "Am nächsten Morgen ist er weg – und auf der Treppe liegt eine kleine, krumme Zeichnung von einem Mädchen, das lacht.": "Наступного ранку його вже немає, а на сходах лежить маленький кривенький малюнок дівчинки, яка сміється."};
 
 /* ============ Vokabelrunde (Ende Türchen 24) ============ */
-const VOKABELN=[["der Wichtel", "🧝", "Türchen 1", "ein kleines Fabelwesen, ähnlich wie ein Zwerg", "Krümel ist ein Adventswichtel.", "гномик, ельф"], ["heimlich", "🤫", "Türchen 1", "so, dass es niemand merkt", "Beim Wichteln schenkt man heimlich eine Kleinigkeit.", "таємно, потай"], ["blühen", "🌸", "Türchen 4", "Blüten bekommen", "Die Zweige blühen an Weihnachten.", "цвісти"], ["der Stiefel", "👢", "Türchen 6", "ein hoher Schuh", "Die Kinder stellen ihre Stiefel vor die Tür.", "чобіт"], ["das Gift", "☠️", "Türchen 7", "ein Stoff, der krank macht oder tötet", "Gift ist gefährlich – ein Geschenk nicht.", "отрута"], ["das Pfand", "🪙", "Türchen 9", "Geld, das man zurückbekommt, wenn man etwas zurückgibt", "Plus 3 Euro Pfand für die Tasse.", "застава"], ["der Faden", "🧵", "Türchen 10", "etwas sehr Dünnes und Langes, zum Beispiel zum Nähen", "Zwischen ihnen erscheint ein Faden aus Licht.", "нитка"], ["die Sternschnuppe", "🌠", "Türchen 11", "ein Licht, das ganz schnell über den Himmel fliegt", "Bei einer Sternschnuppe darf man sich etwas wünschen.", "падаюча зірка"], ["verzieren", "🎨", "Türchen 13", "etwas schön machen, schmücken", "Abkühlen lassen und verzieren.", "прикрашати"], ["die Bescherung", "🎁", "Türchen 19", "der Moment, in dem man die Geschenke bekommt", "Die Bescherung ist am 24. Dezember am Abend.", "вручення подарунків"], ["die Vorfreude", "😊", "Türchen 22", "die Freude auf etwas, das noch kommt", "Vorfreude ist die schönste Freude.", "радісне передчуття"], ["anzünden", "🔥", "Türchen 23", "Feuer machen, etwas brennen lassen", "Wir zünden den Zuckerhut an.", "запалювати"]];
+const VOKABELN=[["heimlich", "🤫", "Türchen 1", "so, dass es niemand merkt", "Beim Wichteln schenkt man heimlich eine Kleinigkeit.", "таємно, потай"], ["blühen", "🌸", "Türchen 4", "Blüten bekommen", "Die Zweige blühen an Weihnachten.", "цвісти"], ["der Stiefel", "👢", "Türchen 6", "ein hoher Schuh", "Die Kinder stellen ihre Stiefel vor die Tür.", "чобіт"], ["das Pfand", "🪙", "Türchen 9", "Geld, das man zurückbekommt, wenn man etwas zurückgibt", "Plus 3 Euro Pfand für die Tasse.", "застава"], ["der Faden", "🧵", "Türchen 10", "etwas sehr Dünnes und Langes, zum Beispiel zum Nähen", "Zwischen ihnen erscheint ein Faden aus Licht.", "нитка"], ["die Sternschnuppe", "🌠", "Türchen 11", "ein Licht, das ganz schnell über den Himmel fliegt", "Bei einer Sternschnuppe darf man sich etwas wünschen.", "падаюча зірка"], ["verzieren", "🎨", "Türchen 13", "etwas schön machen, schmücken", "Abkühlen lassen und verzieren.", "прикрашати"], ["die Bescherung", "🎁", "Türchen 19", "der Moment, in dem man die Geschenke bekommt", "Die Bescherung ist am 24. Dezember am Abend.", "вручення подарунків"], ["die Vorfreude", "😊", "Türchen 22", "die Freude auf etwas, das noch kommt", "Vorfreude ist die schönste Freude.", "радісне передчуття"], ["anzünden", "🔥", "Türchen 23", "Feuer machen, etwas brennen lassen", "Wir zünden den Zuckerhut an.", "запалювати"]];
 function vocabRound(){
-  const w=h(`<div class="vocab"><h3 class="part">Vokabelrunde: 12 Wörter aus deinem Kalender</h3>
-    <p>Erinnerst du dich? Schau dir das Wort an, überleg kurz, was es bedeutet – dann dreh die Karte um.</p>
+  const N=VOKABELN.length;
+  const w=h(`<div class="vocab"><h3 class="part">Vokabelrunde: ${N} Wörter aus deinem Kalender</h3>
+    <p>Erinnerst du dich? Klick direkt auf „Gewusst“ oder „Noch üben“ – oder dreh die Karte um, wenn du nachschauen möchtest.</p>
     <p class="vprog" aria-live="polite"></p>
     <div class="vcard" role="button" tabindex="0" aria-label="Karte umdrehen"><div class="vin">
       <div class="vf"><span class="vtag"></span><span class="vemo" aria-hidden="true"></span><b class="vword"></b><span class="vtap">antippen zum Umdrehen</span></div>
       <div class="vb"><b class="vword2"></b><span class="vdef"></span><span class="vex"></span><span class="vua" lang="uk"></span></div>
     </div></div>
-    <div class="row vbtns" style="justify-content:center"><button type="button" class="btn ghost vagain">↺ Nochmal üben</button><button type="button" class="btn vknown">✓ Gewusst</button></div>
-    <div class="vdone" hidden><p class="hand" style="text-align:center">✦ Alle 12 Wörter sitzen! Wunderbar.</p><ul class="vlist"></ul><div class="fin-close"><p class="hand">Das war das letzte Türchen. Frohe Weihnachten! ✦</p><p class="ua" lang="uk">Це було останнє віконце. Веселого Різдва!</p><button type="button" class="btn fin-btn">✦ Zurück zu meinem Sternenhimmel</button></div></div></div>`);
-  let queue=VOKABELN.map((_,i)=>i),known=0,flipped=false,seen=false;const card=$('.vcard',w),btns=$('.vbtns',w),prog=$('.vprog',w);
+    <div class="row vbtns" style="justify-content:center"><button type="button" class="btn ghost vagain">↺ Noch üben</button><button type="button" class="btn vknown">✓ Gewusst</button></div>
+    <div class="vdone" hidden><p class="hand" style="text-align:center">✦ Alle ${N} Wörter sitzen! Wunderbar.</p><ul class="vlist"></ul><div style="text-align:center;margin:12px 0 4px"><button type="button" class="btn ghost vredo">↺ Karten nochmal üben</button></div><div class="fin-close"><p class="hand">Das war das letzte Türchen. Frohe Weihnachten! ✦</p><p class="ua" lang="uk">Це було останнє віконце. Веселого Різдва!</p><button type="button" class="btn fin-btn">✦ Zurück zu meinem Sternenhimmel</button></div></div></div>`);
+  let queue=VOKABELN.map((_,i)=>i),known=0,flipped=false,busy=false;const card=$('.vcard',w),btns=$('.vbtns',w),prog=$('.vprog',w),d=$('.vdone',w);
   function show(silent){
-    if(!queue.length){ST.vocabDone=true;save();card.hidden=true;card.style.display='none';btns.hidden=true;btns.style.display='none';prog.textContent='12 von 12 gewusst';const d=$('.vdone',w);d.hidden=false;
+    if(!queue.length){ST.vocabDone=true;save();card.hidden=true;card.style.display='none';btns.hidden=true;btns.style.display='none';prog.textContent=`${N} von ${N} gewusst`;d.hidden=false;
       $('.vlist',d).innerHTML=VOKABELN.map(v=>`<li><b>${v[0]}</b> – ${v[3]}<span class="vua" lang="uk"> · ${v[5]}</span></li>`).join('');
       if(!silent){sfx('star');const r=d.getBoundingClientRect();burst(r.left+r.width/2,r.top+20,24);snowShower(true);setTimeout(()=>snowShower(true),1700);}
       $('.fin-btn',d).onclick=finishCalendar;return;}
-    const v=VOKABELN[queue[0]];flipped=false;seen=false;card.classList.remove('on');
+    const v=VOKABELN[queue[0]];flipped=false;card.classList.remove('on','vvanish','vtuck');card.classList.add('vappear');
+    setTimeout(()=>card.classList.remove('vappear'),320);
     $('.vtag',w).textContent=v[2];$('.vemo',w).textContent=v[1];$('.vword',w).textContent=v[0];
     $('.vword2',w).textContent=v[0];$('.vdef',w).textContent=v[3];$('.vex',w).textContent='„'+v[4]+'“';$('.vua',w).textContent='UA · '+v[5];
-    btns.classList.add('wait');prog.textContent=`${known} von 12 gewusst`;
+    prog.textContent=`${known} von ${N} gewusst`;
   }
-  const flip=()=>{flipped=!flipped;card.classList.toggle('on',flipped);if(flipped){seen=true;btns.classList.remove('wait');}sfx('right');};
+  const vanish=(cls,fn)=>{if(busy)return;busy=true;card.classList.add(cls);setTimeout(()=>{busy=false;fn();},340);};
+  const flip=()=>{if(busy)return;flipped=!flipped;card.classList.toggle('on',flipped);sfx('right');};
   card.onclick=flip;card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}};
-  $('.vknown',w).onclick=()=>{if(!seen)return;queue.shift();known++;show();};
-  $('.vagain',w).onclick=()=>{if(!seen)return;queue.push(queue.shift());show();};
-  if(ST.vocabDone){queue=[];known=12;show(true);}else show();
+  $('.vknown',w).onclick=()=>{sfx('right');vanish('vvanish',()=>{queue.shift();known++;show();});};
+  $('.vagain',w).onclick=()=>{sfx('wrong');vanish('vtuck',()=>{queue.push(queue.shift());show();});};
+  $('.vredo',d).onclick=()=>{delete ST.vocabDone;save();queue=VOKABELN.map((_,i)=>i);known=0;d.hidden=true;card.hidden=false;card.style.display='';btns.hidden=false;btns.style.display='';show(true);};
+  if(ST.vocabDone){queue=[];known=N;show(true);}else show();
   return w;
 }
 
