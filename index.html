@@ -1134,7 +1134,7 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
   <p>© 2026 Deutsch tut fantastisch · interactive tools by Ella · <a href="https://www.threads.com/@tut_fantastisch" rel="noopener">@tut_fantastisch</a></p>
   <p lang="uk"><a href="rechtliches.html#oferta">Оферта</a> · <a href="rechtliches.html#datenschutz">Конфіденційність</a></p>
     <p><button class="reset-btn" id="footReset">↺ Скинути прогрес</button></p>
-  <p lang="uk" style="margin-top:14px;font-family:'IM Fell Double Pica',serif;font-style:italic;font-size:1.05rem;color:#e8c56f">Трохи дитячого дива для дорослих, які вчать німецьку ✦</p>
+  <p lang="uk" style="margin-top:14px;font-family:'IM Fell Double Pica',serif;font-style:italic;font-size:.09rem;color:#e8c56f">✦ Трохи дитячого дива для дорослих. Ауф дойч :)</p>
 </footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -1684,8 +1684,13 @@ const DAYS=[
 {d:2,fmt:'Wortschatz',title:'Der, die oder das?',ic:'tiles',ua:'Допоможи Крюмелю спакувати сани: у який мішок – der, die чи das?',
  render(done){
   const W=[['Kerze','die','Viele Nomen auf -e sind feminin.','🕯️'],['Stern','der','','⭐'],['Geschenk','das','Viele Nomen mit Ge- sind neutral.','🎁'],['Tannenbaum','der','Das letzte Wort entscheidet: der Baum.','🎄'],
-   ['Schneeflocke','die','Das letzte Wort entscheidet: die Flocke.','❄️'],['Plätzchen','das','Nomen mit -chen sind immer neutral.','🍪'],['Kranz','der','','🌿'],['Glocke','die','Viele Nomen auf -e sind feminin.','🔔'],
-   ['Lebkuchen','der','Das letzte Wort entscheidet: der Kuchen.','🤎'],['Lied','das','','🎶'],['Mütze','die','Viele Nomen auf -e sind feminin.','🧶'],['Rentier','das','Das letzte Wort entscheidet: das Tier.','🦌']];
+   ['Schneeflocke','die','Das letzte Wort entscheidet: die Flocke.','❄️'],['Plätzchen','das','Die Verkleinerung mit -chen ist immer neutral: der Platz → das Plätzchen.','🍪'],['Kranz','der','','🌿'],['Glocke','die','Viele Nomen auf -e sind feminin.','🔔'],
+   ['Lebkuchen','der','Das letzte Wort entscheidet: der Kuchen. Hier ist -chen kein Suffix, sondern einfach ein Teil des Wortes.','🤎'],['Lied','das','','🎶'],['Mütze','die','Viele Nomen auf -e sind feminin.','🧶'],['Rentier','das','Das letzte Wort entscheidet: das Tier.','🦌']];
+  const UA={'Viele Nomen auf -e sind feminin.':'багато іменників на -e – жіночого роду',
+   'Viele Nomen mit Ge- sind neutral.':'багато іменників на Ge- – середнього роду',
+   'Die Verkleinerung mit -chen ist immer neutral: der Platz → das Plätzchen.':'зменшувальний суфікс -chen – завжди das',
+   'Das letzte Wort entscheidet: der Kuchen. Hier ist -chen kein Suffix, sondern einfach ein Teil des Wortes.':'рід визначає останнє слово; тут -chen не суфікс, а просто частина слова'};
+  const ua=t=>{const u=UA[t]||(t.startsWith('Das letzte Wort')?'рід визначає останнє слово':'');return u?`<span class="glua" lang="uk"> (${u})</span>`:'';};
   const C={der:'#3f6385',die:'#a8322a',das:'#3d6b4c'},X={der:132,die:186,das:240};
   const sack=a=>`<g class="sk" data-a="${a}" role="button" tabindex="0" aria-label="${a}" transform="translate(${X[a]} 150)"><g class="skb">
      <g class="goods"></g>
@@ -1715,6 +1720,7 @@ const DAYS=[
    .d2 .msg{pointer-events:none;position:absolute;left:0;right:0;bottom:5%;margin:0;text-align:center;font-family:'IM Fell Double Pica',serif;font-style:italic;font-size:1.5rem;color:#7f241e;text-shadow:0 1px 0 rgba(255,250,238,.8);opacity:0;transform:translateY(8px);transition:opacity 1s 1.8s,transform 1s 1.8s}
    .d2 .stage.fin .msg{opacity:1;transform:none}
    .d2 .fly{position:fixed;z-index:60;pointer-events:none;font-family:'Young Serif',serif;font-size:1.1rem;background:#f8eed4;border:1.5px solid rgba(43,33,26,.3);border-radius:4px;padding:.15em .55em;box-shadow:0 4px 10px rgba(0,0,0,.25);white-space:nowrap}
+   .d2 .arts.off{display:none}
    .d2 .arts .art{transition:transform .15s}
    .d2 .arts .art:active{transform:translateY(2px)}
    .d2 .lists{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
@@ -1736,7 +1742,7 @@ const DAYS=[
    @keyframes d2tr{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
    @media (prefers-reduced-motion:reduce){.d2 .sl,.d2 .skb{transition:none}.d2 .stage.fin .slb,.d2 .tw{animation:none}}
   </style>
-  <p>Krümel packt seinen Schlitten. Hilf ihm: In welchen Sack gehört jedes Wort? Ein Kinderspiel? Von wegen!<span class="glua" lang="uk"> (Крюмель пакує сани. Допоможи: у який мішок покласти кожне слово? Думаєш, це дитяча забава? Не-е, тут досить все стратегічно :))</span></p>
+  <p>Krümel packt seinen Schlitten. Hilf ihm: In welchen Sack gehört jedes Wort?<span class="glua" lang="uk"> (Крюмель пакує сани. Допоможи: у який мішок покласти кожне слово? Думаєш, це дитяча забава? Не-е, тут досить все стратегічно :))</span></p>
   <div class="stage"><svg viewBox="30 30 300 167" aria-hidden="false" role="img" aria-label="Krümels Schlitten mit drei Säcken">
    <defs><radialGradient id="d2moon"><stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient></defs>
    <rect width="360" height="200" fill="#231c47"/>
@@ -1766,8 +1772,8 @@ const DAYS=[
   const pick=a=>{if(busy||i>=list.length)return;const [word,art,tip,em]=list[i];
     if(a!==art){sfx('wrong');card.classList.remove('nope');void card.offsetWidth;card.classList.add('nope');setTimeout(()=>card.classList.remove('nope'),1000);
       const s=sk(a);s.classList.remove('no');void s.getBBox();s.classList.add('no');setTimeout(()=>s.classList.remove('no'),520);
-      fb.className='fb';fb.textContent='Noch einmal :)'+(tip?' Tipp: '+tip:'');return;}
-    busy=true;sfx('right');fb.className='fb good';fb.textContent=tip?'✦ '+tip:'✦ Richtig!';
+      fb.className='fb';fb.innerHTML='Noch einmal :)'+(tip?' Tipp: '+tip+ua(tip):'');return;}
+    busy=true;sfx('right');fb.className='fb good';fb.innerHTML=tip?'✦ '+tip+ua(tip):'✦ Richtig!';
     const s=sk(a),from=card.getBoundingClientRect(),to=s.getBoundingClientRect();
     const fl=h(`<div class="fly">${em} ${art} ${word}</div>`);w.append(fl);
     const fw=fl.offsetWidth,fh=fl.offsetHeight;
@@ -1784,20 +1790,20 @@ const DAYS=[
   const svgEl=s=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=s;return g.firstChild;};
   $$('.art',w).forEach(b=>b.onclick=()=>pick(b.dataset.a));
   $$('.sk',w).forEach(s=>{s.onclick=()=>pick(s.dataset.a);s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(s.dataset.a);}};});
-  function finish(){card.textContent='✦ Alles eingepackt!';card.classList.add('fin');$('.arts',w).classList.add('off');fb.textContent='';
+  function finish(){card.textContent='✦ Alles eingepackt!';card.classList.add('fin');$('.arts',w).classList.add('off');fb.textContent='';fb.hidden=true;
     stage.classList.add('fin');sfx('star');setTimeout(()=>{const r=stage.getBoundingClientRect();burst(r.left+r.width*.7,r.top+r.height*.35,20);},1900);
     const R=(a,t)=>`<span class="ar" style="background:${C[a]}">${a}</span> ${t}`;
     const ch=h(`<div class="cheat"></div>`);
     ch.append(fact('Dein Spickzettel<span class="glua" lang="uk"> (твоя шпаргалка)</span>',`<ul>
       <li>${R('die','Wörter auf <b>-e</b> sind oft feminin: die Kerze, die Glocke.')}<span class="glua" lang="uk"> (слова на -e часто жіночого роду)</span></li>
       <li>${R('das','Wörter mit <b>Ge-</b> sind oft neutral: das Geschenk.')}<span class="glua" lang="uk"> (слова з Ge- часто середнього роду)</span></li>
-      <li>${R('das','<b>-chen</b> ist immer neutral: das Plätzchen.')}<span class="glua" lang="uk"> (-chen – завжди das)</span></li>
+      <li>${R('das','Die Verkleinerung mit <b>-chen</b> ist immer neutral: das Plätzchen. Aber: der Kuchen – hier ist -chen kein Suffix, sondern ein Teil des Wortes.')}<span class="glua" lang="uk"> (зменшувальний суфікс -chen – завжди das; але der Kuchen – тут -chen не суфікс)</span></li>
       <li>Bei langen Wörtern entscheidet das <b>letzte</b> Wort: der Baum → der Tannenbaum.<span class="glua" lang="uk"> (у складних словах рід визначає останнє слово)</span></li>
       <li>Stern, Kranz, Lied? Solche Wörter lernt man am besten gleich mit Artikel.<span class="glua" lang="uk"> (такі слова краще одразу вчити з артиклем)</span></li></ul>`));
     ch.append(quiz([
       {q:'Neues Wort, gleiche Regel: <b>Laterne</b> 🏮',o:['der','die','das'],a:1,ex:'Auf -e → oft <b>die</b>: die Laterne.'},
       {q:'<b>Gebäck</b> 🥨',o:['der','die','das'],a:2,ex:'Mit Ge- → oft <b>das</b>: das Gebäck.'},
-      {q:'<b>Häuschen</b> 🏠',o:['der','die','das'],a:2,ex:'-chen → immer <b>das</b>: das Häuschen.'},
+      {q:'<b>Häuschen</b> 🏠',o:['der','die','das'],a:2,ex:'Verkleinerung mit -chen → immer <b>das</b>: das Haus → das Häuschen.'},
       {q:'<b>Weihnachtsmarkt</b> 🎪',o:['der','die','das'],a:0,ex:'Das letzte Wort entscheidet: <b>der</b> Markt → der Weihnachtsmarkt.'}],
       ()=>done(),'Klappt die Regel auch bei neuen Wörtern?<span class="glua" lang="uk"> (Чи працює правило з новими словами?)</span>'));
     setTimeout(()=>{$('.after',w).append(ch);requestAnimationFrame(()=>ch.classList.add('on'));setTimeout(()=>ch.scrollIntoView({behavior:'smooth',block:'nearest'}),300);},2600);}
