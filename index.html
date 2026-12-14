@@ -1977,7 +1977,7 @@ function paywall(d,msg,reEnter,giftOnly){ST.pwN=(ST.pwN||0)+1;save();
     let win=null;try{win=window.open('pay.html','_blank');}catch(e){}
     buyB.disabled=true;buyB.textContent='Готуємо сторінку оплати …';bm.className='pw-msg pw-bmsg';bm.textContent='';
     try{const r=await api('buy',gift?{deviceId:deviceId(),email:em,gift:true,handover:hand,giftEmail:hand?'':ge,from:gFrom.value.trim().slice(0,40)}:{deviceId:deviceId(),email:em});
-      if(r.ok&&r.url){try{localStorage.setItem(gift?GIFT_KEY:PENDING_KEY,JSON.stringify({order:r.order,t:Date.now(),to:gift&&!hand?ge:'',hand:gift&&hand}));}catch(e){}
+      if(r.ok&&r.url&&/^https:\/\/([a-z0-9-]+\.)*wayforpay\.com\//i.test(r.url)){try{localStorage.setItem(gift?GIFT_KEY:PENDING_KEY,JSON.stringify({order:r.order,t:Date.now(),to:gift&&!hand?ge:'',hand:gift&&hand}));}catch(e){}
         const esc=t=>t.replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'})[c]);
         if(win&&!win.closed){try{win.location.href=r.url;}catch(e){location.href=r.url;return;}
           const box=h(gift?`<div class="pw-wait gift-wait" lang="uk"><span class="ld-star">🎁</span><p><b>Сторінка оплати відкрилася в новій вкладці.</b><br>${hand?'Після оплати повернися сюди – тут з’явиться подарунок, який ти перешлеш другу.':`Після оплати подарунок одразу полетить на ${esc(ge)}, а тобі прийде підтвердження.`}</p><p><a href="${r.url}" target="_blank" rel="noopener">Вкладка не відкрилася? Перейти до оплати</a></p></div>`
@@ -2010,7 +2010,7 @@ function paywall(d,msg,reEnter,giftOnly){ST.pwN=(ST.pwN||0)+1;save();
     actB.disabled=true;m.className='pw-msg';m.textContent='Перевіряємо …';
     try{const r=await api('activate',{code,deviceId:deviceId()});
       if(r.ok){clearDoorCache();ST.code=r.code||code;save();m.className='pw-msg good';m.textContent='✦ Код активовано!';sfx('star');toast('✦ Повна версія відкрита!');setTimeout(()=>{refreshFullBtn();if(d)openModal(d);else closeModal();},700);return;}
-      m.textContent=r.error==='invalid_code'?'Такого коду немає. Перевір, будь ласка, ще раз.':r.error==='too_many'?'Забагато спроб. Спробуй через годину.':r.error==='season_over'?'Сезон уже завершився.':'Не вдалося перевірити код. Спробуй ще раз.';
+      m.textContent=r.error==='invalid_code'?'Такого коду немає. Перевір, будь ласка, ще раз.':r.error==='code_limit'?'Цей код сьогодні вже активували на багатьох пристроях. Спробуй завтра або напиши мені 💌':r.error==='too_many'?'Забагато спроб. Спробуй через годину.':r.error==='season_over'?'Сезон уже завершився.':'Не вдалося перевірити код. Спробуй ще раз.';
     }catch(e){m.textContent='Немає з’єднання із сервером. Спробуй ще раз.';}
     actB.disabled=false;};
   actB.onclick=activate;inp.onkeydown=e=>{if(e.key==='Enter')activate();};
