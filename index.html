@@ -779,13 +779,13 @@ body.allDone footer{background:rgba(8,24,16,.7)}
 .farewell{display:block}.farewell .fw-ua{display:block;margin-top:.6em;font-size:1.05rem}.farewell .fw-ua a{color:var(--red2)}.farewell .fw-n{display:block;margin-top:.5em}
 body.winter .fv-btn,body.winter .howto-btn{display:none}
 .fv-btn.on{position:relative;overflow:hidden;background:radial-gradient(ellipse at 20% 0%,rgba(255,236,170,.22),transparent 65%),rgba(63,107,74,.1);color:var(--ok);box-shadow:inset 0 0 0 1.5px rgba(63,107,74,.55),0 2px 8px rgba(63,107,74,.12);cursor:default}
-.fv-btn.on.fv-spark::after{content:"";position:absolute;top:-15%;bottom:-15%;left:-50%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,244,195,.75),transparent);transform:skewX(-18deg);animation:fvShine 1.4s ease-out .45s forwards;pointer-events:none}
-.fv-btn.on .fv-tw{position:absolute;font-style:normal;font-size:.75rem;color:#c99a3e;opacity:0;pointer-events:none;animation:fvTw 1.8s ease-in-out forwards}
-.fv-btn.on .fv-tw.a{left:7px;top:2px;animation-delay:.55s}
-.fv-btn.on .fv-tw.b{right:8px;bottom:2px;font-size:.65rem;animation-delay:.95s}
-@keyframes fvShine{to{left:130%}}
+.fv-btn.fv-spark::after{content:"";position:absolute;top:-15%;bottom:-15%;left:-50%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,244,195,.75),transparent);transform:skewX(-18deg);animation:fvShine 1.4s ease-out .45s forwards;pointer-events:none}
+.fv-btn .fv-tw{position:absolute;font-style:normal;font-size:.75rem;color:#c99a3e;opacity:0;pointer-events:none;animation:fvTw 1.8s ease-in-out forwards}
+.fv-btn .fv-tw.a{left:7px;top:2px;animation-delay:.55s}
+.fv-btn .fv-tw.b{right:8px;bottom:2px;font-size:.65rem;animation-delay:.95s}
+.fv-btn.fv-spark{position:relative;overflow:hidden} @keyframes fvShine{to{left:130%}}
 @keyframes fvTw{0%,100%{opacity:0;transform:scale(.4) rotate(-20deg)}50%{opacity:1;transform:scale(1.15) rotate(12deg)}}
-@media (prefers-reduced-motion:reduce){.fv-btn.on.fv-spark::after,.fv-btn.on .fv-tw{animation:none}}
+@media (prefers-reduced-motion:reduce){.fv-btn.fv-spark::after,.fv-btn .fv-tw{animation:none}}
 /* „heute“-Schild: lila, größer, bleibt auch nach dem Öffnen */
 .door.today::after,.door.today:not(.open)::after{content:"heute";position:absolute;left:50%;top:-16px;transform:translateX(-50%);z-index:4;pointer-events:none;white-space:nowrap;
  font-family:'IM Fell Double Pica','Young Serif',serif;font-style:italic;font-size:1.2rem;line-height:1.25;padding:.06em .8em .12em;
@@ -2338,6 +2338,15 @@ function applyToggles(){$('#tgUa').setAttribute('aria-pressed',ST.ua);$('#tgSoun
 $('#tgUa').onclick=()=>{ST.ua=!ST.ua;save();applyToggles();};
 $('#tgSound').onclick=()=>{ST.sound=!ST.sound;save();applyToggles();if(ST.sound)sfx('right');};
 window.addEventListener('hashchange',()=>{syncMode();refreshDoors();});
+/* „Повна версія“-Knopf funkelt wieder, wenn man zurück nach oben scrollt oder die App wieder öffnet (höchstens alle 8 s) */
+(function(){const B=()=>$('#fvBtn');let last=ST.code?Date.now():0,seen=false;
+  const spark=()=>{const el=B();if(!el||Date.now()-last<8000)return;last=Date.now();
+    el.classList.remove('fv-spark');void el.offsetWidth;
+    el.innerHTML=(ST.code?'✦ Повна версія активна':'✦ Повна версія')+'<i class="fv-tw a" aria-hidden="true">✦</i><i class="fv-tw b" aria-hidden="true">✦</i>';el.classList.add('fv-spark');};
+  const inView=()=>{const el=B();if(!el)return false;const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;};
+  if('IntersectionObserver' in window&&B())new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen)spark();seen=e.isIntersecting;}),{threshold:.6}).observe(B());
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&inView())spark();});
+  window.addEventListener('pageshow',e=>{if(e.persisted&&inView())spark();});})();
 /* Neuer Tag, während die Seite offen bleibt (Tab im Hintergrund, App nicht geschlossen): Türchen und „heute“ neu setzen */
 (function(){let day=new Date().toDateString();
   const check=()=>{const d=new Date().toDateString();if(d!==day){day=d;refreshDoors();}};
