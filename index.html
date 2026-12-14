@@ -6,11 +6,11 @@
 <meta name="color-scheme" content="dark">
 <title>Hinter dem Türchen – Adventskalender für Deutschlernende</title>
 <script>/* nach dem Neuladen oben beginnen */if('scrollRestoration' in history)history.scrollRestoration='manual';</script>
-<meta name="description" content="24 kleine Deutsch-Aufgaben für jeden Tag im Advent – je 2–7 Minuten: Hörgeschichten, Mini-Comics, Rätsel und Weihnachtsfakten für Deutschlernende. Türchen 1–3 kostenlos.">
+<meta name="description" content="24 kleine Deutsch-Abenteuer für jeden Tag im Advent – je 2–7 Minuten: Hörgeschichten, Mini-Comics, Rätsel und Weihnachtsfakten für Deutschlernende. Türchen 1–3 kostenlos.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="Hinter dem Türchen – ein magischer Adventskalender für Deutschlernende">
-<meta property="og:description" content="24 kleine Deutsch-Aufgaben für jeden Tag im Advent – je 2–7 Minuten: Hörgeschichten, Mini-Comics, Rätsel. Türchen 1–3 kostenlos.">
+<meta property="og:description" content="24 kleine Deutsch-Abenteuer für jeden Tag im Advent – je 2–7 Minuten: Hörgeschichten, Mini-Comics, Rätsel. Türchen 1–3 kostenlos.">
 <meta property="og:url" content="https://tut-fantastisch.github.io/adventskalender/">
 <meta property="og:image" content="https://tut-fantastisch.github.io/adventskalender/og-adventskalender.png">
 <meta property="og:image:width" content="1200">
@@ -978,6 +978,41 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .vlist li b{color:#7a2e22}
 </style>
 </style>
+<style>
+/* Persönliche Nachricht („Post für dich“) */
+.hello-bg{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:70px 18px 18px;background:rgba(20,14,40,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:helloIn .35s ease}
+.hello-bg.out{opacity:0;transition:opacity .3s}
+.hello-card{position:relative;max-width:400px;width:100%;padding:20px 22px 18px;border-radius:4px;background:radial-gradient(circle at 92% 8%,rgba(240,207,126,.4),transparent 40%),linear-gradient(180deg,#fcf5e3,#f2e0b8);border:1.5px solid #c99a3e;box-shadow:inset 0 0 0 4px rgba(255,250,238,.7),0 16px 40px rgba(10,6,25,.5);text-align:center;animation:helloPop .5s cubic-bezier(.2,1.4,.4,1)}
+.hello-k{width:64px;height:auto;display:block;margin:-62px auto 6px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+.hello-from{margin:0 0 8px;font-family:'IM Fell Double Pica',serif;font-style:italic;font-size:1.3rem;color:#9c2f2a}
+.hello-txt{margin:0 0 16px;font-family:'Kalam',cursive;font-size:1.2rem;line-height:1.45;color:#3b2a1a;white-space:pre-line;overflow-wrap:anywhere}
+.hello-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+@keyframes helloIn{from{opacity:0}to{opacity:1}}
+@keyframes helloPop{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hello-bg,.hello-card{animation:none}}
+.hello-re{margin:0 0 14px;text-align:center}
+.hello-re textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:1rem;line-height:1.4;padding:.55em .7em;border:1.5px solid #c99a3e;border-radius:3px;background:#fffaf0;color:#3b2a1a;resize:vertical;min-height:2.8em}
+.hello-re .hello-send{margin-top:8px}
+.hello-sent{margin:0;color:var(--ok);font-size:1rem}
+/* Rückmeldung am Ende von Türchen 24 */
+.fb24{margin:26px auto 6px;max-width:460px;padding:18px 18px 16px;border-radius:4px;text-align:center;background:radial-gradient(circle at 92% 8%,rgba(240,207,126,.4),transparent 40%),linear-gradient(180deg,#fcf5e3,#f2e0b8);border:1.5px solid #c99a3e;box-shadow:inset 0 0 0 4px rgba(255,250,238,.7),0 6px 18px rgba(80,50,20,.15)}
+.fb24 .part{margin-top:0}
+.fb24 p{font-size:1rem}
+.fb24 textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:1rem;line-height:1.45;padding:.6em .75em;border:1.5px solid #c99a3e;border-radius:3px;background:#fffaf0;color:#3b2a1a;resize:vertical}
+.fb24-ok{display:flex;gap:8px;align-items:flex-start;justify-content:center;margin:10px 0 12px;font-size:.95rem;color:#5a4630;text-align:left}
+.fb24-ok input{margin-top:.25em;accent-color:#7f241e;width:1.05em;height:1.05em}
+.fb24-done{margin:6px 0 0;font-family:'Kalam',cursive;font-size:1.2rem;color:var(--ok)}
+/* Farben: Bäume im Dorf wie der grüne Knopf + Knopf mit Verlauf */
+.scene path[fill="#1f4a3a"]{fill:#3a5a3f}.scene path[fill="#26503f"]{fill:#4a6b4e}
+/* Kauf-Knopf im Bezahlfenster: Lichtstreif beim Öffnen + sanftes Leuchten, wenn man zögert */
+.btn.buy{position:relative;overflow:hidden;animation:buyPulse 2.4s ease-in-out 5s 3}
+.btn.buy::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-50%;width:38%;background:linear-gradient(100deg,transparent,rgba(255,244,195,.7),transparent);transform:skewX(-18deg);animation:buyShine 1.3s ease-out .7s forwards;pointer-events:none}
+.btn.buy:disabled{animation:none}.btn.buy:disabled::after{display:none}
+@keyframes buyShine{to{left:135%}}
+@keyframes buyPulse{0%,100%{box-shadow:0 2px 0 var(--red2),inset 0 0 0 1px rgba(232,197,111,.55)}50%{box-shadow:0 2px 0 var(--red2),inset 0 0 0 1px rgba(232,197,111,.8),0 0 0 4px rgba(240,207,126,.45),0 0 20px rgba(240,190,90,.55)}}
+@media (prefers-reduced-motion:reduce){.btn.buy,.btn.buy::after{animation:none}}
+.fv-btn:not(.on){background:linear-gradient(180deg,#5b7f5f 0%,#3f5a43 48%,#2a4130 100%);box-shadow:0 0 0 2px var(--gold),0 3px 0 #1f3324,inset 0 1px 0 rgba(255,244,200,.35)}
+</style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -1064,7 +1099,7 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 <path d="M4.4 -8.6q-1.6 1.2-1 3.4q1.2-.6 1.6-2.4z" fill="#3b2a1a" stroke="#3b2a1a" stroke-width=".7" stroke-linejoin="round"/><circle cx="5.9" cy="-7.4" r=".4" fill="#3b2a1a"/>
 <path d="M3.2 -5.4q1.2 1 2.4.2" stroke="#c0262d" stroke-width=".9" fill="none"/></g></g></g><rect width="300" height="285" fill="url(#ht)"/></svg></div>
     <div class="ribbon"><h1>Hinter dem <em>Türchen</em></h1></div>
-    <p class="sub">Jeden Tag ein neues Türchen mit einer kleinen Aufgabe – 2 bis 7 Minuten Deutsch bis Heiligabend.</p>
+    <p class="sub">Jeden Tag ein neues Türchen mit einer kleinen Überraschung – 2 bis 7 Minuten Deutsch bis Heiligabend.</p>
     <p class="divider" aria-hidden="true">✦ ❦ ✦</p>
     <p class="status" id="status"></p>
     <p class="fullv" id="fullv"><button type="button" class="howto-btn" id="howBtn" lang="uk">ⓘ Як це працює?</button><button type="button" class="fv-btn" id="fvBtn"></button><button type="button" class="howto-btn gift-btn" id="giftBtn" lang="uk" hidden>🎁 Подарувати</button></p>
@@ -1868,7 +1903,7 @@ function checkMail(v){
   return {ok:true,v};
 }
 
-function paywall(d,msg,reEnter,giftOnly){
+function paywall(d,msg,reEnter,giftOnly){ST.pwN=(ST.pwN||0)+1;save();
   const w=h(`<div class="paywall">
     ${d?'<div class="pw-star" aria-hidden="true">✦</div>':'<div class="pw-img"><picture><source srcset="kalender-bild.webp" type="image/webp"><img src="kalender-bild.jpg" alt="Hinter dem Türchen – Adventskalender für Deutschlernende" width="840" height="441" decoding="async"></picture></div>'}
     <details class="pw-code"${reEnter||msg?' open':''}><summary lang="uk"><span>У мене вже є код</span> <span class="spk green" aria-hidden="true">✦</span></summary>
@@ -1876,10 +1911,10 @@ function paywall(d,msg,reEnter,giftOnly){
       <p class="pw-small" lang="uk">Код прийшов тобі на e-mail після оплати. Він працює одночасно щонайбільше на 3 пристроях.</p>
       <p class="pw-msg" aria-live="polite"></p></div></details>
     <h3 lang="uk">Це віконце – у повній версії</h3>
-    <p lang="uk">Щодня – маленьке завдання з німецької на 2–7 хвилин. Віконця 1–3 – безкоштовні, у повній версії на тебе чекають ще 21:</p>
+    <p lang="uk">Щодня – маленька пригода з німецької на 2–7 хвилин. Віконця 1–3 – безкоштовні, у повній версії на тебе чекають ще 21:</p>
     <ul class="pw-list" lang="uk">
       <li><b>3 історії для слухання</b> – з текстом, перекладом та моєю озвучкою</li>
-      <li><b>комікси, ігри, вікторини</b> й живі сценки – граматика й слова для впевнених початківців і вище</li>
+      <li><b>комікси, ігри й вікторини з чарівною анімацією</b> – запалюй свічки на вінку 🕯️, відправляй потяги 🚂, лови слова 🧤. Граматика й лексика для всіх, хто вже знає основи, і не лише.</li>
       <li><b>українські підказки</b> до завдань і слів – їх можна вмикати й вимикати</li>
       <li><b>фінал на Святвечір:</b> твоє зоряне небо, святковий лист і невеличкий сюрприз.</li>
     </ul>
@@ -2002,8 +2037,8 @@ function openHowTo(){
   sh.append(h('<div class="dayhead"><div class="meta"><span class="format">Hinter dem Türchen · ❄️</span><h2 id="mTitle" lang="uk">🎄 Як це працює</h2></div></div>'));
   const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
   const w=h(`<ul class="howto" lang="uk">
-    <li><span class="ic">🗓</span><span><b>Щодня одне віконце – маленьке завдання на 2–7 хвилин.</b> З 1 по 24 грудня відкривається одне нове віконце – не раніше своєї дати (опівночі за київським часом). Пропущені віконця залишаються відкритими.</span></li>
-    <li><span class="ic" style="color:var(--red2)">✦</span><span><b>Зірки й віконця.</b> За кожне виконане завдання на твоєму небі загоряється зірка, а в селі – вікно. На Святвечір небо засяє повністю.</span></li>
+    <li><span class="ic">🗓</span><span><b>Щодня одне віконце – маленька пригода на 2–7 хвилин.</b> З 1 по 24 грудня відкривається одне нове віконце – не раніше своєї дати (опівночі за київським часом). Пропущені віконця залишаються відкритими.</span></li>
+    <li><span class="ic" style="color:var(--red2)">✦</span><span><b>Зірки й віконця.</b> За кожне пройдене віконце на твоєму небі загоряється зірка, а в селі – вікно. На Святвечір небо засяє повністю.</span></li>
     <li><span class="ic">🎁</span><span><b>Віконця 1–3 безкоштовні.</b> Повна версія з усіма 24 віконцями – ${PRICE_LABEL} за сезон 2026/27. <button type="button" class="howto-btn hb-full">Детальніше</button></span></li>
     <li><span class="ic">🇺🇦</span><span><b>Українські підказки</b> вмикаються й вимикаються кнопкою «UA» вгорі, звук – кнопкою «♪ Klang».</span></li>
     <li><span class="ic">📱</span><span><b>На головний екран:</b> ${ios?'«Поділитися» <span aria-hidden="true">⬆︎</span> → «На початковий екран».':'меню браузера ⋮ → «Додати на головний екран».'} Так віконце дня завжди під рукою.</span></li>
@@ -2354,6 +2389,48 @@ window.addEventListener('hashchange',()=>{syncMode();refreshDoors();});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
   window.addEventListener('focus',check);window.addEventListener('pageshow',check);
   setInterval(check,60000);plan();})();
+/* Statistik (anonym) + persönliche Nachricht aus dem Sheet. Abschalten: index.html#ohne-statistik · wieder an: #mit-statistik */
+(function(){
+  if(location.hash==='#ohne-statistik'||location.hash==='#mit-statistik'){ST.noStats=location.hash==='#ohne-statistik'?1:0;save();history.replaceState(null,'',location.pathname+location.search);
+    setTimeout(()=>toast(ST.noStats?'✦ Анонімну статистику вимкнено.':'✦ Анонімну статистику знову ввімкнено.'),800);}
+  let last=0,pend=null,busy=false;
+  const sig=t=>{let x=5381;for(let i=0;i<t.length;i++)x=((x<<5)+x+t.charCodeAt(i))|0;return (x>>>0).toString(36);};
+  async function ask(){if(busy||Date.now()-last<120000||TESTMODE()||(ST.noStats&&!ST.code))return;busy=true;last=Date.now();
+    const data={deviceId:deviceId()};
+    if(ST.noStats)data.nostat=1;else{data.opened=Object.keys(ST.opened||{}).map(Number);data.done=Object.keys(ST.done||{}).map(Number);data.pw=ST.pwN||0;data.mob=matchMedia('(pointer:coarse)').matches;}
+    if(ST.code)data.code=ST.code;
+    try{const r=await api('ping',data);
+      if(r&&r.ok&&r.msg){const k=sig(r.msg+'|'+(r.door||0));if(ST.helloSeen!==k){pend={msg:r.msg,door:r.door||0,k};show();}}}catch(e){}
+    busy=false;}
+  function show(){if(!pend)return;if($('#modal').classList.contains('show')||$('.hello-bg')){setTimeout(show,3000);return;}
+    const p=pend;pend=null;const can=p.door&&unlocked(p.door);
+    const bg=h(`<div class="hello-bg" role="dialog" aria-modal="true" aria-label="Post für dich"><div class="hello-card"><svg class="hello-k" viewBox="62 8 76 164" aria-hidden="true">${kruemel(100,0,1)}</svg><p class="hello-from">✉ Post für dich</p><p class="hello-txt"></p><div class="hello-re"><textarea maxlength="1000" lang="uk" rows="2" placeholder="Відповісти Еллі… (за бажанням)" aria-label="Відповідь Еллі"></textarea><button type="button" class="btn ghost hello-send" disabled>Надіслати ✦</button><p class="hello-sent" lang="uk" hidden>✓ Надіслано – Елла отримає твою відповідь ✦</p></div><div class="hello-row">${can?`<button type="button" class="btn hello-go">✦ Zum Türchen ${p.door}</button>`:''}<button type="button" class="btn ghost hello-ok">Danke ✦</button></div></div></div>`);
+    $('.hello-txt',bg).textContent=p.msg;document.body.append(bg);sfx('star');
+    const ta=$('.hello-re textarea',bg),snd=$('.hello-send',bg);let sentOk=false;
+    const send=async()=>{const t=ta.value.trim();if(t.length<2||sentOk)return;snd.disabled=true;snd.textContent='Надсилаю …';
+      try{const r=await api('reply',{code:ST.code,deviceId:deviceId(),text:t,where:'msg'});if(!r||!r.ok)throw 0;sentOk=true;ta.remove();snd.remove();$('.hello-sent',bg).hidden=false;sfx('right');}
+      catch(e){snd.disabled=false;snd.textContent='Надіслати ще раз ✦';}};
+    ta.oninput=()=>{snd.disabled=ta.value.trim().length<2;};snd.onclick=send;
+    const close=go=>{if(bg.classList.contains('out'))return;if(!sentOk&&ta.isConnected&&ta.value.trim().length>=2)send();ST.helloSeen=p.k;save();bg.classList.add('out');setTimeout(()=>bg.remove(),300);
+      api('hello_ack',{code:ST.code,deviceId:deviceId()}).catch(()=>{});if(go)setTimeout(()=>goDoor(p.door),250);};
+    $('.hello-ok',bg).onclick=()=>close(false);const g=$('.hello-go',bg);if(g)g.onclick=()=>close(true);
+    bg.addEventListener('click',e=>{if(e.target===bg)close(false);});
+    bg.addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target!==ta)close(false);});
+    setTimeout(()=>{const r=$('.hello-card',bg).getBoundingClientRect();burst(r.left+r.width/2,r.top+30,18);($('.hello-go',bg)||$('.hello-ok',bg)).focus({preventScroll:true});},350);}
+  setTimeout(ask,1500);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)ask();});
+  window.addEventListener('focus',ask);})();
+/* Rückmeldung am Ende von Türchen 24 (Türchen 24 ruft feedbackBox() auf, wenn es sie gibt) */
+window.feedbackBox=function(){
+  const w=h(`<div class="fb24" lang="uk"><h3 class="part">Напиши Еллі пару слів 💌</h3><p>Як тобі був цей адвент? Що сподобалося, а що варто змінити? Мені дуже важливо кожне слово 🫶</p><div class="fb24-form"><textarea maxlength="1000" rows="4" placeholder="Твоє повідомлення …" aria-label="Повідомлення для Елли"></textarea><label class="fb24-ok"><input type="checkbox"> Можна показати мій відгук іншим (без імені)</label><div class="row" style="justify-content:center"><button type="button" class="btn fb24-send" disabled>Надіслати ✦</button></div><p class="fb"></p></div><p class="fb24-done" hidden>✓ Дякую! Твій відгук уже в Елли ✦</p></div>`);
+  if(ST.fb24){$('.fb24-form',w).remove();$('.fb24-done',w).hidden=false;return w;}
+  const ta=$('textarea',w),btn=$('.fb24-send',w),fb=$('.fb',w);
+  ta.oninput=()=>{btn.disabled=ta.value.trim().length<2;};
+  btn.onclick=async()=>{btn.disabled=true;btn.textContent='Надсилаю …';fb.textContent='';
+    try{const r=await api('reply',{code:ST.code,deviceId:deviceId(),text:ta.value.trim(),where:'d24',publish:$('.fb24-ok input',w).checked});if(!r||!r.ok)throw 0;
+      ST.fb24=1;save();$('.fb24-form',w).remove();$('.fb24-done',w).hidden=false;sfx('star');const rc=w.getBoundingClientRect();burst(rc.left+rc.width/2,rc.top+40,20);}
+    catch(e){btn.disabled=false;btn.textContent='Надіслати ще раз ✦';fb.className='fb';fb.textContent='Не вдалося надіслати – перевір інтернет і спробуй ще раз.';}};
+  return w;};
 
 /* ============ Snow ============ */
 (function(){
