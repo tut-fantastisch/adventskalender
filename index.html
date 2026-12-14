@@ -991,14 +991,16 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 @keyframes helloPop{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hello-bg,.hello-card{animation:none}}
 .hello-re{margin:0 0 14px;text-align:center}
-.hello-re textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:1rem;line-height:1.4;padding:.55em .7em;border:1.5px solid #c99a3e;border-radius:3px;background:#fffaf0;color:#3b2a1a;resize:vertical;min-height:2.8em}
+.hello-re textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:1rem;line-height:1.4;padding:.55em .7em;border:1.5px solid #c99a3e;border-radius:3px;background:#f6e7c6;color:#3b2a1a;resize:vertical;min-height:2.8em;box-shadow:inset 0 2px 5px rgba(120,80,30,.14)}
 .hello-re .hello-send{margin-top:8px}
 .hello-sent{margin:0;color:var(--ok);font-size:1rem}
+.hello-re textarea::placeholder,.fb24 textarea::placeholder{color:#8a6f4c}
+.hello-open{background:none;border:0;font:inherit;font-size:1rem;color:#7f241e;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer;padding:4px 8px}
 /* Rückmeldung am Ende von Türchen 24 */
 .fb24{margin:26px auto 6px;max-width:460px;padding:18px 18px 16px;border-radius:4px;text-align:center;background:radial-gradient(circle at 92% 8%,rgba(240,207,126,.4),transparent 40%),linear-gradient(180deg,#fcf5e3,#f2e0b8);border:1.5px solid #c99a3e;box-shadow:inset 0 0 0 4px rgba(255,250,238,.7),0 6px 18px rgba(80,50,20,.15)}
 .fb24 .part{margin-top:0}
 .fb24 p{font-size:1rem}
-.fb24 textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:1rem;line-height:1.45;padding:.6em .75em;border:1.5px solid #c99a3e;border-radius:3px;background:#fffaf0;color:#3b2a1a;resize:vertical}
+.fb24 textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:1rem;line-height:1.45;padding:.6em .75em;border:1.5px solid #c99a3e;border-radius:3px;background:#f6e7c6;color:#3b2a1a;resize:vertical;box-shadow:inset 0 2px 5px rgba(120,80,30,.14)}
 .fb24-ok{display:flex;gap:8px;align-items:flex-start;justify-content:center;margin:10px 0 12px;font-size:.95rem;color:#5a4630;text-align:left}
 .fb24-ok input{margin-top:.25em;accent-color:#7f241e;width:1.05em;height:1.05em}
 .fb24-done{margin:6px 0 0;font-family:'Kalam',cursive;font-size:1.2rem;color:var(--ok)}
@@ -2404,13 +2406,13 @@ window.addEventListener('hashchange',()=>{syncMode();refreshDoors();});
     busy=false;}
   function show(){if(!pend)return;if($('#modal').classList.contains('show')||$('.hello-bg')){setTimeout(show,3000);return;}
     const p=pend;pend=null;const can=p.door&&unlocked(p.door);
-    const bg=h(`<div class="hello-bg" role="dialog" aria-modal="true" aria-label="Post für dich"><div class="hello-card"><svg class="hello-k" viewBox="62 8 76 164" aria-hidden="true">${kruemel(100,0,1)}</svg><p class="hello-from">✉ Post für dich</p><p class="hello-txt"></p><div class="hello-re"><textarea maxlength="1000" lang="uk" rows="2" placeholder="Відповісти Еллі… (за бажанням)" aria-label="Відповідь Еллі"></textarea><button type="button" class="btn ghost hello-send" disabled>Надіслати ✦</button><p class="hello-sent" lang="uk" hidden>✓ Надіслано – Елла отримає твою відповідь ✦</p></div><div class="hello-row">${can?`<button type="button" class="btn hello-go">✦ Zum Türchen ${p.door}</button>`:''}<button type="button" class="btn ghost hello-ok">Danke ✦</button></div></div></div>`);
+    const bg=h(`<div class="hello-bg" role="dialog" aria-modal="true" aria-label="Post für dich"><div class="hello-card"><svg class="hello-k" viewBox="62 8 76 164" aria-hidden="true">${kruemel(100,0,1)}</svg><p class="hello-from">✉ Post für dich</p><p class="hello-txt"></p><div class="hello-re"><button type="button" class="hello-open">✍ Відповісти Еллі</button><div class="hello-reb" hidden><textarea maxlength="1000" lang="uk" rows="2" placeholder="Твоя відповідь …" aria-label="Відповідь Еллі"></textarea><button type="button" class="btn ghost hello-send" disabled>Надіслати ✦</button></div><p class="hello-sent" lang="uk" hidden>✓ Надіслано – Елла отримає твою відповідь ✦</p></div><div class="hello-row">${can?`<button type="button" class="btn hello-go">✦ Zum Türchen ${p.door}</button>`:''}<button type="button" class="btn ghost hello-ok">Danke ✦</button></div></div></div>`);
     $('.hello-txt',bg).textContent=p.msg;document.body.append(bg);sfx('star');
     const ta=$('.hello-re textarea',bg),snd=$('.hello-send',bg);let sentOk=false;
     const send=async()=>{const t=ta.value.trim();if(t.length<2||sentOk)return;snd.disabled=true;snd.textContent='Надсилаю …';
       try{const r=await api('reply',{code:ST.code,deviceId:deviceId(),text:t,where:'msg'});if(!r||!r.ok)throw 0;sentOk=true;ta.remove();snd.remove();$('.hello-sent',bg).hidden=false;sfx('right');}
       catch(e){snd.disabled=false;snd.textContent='Надіслати ще раз ✦';}};
-    ta.oninput=()=>{snd.disabled=ta.value.trim().length<2;};snd.onclick=send;
+    ta.oninput=()=>{snd.disabled=ta.value.trim().length<2;};snd.onclick=send;const op=$('.hello-open',bg);op.onclick=()=>{$('.hello-reb',bg).hidden=false;op.remove();ta.focus();};
     const close=go=>{if(bg.classList.contains('out'))return;if(!sentOk&&ta.isConnected&&ta.value.trim().length>=2)send();ST.helloSeen=p.k;save();bg.classList.add('out');setTimeout(()=>bg.remove(),300);
       api('hello_ack',{code:ST.code,deviceId:deviceId()}).catch(()=>{});if(go)setTimeout(()=>goDoor(p.door),250);};
     $('.hello-ok',bg).onclick=()=>close(false);const g=$('.hello-go',bg);if(g)g.onclick=()=>close(true);
