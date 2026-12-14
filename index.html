@@ -1680,20 +1680,126 @@ const DAYS=[
   env.onclick=open;env.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};
   return w;}},
 
-{d:2,fmt:'Wortschatz',title:'Der, die oder das?',ic:'tiles',ua:'Визнач рід кожного слова: der, die чи das. Підказки з’являться після відповіді.',
+{d:2,fmt:'Wortschatz',title:'Der, die oder das?',ic:'tiles',ua:'Допоможи Крюмелю спакувати сани: у який мішок – der, die чи das?',
  render(done){
-  const W=[['Kerze','die','Viele Nomen auf -e sind feminin.','🕯️'],['Stern','der','','⭐'],['Geschenk','das','Viele Nomen mit Ge- sind neutral.','🎁'],['Tannenbaum','der','Das Grundwort entscheidet: der Baum.','🎄'],
-   ['Schneeflocke','die','Das Grundwort entscheidet: die Flocke.','❄️'],['Plätzchen','das','Nomen mit dem Suffix -chen sind immer neutral.','🍪'],['Kranz','der','','🌿'],['Glocke','die','Viele Nomen auf -e sind feminin.','🔔'],
-   ['Lebkuchen','der','Das Grundwort entscheidet: der Kuchen.','🤎'],['Lied','das','','🎶'],['Mütze','die','Viele Nomen auf -e sind feminin.','🧶'],['Rentier','das','Das Grundwort entscheidet: das Tier.','🦌']];
-  const w=h(`<div class="sorter"><p>Zwölf Wörter aus dem Advent. Welcher Artikel passt?</p><div class="stage"><div class="wcard"></div></div>
-   <div class="arts"><button type="button" class="art der" data-a="der">der</button><button type="button" class="art die" data-a="die">die</button><button type="button" class="art das" data-a="das">das</button></div>
-   <p class="fb"></p><div class="baskets"><div data-a="der"><b>der</b><ul></ul></div><div data-a="die"><b>die</b><ul></ul></div><div data-a="das"><b>das</b><ul></ul></div></div></div>`);
-  const list=shuffle(W),card=$('.wcard',w),fb=$('.fb',w);let i=0;
-  const show=()=>{if(i>=list.length){card.textContent='✦ Alles einsortiert!';card.classList.add('fin');$('.arts',w).classList.add('off');done();return;}
+  const W=[['Kerze','die','Viele Nomen auf -e sind feminin.','🕯️'],['Stern','der','','⭐'],['Geschenk','das','Viele Nomen mit Ge- sind neutral.','🎁'],['Tannenbaum','der','Das letzte Wort entscheidet: der Baum.','🎄'],
+   ['Schneeflocke','die','Das letzte Wort entscheidet: die Flocke.','❄️'],['Plätzchen','das','Nomen mit -chen sind immer neutral.','🍪'],['Kranz','der','','🌿'],['Glocke','die','Viele Nomen auf -e sind feminin.','🔔'],
+   ['Lebkuchen','der','Das letzte Wort entscheidet: der Kuchen.','🤎'],['Lied','das','','🎶'],['Mütze','die','Viele Nomen auf -e sind feminin.','🧶'],['Rentier','das','Das letzte Wort entscheidet: das Tier.','🦌']];
+  const C={der:'#3f6385',die:'#a8322a',das:'#3d6b4c'},X={der:132,die:186,das:240};
+  const sack=a=>`<g class="sk" data-a="${a}" role="button" tabindex="0" aria-label="${a}" transform="translate(${X[a]} 150)"><g class="skb">
+     <g class="goods"></g>
+     <path d="M-21 0 C-27 -14 -25 -34 -15 -44 C-9 -49 9 -49 15 -44 C25 -34 27 -14 21 0 Z" fill="${C[a]}" ${STROKE}/>
+     <path d="M-12 -44 C-6 -40 6 -40 12 -44" fill="none" stroke="#e6b448" stroke-width="3" stroke-linecap="round"/>
+     <path d="M-6 -46 L-11 -55 M6 -46 L11 -55" stroke="${C[a]}" stroke-width="6" stroke-linecap="round"/>
+     <text x="0" y="-15" text-anchor="middle" class="sklb">${a}</text>
+     <g class="cnt"><circle cx="17" cy="-40" r="8.5" fill="#f4ead3" ${STROKE}/><text x="17" y="-36.5" text-anchor="middle">0</text></g></g></g>`;
+  const w=h(`<div class="d2" lang="de"><style>
+   .d2 .stage{position:relative;margin:12px 0 8px;border:2.5px solid var(--text);border-radius:3px;overflow:hidden;background:#231c47;aspect-ratio:300/167}
+   .d2 .stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+   .d2 .tw{animation:d2tw 3s ease-in-out infinite}
+   .d2 .sk{cursor:pointer;outline:none}
+   .d2 .skb{transform-box:fill-box;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.2,1.5,.4,1)}
+   .d2 .sk:focus-visible .skb{filter:drop-shadow(0 0 4px #ffd36b)}
+   .d2 .sk.hit .skb{animation:d2hit .5s ease-out}
+   .d2 .sk.no .skb{animation:d2no .5s ease-in-out}
+   .d2 .sklb{font-family:'Young Serif',serif;font-size:13px;fill:#fff4d2}
+   .d2 .cnt text{font-family:'Young Serif',serif;font-size:10.5px;fill:#2b211a}
+   .d2 .goods text{font-size:13px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+   .d2 .goods text{animation:d2in .45s cubic-bezier(.2,1.5,.4,1) both}
+   .d2 .sl{transform-box:fill-box;transform-origin:50% 50%;transition:transform 2.6s cubic-bezier(.55,0,.25,1)}
+   .d2 .stage.fin .sl{transform:translate(-6px,-48px) scale(.6)}
+   .d2 .stage.fin .slb{animation:d2bob .5s ease-in-out infinite alternate}
+   .d2 .trail circle{opacity:0}
+   .d2 .stage.fin .trail circle{animation:d2tr 2.4s ease-out forwards}
+   .d2 .msg{pointer-events:none;position:absolute;left:0;right:0;bottom:5%;margin:0;text-align:center;font-family:'IM Fell Double Pica',serif;font-style:italic;font-size:1.5rem;color:#7f241e;text-shadow:0 1px 0 rgba(255,250,238,.8);opacity:0;transform:translateY(8px);transition:opacity 1s 1.8s,transform 1s 1.8s}
+   .d2 .stage.fin .msg{opacity:1;transform:none}
+   .d2 .fly{position:fixed;z-index:60;pointer-events:none;font-family:'Young Serif',serif;font-size:1.1rem;background:#f8eed4;border:1.5px solid rgba(43,33,26,.3);border-radius:4px;padding:.15em .55em;box-shadow:0 4px 10px rgba(0,0,0,.25);white-space:nowrap}
+   .d2 .arts .art{transition:transform .15s}
+   .d2 .arts .art:active{transform:translateY(2px)}
+   .d2 .lists{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+   .d2 .lists>div{border-top:4px solid;border-radius:3px;background:rgba(248,238,212,.6);padding:6px 8px;min-height:64px}
+   .d2 .lists ul{list-style:none;margin:0;padding:0;font-size:.95rem;line-height:1.35;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+   .d2 .lists b.h{display:block;font-family:'Young Serif',serif;font-weight:400;font-size:1.1rem;margin-bottom:2px}
+   .d2 .lists li{animation:pop .4s}
+   
+   .d2 .cheat{opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
+   .d2 .cheat.on{opacity:1;transform:none}
+   .d2 .cheat ul{margin:.3em 0 0;padding-left:1.1em}
+   .d2 .cheat li{margin:.35em 0}
+   .d2 .cheat .ar{font-family:'Young Serif',serif;padding:0 .3em;border-radius:3px;color:#fff4d2}
+   @keyframes d2tw{50%{opacity:.25}}
+   @keyframes d2hit{0%{transform:scale(var(--f,1))}35%{transform:scale(calc(var(--f,1)*1.14),calc(var(--f,1)*.9))}100%{transform:scale(var(--f,1))}}
+   @keyframes d2no{20%,60%{transform:scale(var(--f,1)) rotate(-7deg)}40%,80%{transform:scale(var(--f,1)) rotate(7deg)}}
+   @keyframes d2in{from{transform:translateY(-14px);opacity:0}}
+   @keyframes d2bob{to{transform:translateY(-3px)}}
+   @keyframes d2tr{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+   @media (prefers-reduced-motion:reduce){.d2 .sl,.d2 .skb{transition:none}.d2 .stage.fin .slb,.d2 .tw{animation:none}}
+  </style>
+  <p>Krümel packt seinen Schlitten. Hilf ihm: In welchen Sack gehört jedes Wort? Ein Kinderspiel? Von wegen!<span class="glua" lang="uk"> (Крюмель пакує сани. Допоможи: у який мішок покласти кожне слово? Думаєш, це дитяча забава? Не-е, тут досить все стратегічно :))</span></p>
+  <div class="stage"><svg viewBox="30 30 300 167" aria-hidden="false" role="img" aria-label="Krümels Schlitten mit drei Säcken">
+   <defs><radialGradient id="d2moon"><stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient></defs>
+   <rect width="360" height="200" fill="#231c47"/>
+   <circle cx="300" cy="38" r="34" fill="url(#d2moon)" opacity=".45"/><circle cx="300" cy="38" r="15" fill="#fff1c4"/><circle cx="306" cy="34" r="13" fill="#231c47"/>
+   <g fill="#fff4d2">${[[24,22],[62,48],[98,16],[140,40],[178,14],[214,52],[246,24],[30,80],[340,92],[120,74],[268,78],[196,90]].map(([x,y],i)=>`<circle class="tw" cx="${x}" cy="${y}" r="${i%3?1.3:1.9}" style="animation-delay:${(i*0.37%3).toFixed(2)}s"/>`).join('')}</g>
+   <path d="M0 150 C40 132 80 138 120 146 C170 156 220 132 270 140 C310 146 340 136 360 140 V200 H0Z" fill="#cfd8ea"/>
+   <path d="M0 166 C60 156 120 170 180 164 C240 158 300 170 360 162 V200 H0Z" fill="#eef1f7"/>
+   <g class="trail" fill="#ffd36b">${[[150,150],[166,138],[180,124],[190,110],[196,96],[200,84]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${2.4-i*.2}" style="animation-delay:${.2+i*.18}s"/>`).join('')}</g>
+   <g class="sl"><g class="slb">
+    <path d="M86 178 H262 C280 178 288 168 286 158" fill="none" stroke="#c99a3e" stroke-width="4" stroke-linecap="round"/>
+    <path d="M110 170 V178 M232 170 V178" stroke="#c99a3e" stroke-width="3.5"/>
+    <path d="M96 150 H262 C274 150 278 140 276 128 C290 132 292 150 284 162 C278 170 268 172 258 172 H104 C96 172 92 160 96 150Z" fill="#7f241e" ${STROKE}/>
+    <path d="M100 160 H262" stroke="#e6b448" stroke-width="2" stroke-dasharray="4 5"/>
+    ${sack('der')}${sack('die')}${sack('das')}
+    <g transform="translate(272 98)">${kruemel(0,0,.34)}</g>
+   </g></g>
+  </svg><p class="msg"><span style="color:#c99a3e;text-shadow:none">✦</span> Gute Reise, Krümel!</p></div>
+  <div class="stage2" style="display:grid;place-items:center;min-height:86px"><div class="wcard"></div></div>
+  <div class="arts"><button type="button" class="art der" data-a="der">der</button><button type="button" class="art die" data-a="die">die</button><button type="button" class="art das" data-a="das">das</button></div>
+  <p class="fb"></p>
+  <div class="lists">${['der','die','das'].map(a=>`<div data-a="${a}" style="border-color:${C[a]}"><b class="h" style="color:${C[a]}">${a}</b><ul></ul></div>`).join('')}</div>
+  <div class="after"></div></div>`);
+  const list=shuffle(W),card=$('.wcard',w),fb=$('.fb',w),stage=$('.stage',w),N={der:0,die:0,das:0};let i=0,busy=false;
+  const sk=a=>$(`.sk[data-a="${a}"]`,w);
+  const show=()=>{if(i>=list.length){finish();return;}
     card.innerHTML=`<span class="emo" aria-hidden="true">${list[i][3]}</span>${list[i][0]}`;card.classList.remove('pop');void card.offsetWidth;card.classList.add('pop');};
-  $$('.art',w).forEach(b=>b.onclick=()=>{if(i>=list.length)return;const [word,a,tip,em]=list[i];
-    if(b.dataset.a===a){sfx('right');$(`.baskets [data-a="${a}"] ul`,w).append(h(`<li>${em} ${word}</li>`));fb.className='fb good';fb.textContent=tip?'✦ '+tip:'✦ Richtig!';i++;show();}
-    else{sfx('wrong');card.classList.remove('nope');void card.offsetWidth;card.classList.add('nope');setTimeout(()=>card.classList.remove('nope'),1000);fb.className='fb';fb.textContent='Noch einmal :)'+(tip?' Tipp: '+tip:'');}});
+  const pick=a=>{if(busy||i>=list.length)return;const [word,art,tip,em]=list[i];
+    if(a!==art){sfx('wrong');card.classList.remove('nope');void card.offsetWidth;card.classList.add('nope');setTimeout(()=>card.classList.remove('nope'),1000);
+      const s=sk(a);s.classList.remove('no');void s.getBBox();s.classList.add('no');setTimeout(()=>s.classList.remove('no'),520);
+      fb.className='fb';fb.textContent='Noch einmal :)'+(tip?' Tipp: '+tip:'');return;}
+    busy=true;sfx('right');fb.className='fb good';fb.textContent=tip?'✦ '+tip:'✦ Richtig!';
+    const s=sk(a),from=card.getBoundingClientRect(),to=s.getBoundingClientRect();
+    const fl=h(`<div class="fly">${em} ${art} ${word}</div>`);w.append(fl);
+    const fw=fl.offsetWidth,fh=fl.offsetHeight;
+    fl.style.left=(from.left+from.width/2-fw/2)+'px';fl.style.top=(from.top+from.height/2-fh/2)+'px';card.style.visibility='hidden';
+    const dx=to.left+to.width/2-(from.left+from.width/2),dy=to.top+to.height*.35-(from.top+from.height/2);
+    const land=()=>{fl.remove();card.style.visibility='';N[a]++;const f=.86+N[a]*.07;$('.skb',s).style.transform=`scale(${f})`;$('.skb',s).style.setProperty('--f',f);
+      s.classList.remove('hit');void s.getBBox();s.classList.add('hit');$('.cnt text',s).textContent=N[a];
+      $('.goods',s).append(svgEl(`<text x="${[-9,7,-2,10][N[a]-1]||0}" y="${[-44,-47,-52,-50][N[a]-1]||-48}" text-anchor="middle">${em}</text>`));
+      $(`.lists [data-a="${a}"] ul`,w).append(h(`<li>${word}</li>`));
+      i++;busy=false;show();};
+    if(fl.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+      const an=fl.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx*.5}px,${dy*.5-60}px) scale(.9)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.35)`,opacity:.4}],{duration:650,easing:'cubic-bezier(.45,0,.55,1)'});
+      an.onfinish=land;}else land();};
+  const svgEl=s=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=s;return g.firstChild;};
+  $$('.art',w).forEach(b=>b.onclick=()=>pick(b.dataset.a));
+  $$('.sk',w).forEach(s=>{s.onclick=()=>pick(s.dataset.a);s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(s.dataset.a);}};});
+  function finish(){card.textContent='✦ Alles eingepackt!';card.classList.add('fin');$('.arts',w).classList.add('off');fb.textContent='';
+    stage.classList.add('fin');sfx('star');setTimeout(()=>{const r=stage.getBoundingClientRect();burst(r.left+r.width*.7,r.top+r.height*.35,20);},1900);
+    const R=(a,t)=>`<span class="ar" style="background:${C[a]}">${a}</span> ${t}`;
+    const ch=h(`<div class="cheat"></div>`);
+    ch.append(fact('Dein Spickzettel<span class="glua" lang="uk"> (твоя шпаргалка)</span>',`<ul>
+      <li>${R('die','Wörter auf <b>-e</b> sind oft feminin: die Kerze, die Glocke.')}<span class="glua" lang="uk"> (слова на -e часто жіночого роду)</span></li>
+      <li>${R('das','Wörter mit <b>Ge-</b> sind oft neutral: das Geschenk.')}<span class="glua" lang="uk"> (слова з Ge- часто середнього роду)</span></li>
+      <li>${R('das','<b>-chen</b> ist immer neutral: das Plätzchen.')}<span class="glua" lang="uk"> (-chen – завжди das)</span></li>
+      <li>Bei langen Wörtern entscheidet das <b>letzte</b> Wort: der Baum → der Tannenbaum.<span class="glua" lang="uk"> (у складних словах рід визначає останнє слово)</span></li>
+      <li>Stern, Kranz, Lied? Solche Wörter lernt man am besten gleich mit Artikel.<span class="glua" lang="uk"> (такі слова краще одразу вчити з артиклем)</span></li></ul>`));
+    ch.append(quiz([
+      {q:'Neues Wort, gleiche Regel: <b>Laterne</b> 🏮',o:['der','die','das'],a:1,ex:'Auf -e → oft <b>die</b>: die Laterne.'},
+      {q:'<b>Gebäck</b> 🥨',o:['der','die','das'],a:2,ex:'Mit Ge- → oft <b>das</b>: das Gebäck.'},
+      {q:'<b>Häuschen</b> 🏠',o:['der','die','das'],a:2,ex:'-chen → immer <b>das</b>: das Häuschen.'},
+      {q:'<b>Weihnachtsmarkt</b> 🎪',o:['der','die','das'],a:0,ex:'Das letzte Wort entscheidet: <b>der</b> Markt → der Weihnachtsmarkt.'}],
+      ()=>done(),'Klappt die Regel auch bei neuen Wörtern?<span class="glua" lang="uk"> (Чи працює правило з новими словами?)</span>'));
+    setTimeout(()=>{$('.after',w).append(ch);requestAnimationFrame(()=>ch.classList.add('on'));setTimeout(()=>ch.scrollIntoView({behavior:'smooth',block:'nearest'}),300);},2600);}
   show();return w;}},
 
 {d:3,fmt:'Hörgeschichte',title:'Post von früher',ic:'ear',ua:'Дитина з минулого досі чекає на відповідь: чи було її старання не дарма? Натисни ▶ і слухай.',
