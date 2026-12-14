@@ -783,7 +783,8 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .fv-btn .fv-tw{position:absolute;font-style:normal;font-size:.75rem;color:#c99a3e;opacity:0;pointer-events:none;animation:fvTw 1.8s ease-in-out forwards}
 .fv-btn .fv-tw.a{left:7px;top:2px;animation-delay:.55s}
 .fv-btn .fv-tw.b{right:8px;bottom:2px;font-size:.65rem;animation-delay:.95s}
-.fv-btn.fv-spark{position:relative;overflow:hidden} @keyframes fvShine{to{left:130%}}
+.fv-btn.fv-spark{position:relative;overflow:hidden} button,a,summary,label,[role="button"]{-webkit-tap-highlight-color:transparent}.fv-btn:not(.on):active{transform:translateY(1px);filter:brightness(1.12)}.fv-btn.on{cursor:default}
+@keyframes fvShine{to{left:130%}}
 @keyframes fvTw{0%,100%{opacity:0;transform:scale(.4) rotate(-20deg)}50%{opacity:1;transform:scale(1.15) rotate(12deg)}}
 @media (prefers-reduced-motion:reduce){.fv-btn.fv-spark::after,.fv-btn .fv-tw{animation:none}}
 /* „heute“-Schild: lila, größer, bleibt auch nach dem Öffnen */
@@ -2212,7 +2213,7 @@ function openModal(d){
   sh.append(h(`<p class="ua">${D.ua}</p>`));
   const body=h('<div class="body"></div>');sh.append(body);
   const bar=h(`<div class="donebar${ST.done[d]?' show':''}"><span class="st">✦</span><span class="tw a" aria-hidden="true">✦</span><span class="tw b" aria-hidden="true">✦</span><span class="tw c" aria-hidden="true">✦</span><span>${ST.done[d]?'Gelöst! Dein Stern leuchtet schon.':''}</span></div>`);
-  const doneFn=()=>{if(ST.done[d]){(saveSnap(d,body),setTimeout(()=>saveSnap(d,body),1600));return;}/* solved again (e.g. after „Nochmal üben“): keep the newest solution */ST.done[d]=1;save();setTimeout(()=>saveSnap(d,body),1600);sfx('star');bar.querySelector(':scope > span:last-child').textContent='Wunderbar! Ein neuer Stern leuchtet an deinem Himmel.';bar.classList.add('show','fresh');
+  const doneFn=()=>{if(ST.done[d]){(saveSnap(d,body),setTimeout(()=>saveSnap(d,body),1600));sfx('star');bar.querySelector(':scope > span:last-child').textContent='Wieder geschafft! Dein Stern leuchtet weiter :)';bar.classList.add('show');toast('✦ Wieder geschafft!');return;}/* solved again (e.g. after „Nochmal üben“): keep the newest solution */ST.done[d]=1;save();setTimeout(()=>saveSnap(d,body),1600);sfx('star');bar.querySelector(':scope > span:last-child').textContent='Wunderbar! Ein neuer Stern leuchtet an deinem Himmel.';bar.classList.add('show','fresh');
     const r=bar.getBoundingClientRect();burst(r.left+30,r.top+20,22);litSky($('#sky svg'),d);refreshDoors();toast('✦ Ein neuer Stern leuchtet!');
     if(!ST.a2hs&&Object.keys(ST.done).length===1&&matchMedia('(max-width:760px)').matches&&!matchMedia('(display-mode: standalone)').matches){ST.a2hs=1;save();
       setTimeout(()=>toast(/iPhone|iPad|iPod/i.test(navigator.userAgent)?'📱 Додай календар на головний екран («Поділитися» → «На початковий екран») – і завтра відкриєш віконце одним дотиком ✦':'📱 Додай календар на головний екран (меню ⋮ → «Додати на головний екран») – і завтра відкриєш віконце одним дотиком ✦'),3200);}
