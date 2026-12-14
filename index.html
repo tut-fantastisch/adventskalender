@@ -401,7 +401,7 @@ h3.part{font-family:'Young Serif',serif;font-weight:400;font-size:1.2rem;margin:
 @keyframes snF{to{transform:translate(-14px,190px)}}
 .wfx svg.lchain{position:absolute;left:0;top:12%;overflow:visible}
 .wfx svg.lchain .lb{opacity:.18;animation:wfxBulb .35s ease forwards,lbGlow 1.2s ease-in-out infinite alternate}
-@keyframes lbGlow{from{filter:drop-shadow(0 0 3px #ffd56a)}to{filter:drop-shadow(0 0 12px #ffcc55) brightness(1.15)}}
+@keyframes lbGlow{from{filter:drop-shadow(0 0 3px var(--c,#ffd56a))}to{filter:drop-shadow(0 0 12px var(--c,#ffcc55)) brightness(1.15)}}
 @keyframes wfxBulb{to{opacity:1}}
 @keyframes wfxBlink{from{filter:brightness(1)}to{filter:brightness(1.6) drop-shadow(0 0 6px #ffd56a)}}
 /* Schneeballschlacht */
@@ -2416,9 +2416,9 @@ function wordFx(kind,chip){
       <path d="M0 152Q80 144 150 150T300 150V175H0z" fill="#f4f6fb"/>${snow}</svg></div>`;dur=4200;}
   else if(kind==='lights'){L.classList.add('dusk');
     /* Lichterkette: zwei Bögen über den Bildschirm, die Lämpchen gehen eins nach dem anderen an */
-    const W=innerWidth,n=Math.max(12,Math.round(W/34)),sw=(t)=>{const s=t<.5?t*2:(t-.5)*2;return 40+Math.sin(s*Math.PI)*46;};
+    const LC=['#ff6b5e','#ffc94d','#6fd17a','#6fb4ff','#ff8fc7'],W=innerWidth,n=Math.max(12,Math.round(W/34)),sw=(t)=>{const s=t<.5?t*2:(t-.5)*2;return 40+Math.sin(s*Math.PI)*46;};
     let d='M0 40';for(let i=1;i<=40;i++){const t=i/40;d+=` L${(t*W).toFixed(1)} ${sw(t).toFixed(1)}`;}
-    const bl=Array.from({length:n},(_,i)=>{const t=(i+.5)/n,x=t*W,y=sw(t);return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${((t<.5?t*2:(t-.5)*2)-.5)*-30})"><rect x="-3" y="0" width="6" height="6" fill="#3a3a3a"/><path class="lb" style="animation-delay:${(.25+i*.09).toFixed(2)}s,${(.25+i*.09).toFixed(2)}s" d="M0 5c-6 3-7 11-4 16 2 3 6 3 8 0 3-5 2-13-4-16z" fill="#ffe3a0"/></g>`;}).join('');
+    const bl=Array.from({length:n},(_,i)=>{const t=(i+.5)/n,x=t*W,y=sw(t);return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${((t<.5?t*2:(t-.5)*2)-.5)*-30})"><rect x="-3" y="0" width="6" height="6" fill="#3a3a3a"/><path class="lb" style="--c:${LC[i%LC.length]};animation-delay:${(.25+i*.09).toFixed(2)}s,${(.25+i*.09).toFixed(2)}s" d="M0 5c-6 3-7 11-4 16 2 3 6 3 8 0 3-5 2-13-4-16z" fill="${LC[i%LC.length]}"/></g>`;}).join('');
     L.innerHTML=`<svg class="lchain" viewBox="0 0 ${W} 120" width="${W}" height="120"><path d="${d}" fill="none" stroke="#2b2b2b" stroke-width="2"/>${bl}</svg>`;dur=4000;}
   else if(kind==='snowball'){L.classList.add('snowy');
     /* Schneeballschlacht: Bälle fliegen von beiden Seiten, zerplatzen, der letzte landet auf dem Bildschirm */
@@ -2474,7 +2474,7 @@ function resetProgress(btn,label,ask){
   delete btn.dataset.sure;btn.textContent=label;btn.classList.remove('warn');
   ST.opened={};ST.done={};ST.wish='';save();clearSnaps();clearAudioStore();$$('.door').forEach(b=>b.classList.remove('open'));refreshDoors();$('.sky')&&$('.sky').classList.remove('full');toast('↺ Alles zurückgesetzt – der Himmel ist wieder dunkel.');
 }
-$('#footReset').onclick=e=>resetProgress(e.currentTarget,'↺ Скинути прогрес','Точно все скинути? Натисни ще раз');
+$('#footReset').onclick=e=>resetProgress(e.currentTarget,'↺ Хочу noch einmal!','Точно все скинути? Натисни ще раз');
 $('#tbReset').onclick=e=>resetProgress(e.currentTarget,'↺ Fortschritt zurücksetzen');
 (function(){const sel=$('#tbDay');
   sel.append(h('<option value="vorschau">alle Türchen offen</option>'),h('<option value="tag-0">20. November (vor dem Start)</option>'));
