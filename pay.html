@@ -24,8 +24,14 @@ body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-
 h1{font-weight:400;font-size:1.5rem;color:#6e1f1b;margin:18px 0 10px}
 p{margin:0;font-size:1.05rem;line-height:1.5;color:#6e5a40}
 .late{display:none;margin-top:18px;font-size:1rem}
+.bar{position:relative;height:6px;margin:22px auto 0;width:78%;border-radius:3px;background:rgba(110,90,64,.18);overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:linear-gradient(90deg,#c99a3e,#e8c56f);animation:fill 20s cubic-bezier(.15,.7,.3,1) forwards}
+.bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,250,230,.8) 50%,transparent 80%);animation:glint 1.6s linear infinite}
+@keyframes fill{to{width:92%}}
+@keyframes glint{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.step{min-height:1.5em;margin-top:12px;font-size:1rem;color:#7a5a3a;transition:opacity .4s}
 .late a{color:#9c2f2a}
-@media (prefers-reduced-motion:reduce){.s{animation:none}}
+@media (prefers-reduced-motion:reduce){.s,.bar i::after{animation:none}.bar i{animation:none;width:60%}}
 </style>
 </head>
 <body>
@@ -33,11 +39,15 @@ p{margin:0;font-size:1.05rem;line-height:1.5;color:#6e5a40}
     <span class="s" aria-hidden="true">✦</span>
     <h1>Готуємо сторінку оплати …</h1>
     <p>За мить відкриється захищена сторінка WayForPay.</p>
+    <div class="bar" aria-hidden="true"><i></i></div>
+    <p class="step" id="step" aria-live="polite">Створюємо твоє замовлення …</p>
     <p class="late" id="late">Щось затримується. Закрий цю вкладку й спробуй ще раз у <a href="./">календарі</a>.</p>
   </main>
 <script>
 /* Falls nach 25 s noch keine Weiterleitung kam (z. B. Seite direkt geöffnet) → Hinweis zeigen */
-setTimeout(function(){var l=document.getElementById('late');if(l)l.style.display='block';},25000);
+var st=document.getElementById('step'),msgs=[[3500,'З’єднуємося з WayForPay 🔒'],[8000,'Ще кілька секунд … майже готово ✦'],[15000,'Іноді це триває трохи довше – дякую за терпіння 🫶']];
+msgs.forEach(function(m){setTimeout(function(){if(!st)return;st.style.opacity=0;setTimeout(function(){st.textContent=m[1];st.style.opacity=1;},400);},m[0]);});
+setTimeout(function(){var l=document.getElementById('late');if(l)l.style.display='block';},60000);
 </script>
 </body>
 </html>
