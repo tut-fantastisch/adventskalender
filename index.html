@@ -1131,7 +1131,7 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 </main>
 
 <footer>
-  <p>© 2026 interactive tools by Ella · <a href="https://www.threads.com/@tut_fantastisch" rel="noopener">@tut_fantastisch</a></p>
+  <p>© 2026 Deutsch tut fantastisch · interactive tools by Ella · <a href="https://www.threads.com/@tut_fantastisch" rel="noopener">@tut_fantastisch</a></p>
   <p lang="uk"><a href="rechtliches.html#oferta">Оферта</a> · <a href="rechtliches.html#datenschutz">Конфіденційність</a></p>
   <p><button class="reset-btn" id="footReset">↺ Скинути прогрес</button></p>
 </footer>
@@ -1862,7 +1862,7 @@ function loadPaid(d,body,doneFn){
     body.innerHTML='';
     if(res.ok)body.append(note('Це віконце ще готується. Зазирни трохи пізніше! ✦'));
     else if(res.error==='device')body.append(paywall(d,'Твій код зараз активний на 3 інших пристроях, тому тут доступ завершився. Введи код ще раз, щоб знову відкрити календар на цьому пристрої.',true));
-    else if(res.error==='invalid_code'){ST.code='';save();clearDoorCache();body.append(paywall(d,'Цей код більше не дійсний. Якщо це помилка – напиши мені.'));}
+    else if(res.error==='invalid_code'){ST.code='';save();clearDoorCache();body.append(paywall(d,'Цей код більше не дійсний. Якщо це помилка – напиши нам.'));}
     else if(res.error==='not_yet')body.append(note(TESTMODE()?'🧪 Testmodus: Das Datum ist nur auf diesem Gerät simuliert – der Server kennt das echte Datum. Für den Test bitte bei deinem Code in der Tabelle (Spalte note) „preview“ eintragen.':'Це віконце відкриється опівночі за київським часом. 🌙'));
     else if(res.error==='season_over')body.append(note('Сезон 2026/27 завершився. Дякую, що була/був з нами! ✦'));
     else body.append(retryNote(d,body,doneFn));
@@ -1992,7 +1992,7 @@ function paywall(d,msg,reEnter,giftOnly){ST.pwN=(ST.pwN||0)+1;if(d)ST.pwD=(ST.pw
         const card=h(`<div class="pw-have" lang="uk" role="status"><span class="tw a" aria-hidden="true">✦</span><span class="tw b" aria-hidden="true">✦</span>
           <p class="t">✦ Ти вже маєш доступ!</p>
           ${r.mailLater?`<p>З цим e-mail календар уже оплачено – платити вдруге не треба. Лист із твоїм кодом прийде на <b>${esc2(em)}</b> трохи пізніше (протягом доби).</p>
-          <p class="s">Потрібно терміново? Напиши мені в <a href="https://www.threads.com/@tut_fantastisch" target="_blank" rel="noopener">Threads @tut_fantastisch</a> – допоможу.</p>`
+          <p class="s">Потрібно терміново? Напиши нам у <a href="https://www.threads.com/@tut_fantastisch" target="_blank" rel="noopener">Threads @tut_fantastisch</a> – допоможемо.</p>`
           :`<p>З цим e-mail календар уже оплачено – платити вдруге не треба. Ми щойно ще раз надіслали твій код на <b>${esc2(em)}</b>.</p>
           <p class="s">Натисни <b>«✦ Відкрити календар»</b> у листі – або введи код у полі вгорі. Лист не прийшов? Зазирни в «Спам».</p>`}
           <button type="button" class="other">Ввести інший e-mail</button></div>`);
@@ -2011,7 +2011,7 @@ function paywall(d,msg,reEnter,giftOnly){ST.pwN=(ST.pwN||0)+1;if(d)ST.pwD=(ST.pw
     actB.disabled=true;m.className='pw-msg';m.textContent='Перевіряємо …';
     try{const r=await api('activate',{code,deviceId:deviceId()});
       if(r.ok){clearDoorCache();ST.code=r.code||code;save();m.className='pw-msg good';m.textContent='✦ Код активовано!';sfx('star');toast('✦ Повна версія відкрита!');setTimeout(()=>{refreshFullBtn();if(d)openModal(d);else closeModal();},700);return;}
-      m.textContent=r.error==='invalid_code'?'Такого коду немає. Перевір, будь ласка, ще раз.':r.error==='code_limit'?'Цей код сьогодні вже активували на багатьох пристроях. Спробуй завтра або напиши мені 💌':r.error==='too_many'?'Забагато спроб. Спробуй через годину.':r.error==='season_over'?'Сезон уже завершився.':'Не вдалося перевірити код. Спробуй ще раз.';
+      m.textContent=r.error==='invalid_code'?'Такого коду немає. Перевір, будь ласка, ще раз.':r.error==='code_limit'?'Цей код сьогодні вже активували на багатьох пристроях. Спробуй завтра або напиши нам 💌':r.error==='too_many'?'Забагато спроб. Спробуй через годину.':r.error==='season_over'?'Сезон уже завершився.':'Не вдалося перевірити код. Спробуй ще раз.';
     }catch(e){m.textContent='Немає з’єднання із сервером. Спробуй ще раз.';}
     actB.disabled=false;};
   actB.onclick=activate;inp.onkeydown=e=>{if(e.key==='Enter')activate();};
@@ -2407,7 +2407,7 @@ window.addEventListener('hashchange',()=>{syncMode();refreshDoors();});
     busy=false;}
   function show(){if(!pend)return;if($('#modal').classList.contains('show')||$('.hello-bg')){setTimeout(show,3000);return;}
     const p=pend;pend=null;const L=(ua,de)=>ST.ua?ua:de;const can=p.door&&unlocked(p.door);
-    const bg=h(`<div class="hello-bg" role="dialog" aria-modal="true" aria-label="Post für dich"><div class="hello-card"><svg class="hello-k" viewBox="62 8 76 164" aria-hidden="true">${kruemel(100,0,1)}</svg><p class="hello-from">✉ Post für dich</p><p class="hello-txt"></p><div class="hello-re"><button type="button" class="hello-open">${L('✍ Відповісти Еллі','✍ Ella antworten')}</button><div class="hello-reb" hidden><textarea maxlength="1000" lang="${L('uk','de')}" rows="2" placeholder="${L('Твоя відповідь …','Deine Antwort …')}" aria-label="${L('Відповідь Еллі','Antwort an Ella')}"></textarea><button type="button" class="btn ghost hello-send" disabled>${L('Надіслати ✦','Senden ✦')}</button></div><p class="hello-sent" lang="${L('uk','de')}" hidden>${L('✓ Надіслано 📤 Елла отримає твою відповідь ✦','✓ Gesendet 📤 Ella bekommt deine Antwort ✦')}</p></div><div class="hello-row">${can?`<button type="button" class="btn hello-go">✦ Zum Türchen ${p.door}</button>`:''}<button type="button" class="btn ghost hello-ok">Danke ✦</button></div></div></div>`);
+    const bg=h(`<div class="hello-bg" role="dialog" aria-modal="true" aria-label="Post für dich"><div class="hello-card"><svg class="hello-k" viewBox="62 8 76 164" aria-hidden="true">${kruemel(100,0,1)}</svg><p class="hello-from">✉ Post für dich</p><p class="hello-txt"></p><div class="hello-re"><button type="button" class="hello-open">${L('✍ Відповісти','✍ Antworten')}</button><div class="hello-reb" hidden><textarea maxlength="1000" lang="${L('uk','de')}" rows="2" placeholder="${L('Твоя відповідь …','Deine Antwort …')}" aria-label="${L('Твоя відповідь','Deine Antwort')}"></textarea><button type="button" class="btn ghost hello-send" disabled>${L('Надіслати ✦','Senden ✦')}</button></div><p class="hello-sent" lang="${L('uk','de')}" hidden>${L('✓ Надіслано 📤 Дякуємо за відповідь ✦','✓ Gesendet 📤 Danke für deine Antwort ✦')}</p></div><div class="hello-row">${can?`<button type="button" class="btn hello-go">✦ Zum Türchen ${p.door}</button>`:''}<button type="button" class="btn ghost hello-ok">Danke ✦</button></div></div></div>`);
     $('.hello-txt',bg).textContent=p.msg;document.body.append(bg);sfx('star');
     const ta=$('.hello-re textarea',bg),snd=$('.hello-send',bg);let sentOk=false;
     const send=async()=>{const t=ta.value.trim();if(t.length<2||sentOk)return;snd.disabled=true;snd.textContent=L('📫 Надсилаю …','📫 Wird gesendet …');
@@ -2425,7 +2425,7 @@ window.addEventListener('hashchange',()=>{syncMode();refreshDoors();});
   window.addEventListener('focus',ask);})();
 /* Rückmeldung am Ende von Türchen 24 (Türchen 24 ruft feedbackBox() auf, wenn es sie gibt) */
 window.feedbackBox=function(){const U=!!ST.ua,L=(ua,de)=>U?ua:de;
-  const w=h(`<div class="fb24 fb24-min" lang="${L('uk','de')}"><button type="button" class="hello-open fb24-open">${L('💌 Захочеш – напиши Еллі пару слів','💌 Wenn du magst – schreib Ella ein paar Worte')}</button><div class="fb24-in" hidden><p>${L('Що сподобалося, а що варто змінити? Мені важливе кожне слово 🫶 Можна й німецькою 😉','Was hat dir gefallen, was kann ich besser machen? Jedes Wort ist mir wichtig 🫶 Du kannst auch auf Ukrainisch schreiben.')}</p><div class="fb24-form"><textarea maxlength="1000" rows="4" placeholder="${L('Твоє повідомлення …','Deine Nachricht …')}" aria-label="${L('Повідомлення для Елли','Nachricht an Ella')}"></textarea><label class="fb24-ok"><input type="checkbox"> ${L('Можна показати мій відгук іншим (без імені)','Du darfst mein Feedback anderen zeigen (ohne Namen)')}</label><div class="row" style="justify-content:center"><button type="button" class="btn fb24-send" disabled>${L('Надіслати ✦','Senden ✦')}</button></div><p class="fb"></p></div></div><p class="fb24-done" hidden>${L('✓ Дякую! Твій відгук уже в Елли ✦','✓ Danke! Dein Feedback ist schon bei Ella ✦')}</p></div>`);
+  const w=h(`<div class="fb24 fb24-min" lang="${L('uk','de')}"><button type="button" class="hello-open fb24-open">${L('💌 Захочеш – напиши нам пару слів','💌 Wenn du magst – schreib uns ein paar Worte')}</button><div class="fb24-in" hidden><p>${L('Що сподобалося, а що варто змінити? Нам важливе кожне слово 🫶 Можна й німецькою 😉','Was hat dir gefallen, was können wir besser machen? Jedes Wort ist uns wichtig 🫶 Du kannst auch auf Ukrainisch schreiben.')}</p><div class="fb24-form"><textarea maxlength="1000" rows="4" placeholder="${L('Твоє повідомлення …','Deine Nachricht …')}" aria-label="${L('Твоє повідомлення','Deine Nachricht')}"></textarea><label class="fb24-ok"><input type="checkbox"> ${L('Можна показати мій відгук іншим (без імені)','Du darfst mein Feedback anderen zeigen (ohne Namen)')}</label><div class="row" style="justify-content:center"><button type="button" class="btn fb24-send" disabled>${L('Надіслати ✦','Senden ✦')}</button></div><p class="fb"></p></div></div><p class="fb24-done" hidden>${L('✓ Дякуємо! Твій відгук уже в нас ✦','✓ Danke! Dein Feedback ist bei uns angekommen ✦')}</p></div>`);
   if(ST.fb24){$('.fb24-open',w).remove();$('.fb24-done',w).hidden=false;return w;}
   const ta=$('textarea',w),btn=$('.fb24-send',w),fb=$('.fb',w);
   $('.fb24-open',w).onclick=e=>{w.classList.remove('fb24-min');$('.fb24-in',w).hidden=false;e.currentTarget.remove();ta.focus({preventScroll:true});w.scrollIntoView({behavior:'smooth',block:'nearest'});};
@@ -2499,7 +2499,7 @@ if(location.hash==='#zugang'&&!winter())setTimeout(openAccess,400);
   toast('Активуємо твій код …');
   api('activate',{code,deviceId:deviceId()}).then(r=>{
     if(r.ok){clearDoorCache();ST.code=r.code||code;save();refreshDoors();sfx('star');toast('✦ Повна версія відкрита на цьому пристрої!');burst(innerWidth/2,innerHeight/3,26);}
-    else toast(r.error==='invalid_code'?'Код не знайдено. Перевір лист або напиши мені.':'Не вдалося активувати код. Спробуй ще раз або введи його вручну.');
+    else toast(r.error==='invalid_code'?'Код не знайдено. Перевір лист або напиши нам.':'Не вдалося активувати код. Спробуй ще раз або введи його вручну.');
   }).catch(()=>toast('Немає з’єднання із сервером. Спробуй ще раз.'));})();
 if(!ST.uaHint&&ST.ua&&location.hash!=='#zugang'){setTimeout(()=>{toast('UA-підказки можна вимкнути кнопкою «UA» вгорі ↗');ST.uaHint=1;save();},1800);}
 try{if(window.speechSynthesis)speechSynthesis.getVoices();}catch(e){}
