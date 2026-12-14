@@ -2406,13 +2406,13 @@ window.addEventListener('hashchange',()=>{syncMode();refreshDoors();});
       if(r&&r.ok&&r.msg){const k=sig(r.msg+'|'+(r.door||0));if(ST.helloSeen!==k){pend={msg:r.msg,door:r.door||0,k};show();}}}catch(e){}
     busy=false;}
   function show(){if(!pend)return;if($('#modal').classList.contains('show')||$('.hello-bg')){setTimeout(show,3000);return;}
-    const p=pend;pend=null;const can=p.door&&unlocked(p.door);
-    const bg=h(`<div class="hello-bg" role="dialog" aria-modal="true" aria-label="Post für dich"><div class="hello-card"><svg class="hello-k" viewBox="62 8 76 164" aria-hidden="true">${kruemel(100,0,1)}</svg><p class="hello-from">✉ Post für dich</p><p class="hello-txt"></p><div class="hello-re"><button type="button" class="hello-open">✍ Відповісти Еллі</button><div class="hello-reb" hidden><textarea maxlength="1000" lang="uk" rows="2" placeholder="Твоя відповідь …" aria-label="Відповідь Еллі"></textarea><button type="button" class="btn ghost hello-send" disabled>Надіслати ✦</button></div><p class="hello-sent" lang="uk" hidden>✓ Надіслано – Елла отримає твою відповідь ✦</p></div><div class="hello-row">${can?`<button type="button" class="btn hello-go">✦ Zum Türchen ${p.door}</button>`:''}<button type="button" class="btn ghost hello-ok">Danke ✦</button></div></div></div>`);
+    const p=pend;pend=null;const L=(ua,de)=>ST.ua?ua:de;const can=p.door&&unlocked(p.door);
+    const bg=h(`<div class="hello-bg" role="dialog" aria-modal="true" aria-label="Post für dich"><div class="hello-card"><svg class="hello-k" viewBox="62 8 76 164" aria-hidden="true">${kruemel(100,0,1)}</svg><p class="hello-from">✉ Post für dich</p><p class="hello-txt"></p><div class="hello-re"><button type="button" class="hello-open">${L('✍ Відповісти Еллі','✍ Ella antworten')}</button><div class="hello-reb" hidden><textarea maxlength="1000" lang="${L('uk','de')}" rows="2" placeholder="${L('Твоя відповідь …','Deine Antwort …')}" aria-label="${L('Відповідь Еллі','Antwort an Ella')}"></textarea><button type="button" class="btn ghost hello-send" disabled>${L('Надіслати ✦','Senden ✦')}</button></div><p class="hello-sent" lang="${L('uk','de')}" hidden>${L('✓ Надіслано 📤 Елла отримає твою відповідь ✦','✓ Gesendet 📤 Ella bekommt deine Antwort ✦')}</p></div><div class="hello-row">${can?`<button type="button" class="btn hello-go">✦ Zum Türchen ${p.door}</button>`:''}<button type="button" class="btn ghost hello-ok">Danke ✦</button></div></div></div>`);
     $('.hello-txt',bg).textContent=p.msg;document.body.append(bg);sfx('star');
     const ta=$('.hello-re textarea',bg),snd=$('.hello-send',bg);let sentOk=false;
-    const send=async()=>{const t=ta.value.trim();if(t.length<2||sentOk)return;snd.disabled=true;snd.textContent='Надсилаю …';
+    const send=async()=>{const t=ta.value.trim();if(t.length<2||sentOk)return;snd.disabled=true;snd.textContent=L('📫 Надсилаю …','📫 Wird gesendet …');
       try{const r=await api('reply',{code:ST.code,deviceId:deviceId(),text:t,where:'msg'});if(!r||!r.ok)throw 0;sentOk=true;ta.remove();snd.remove();$('.hello-sent',bg).hidden=false;sfx('right');}
-      catch(e){snd.disabled=false;snd.textContent='Надіслати ще раз ✦';}};
+      catch(e){snd.disabled=false;snd.textContent=L('Надіслати ще раз ✦','Noch einmal senden ✦');}};
     ta.oninput=()=>{snd.disabled=ta.value.trim().length<2;};snd.onclick=send;const op=$('.hello-open',bg);op.onclick=()=>{$('.hello-reb',bg).hidden=false;op.remove();ta.focus();};
     const close=go=>{if(bg.classList.contains('out'))return;if(!sentOk&&ta.isConnected&&ta.value.trim().length>=2)send();ST.helloSeen=p.k;save();bg.classList.add('out');setTimeout(()=>bg.remove(),300);
       api('hello_ack',{code:ST.code,deviceId:deviceId()}).catch(()=>{});if(go)setTimeout(()=>goDoor(p.door),250);};
@@ -2424,15 +2424,16 @@ window.addEventListener('hashchange',()=>{syncMode();refreshDoors();});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)ask();});
   window.addEventListener('focus',ask);})();
 /* Rückmeldung am Ende von Türchen 24 (Türchen 24 ruft feedbackBox() auf, wenn es sie gibt) */
-window.feedbackBox=function(){
-  const w=h(`<div class="fb24" lang="uk"><h3 class="part">Напиши Еллі пару слів 💌</h3><p>Як тобі був цей адвент? Що сподобалося, а що варто змінити? Мені дуже важливо кожне слово 🫶</p><div class="fb24-form"><textarea maxlength="1000" rows="4" placeholder="Твоє повідомлення …" aria-label="Повідомлення для Елли"></textarea><label class="fb24-ok"><input type="checkbox"> Можна показати мій відгук іншим (без імені)</label><div class="row" style="justify-content:center"><button type="button" class="btn fb24-send" disabled>Надіслати ✦</button></div><p class="fb"></p></div><p class="fb24-done" hidden>✓ Дякую! Твій відгук уже в Елли ✦</p></div>`);
-  if(ST.fb24){$('.fb24-form',w).remove();$('.fb24-done',w).hidden=false;return w;}
+window.feedbackBox=function(){const U=!!ST.ua,L=(ua,de)=>U?ua:de;
+  const w=h(`<div class="fb24 fb24-min" lang="${L('uk','de')}"><button type="button" class="hello-open fb24-open">${L('💌 Захочеш – напиши Еллі пару слів','💌 Wenn du magst – schreib Ella ein paar Worte')}</button><div class="fb24-in" hidden><p>${L('Що сподобалося, а що варто змінити? Мені важливе кожне слово 🫶 Можна й німецькою 😉','Was hat dir gefallen, was kann ich besser machen? Jedes Wort ist mir wichtig 🫶 Du kannst auch auf Ukrainisch schreiben.')}</p><div class="fb24-form"><textarea maxlength="1000" rows="4" placeholder="${L('Твоє повідомлення …','Deine Nachricht …')}" aria-label="${L('Повідомлення для Елли','Nachricht an Ella')}"></textarea><label class="fb24-ok"><input type="checkbox"> ${L('Можна показати мій відгук іншим (без імені)','Du darfst mein Feedback anderen zeigen (ohne Namen)')}</label><div class="row" style="justify-content:center"><button type="button" class="btn fb24-send" disabled>${L('Надіслати ✦','Senden ✦')}</button></div><p class="fb"></p></div></div><p class="fb24-done" hidden>${L('✓ Дякую! Твій відгук уже в Елли ✦','✓ Danke! Dein Feedback ist schon bei Ella ✦')}</p></div>`);
+  if(ST.fb24){$('.fb24-open',w).remove();$('.fb24-done',w).hidden=false;return w;}
   const ta=$('textarea',w),btn=$('.fb24-send',w),fb=$('.fb',w);
+  $('.fb24-open',w).onclick=e=>{w.classList.remove('fb24-min');$('.fb24-in',w).hidden=false;e.currentTarget.remove();ta.focus({preventScroll:true});w.scrollIntoView({behavior:'smooth',block:'nearest'});};
   ta.oninput=()=>{btn.disabled=ta.value.trim().length<2;};
-  btn.onclick=async()=>{btn.disabled=true;btn.textContent='Надсилаю …';fb.textContent='';
+  btn.onclick=async()=>{btn.disabled=true;btn.textContent=L('📫 Надсилаю …','📫 Wird gesendet …');fb.textContent='';
     try{const r=await api('reply',{code:ST.code,deviceId:deviceId(),text:ta.value.trim(),where:'d24',publish:$('.fb24-ok input',w).checked});if(!r||!r.ok)throw 0;
-      ST.fb24=1;save();$('.fb24-form',w).remove();$('.fb24-done',w).hidden=false;sfx('star');const rc=w.getBoundingClientRect();burst(rc.left+rc.width/2,rc.top+40,20);}
-    catch(e){btn.disabled=false;btn.textContent='Надіслати ще раз ✦';fb.className='fb';fb.textContent='Не вдалося надіслати – перевір інтернет і спробуй ще раз.';}};
+      ST.fb24=1;save();$('.fb24-in',w).remove();$('.fb24-done',w).hidden=false;sfx('star');const rc=w.getBoundingClientRect();burst(rc.left+rc.width/2,rc.top+40,20);}
+    catch(e){btn.disabled=false;btn.textContent=L('Надіслати ще раз ✦','Noch einmal senden ✦');fb.className='fb';fb.textContent=L('Не вдалося надіслати – перевір інтернет і спробуй ще раз.','Das hat nicht geklappt – prüf dein Internet und versuch es noch einmal.');}};
   return w;};
 
 /* ============ Snow ============ */
