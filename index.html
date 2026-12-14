@@ -802,12 +802,15 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .howto .ic{flex:0 0 1.8em;font-size:1.3rem;line-height:1.3;text-align:center}
 .howto b{color:var(--red2)}
 @media (max-width:430px){.hero .kx{display:none}.hero .sub{font-size:.95rem;margin-top:12px}
-.hero .sub{text-wrap:balance}
-.slogan{margin:10px auto 2px;font-family:'IM Fell Double Pica',serif;font-style:italic;font-size:1.12rem;line-height:1.35;color:#7f241e;text-align:center;text-wrap:balance}.arch{width:min(300px,78%)}
+.arch{width:min(300px,78%)}
  .hero .divider{display:none}.status{font-size:1.05rem;margin-top:8px}.fullv{gap:4px 10px;margin-top:6px}
 .gift-btn[hidden],body.winter .gift-btn{display:none}
 .howto-btn:hover,.howto-btn:focus-visible{text-decoration-style:solid;color:#7a2a22}.howto-btn{font-size:.95rem}.fv-btn{font-size:.9rem!important}
- .board{margin-top:16px}}
+  .board{margin-top:16px}}
+.hero .sub{text-wrap:balance}
+.status .tn{font:inherit;font-family:'IM Fell Double Pica',serif;font-style:normal;font-size:1.5em;line-height:1;vertical-align:-.06em;color:#9c2f2a;text-shadow:1.5px 1.5px 0 #e8c56f;background:none;border:0;border-bottom:2px dotted #c99a3e;padding:0 .06em;margin:0 .04em;cursor:pointer}
+.status .tn:hover,.status .tn:focus-visible{border-bottom-style:solid;color:#7f241e}
+.slogan{margin:10px auto 2px;font-family:'IM Fell Double Pica',serif;font-style:italic;font-size:1.12rem;line-height:1.35;color:#7f241e;text-align:center;text-wrap:balance}
 .fin-close{text-align:center;margin:26px 0 6px;padding-top:18px;border-top:1px dashed rgba(59,42,26,.3)}
 .fin-close .hand{font-size:1.3rem;color:var(--red2);margin:0 0 8px}
 .seek{display:flex;align-items:center;gap:8px;margin:2px 0 6px}
@@ -1914,9 +1917,10 @@ function refreshDoors(){
   if(PREVIEW())line=`Vorschau: Alle Türchen sind offen.`;
   else if(winter())line=null;
   else if(!unlocked(1)){const k=nightsUntil(1);line=k>40?'❄ Der Kalender hält Winterschlaf. Am 1. Dezember öffnet sich das erste Türchen wieder.':`${schlafen(k)} Am 1. Dezember öffnet sich das erste Türchen.`;}
-  else if(nw.getMonth()===11&&nw.getDate()<=24)line=`Heute freut sich Türchen ${nw.getDate()} auf dich.`;
+  else if(nw.getMonth()===11&&nw.getDate()<=24)line=`Heute freut sich Türchen <button type="button" class="tn" data-d="${nw.getDate()}" aria-label="Türchen ${nw.getDate()} öffnen">${nw.getDate()}</button> auf dich.`;
   else line='Alle Türchen sind offen – bis zum 13. Januar. Frohe Weihnachten!';
   st.innerHTML=line!==null?(n?`${line}<br><b>${n}</b> von 24 Sternen leuchten.`:line):FAREWELL(n);
+  const tn=$('.tn',st);if(tn)tn.onclick=()=>{const d=+tn.dataset.d,db=$(`.door[data-d="${d}"]`);if(db)clickDoor(d,db);};
   document.body.classList.toggle('winter',winter());if(winter())clearAudioStore();
   litSky($('#sky svg'));litVillage();document.body.classList.toggle('allDone',n>=24);document.body.classList.toggle('xmasOn',!!ST.done[24]);
   {const left=24-n,W=winter()&&left>0;$('.xmas .xm-de').textContent=W?'Dein Weihnachtsstern leuchtet weiter. Bis zum nächsten Advent! ✦':left<=0?'Alle 24 Türchen geschafft – dein Himmel leuchtet. ✦':`Dein Weihnachtsstern leuchtet! ${left===1?'Ein Türchen wartet':'Noch '+left+' Türchen warten'} bis zum 13. Januar auf dich. ✦`;
