@@ -783,7 +783,16 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .fv-btn .fv-tw{position:absolute;font-style:normal;font-size:.75rem;color:#c99a3e;opacity:0;pointer-events:none;animation:fvTw 1.8s ease-in-out forwards}
 .fv-btn .fv-tw.a{left:7px;top:2px;animation-delay:.55s}
 .fv-btn .fv-tw.b{right:8px;bottom:2px;font-size:.65rem;animation-delay:.95s}
-.fv-btn.fv-spark{position:relative;overflow:hidden} @keyframes fvShine{to{left:130%}}
+.fv-btn.fv-spark{position:relative;overflow:hidden} window.addEventListener('hashchange',()=>{syncMode();refreshDoors();});
+/* „Повна версія“-Knopf funkelt wieder, wenn man zurück nach oben scrollt oder die App wieder öffnet (höchstens alle 8 s) */
+(function(){const B=()=>$('#fvBtn');let last=ST.code?Date.now():0,seen=false;
+  const spark=()=>{const el=B();if(!el||Date.now()-last<8000)return;last=Date.now();
+    el.classList.remove('fv-spark');void el.offsetWidth;
+    el.innerHTML=(ST.code?'✦ Повна версія активна':'✦ Повна версія')+'<i class="fv-tw a" aria-hidden="true">✦</i><i class="fv-tw b" aria-hidden="true">✦</i>';el.classList.add('fv-spark');};
+  const inView=()=>{const el=B();if(!el)return false;const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;};
+  if('IntersectionObserver' in window&&B())new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen)spark();seen=e.isIntersecting;}),{threshold:.6}).observe(B());
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&inView())spark();});
+  window.addEventListener('pageshow',e=>{if(e.persisted&&inView())spark();});})();to{left:130%}}
 @keyframes fvTw{0%,100%{opacity:0;transform:scale(.4) rotate(-20deg)}50%{opacity:1;transform:scale(1.15) rotate(12deg)}}
 @media (prefers-reduced-motion:reduce){.fv-btn.fv-spark::after,.fv-btn .fv-tw{animation:none}}
 /* „heute“-Schild: lila, größer, bleibt auch nach dem Öffnen */
