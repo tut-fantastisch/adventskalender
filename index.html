@@ -801,7 +801,9 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .howto li:last-child{border-bottom:0}
 .howto .ic{flex:0 0 1.8em;font-size:1.3rem;line-height:1.3;text-align:center}
 .howto b{color:var(--red2)}
-@media (max-width:430px){.hero .kx{display:none}.hero .sub{font-size:.95rem;margin-top:12px}.arch{width:min(300px,78%)}
+@media (max-width:430px){.hero .kx{display:none}.hero .sub{font-size:.95rem;margin-top:12px}
+.hero .sub{text-wrap:balance}
+.slogan{margin:10px auto 2px;font-family:'IM Fell Double Pica',serif;font-style:italic;font-size:1.12rem;line-height:1.35;color:#7f241e;text-align:center;text-wrap:balance}.arch{width:min(300px,78%)}
  .hero .divider{display:none}.status{font-size:1.05rem;margin-top:8px}.fullv{gap:4px 10px;margin-top:6px}
 .gift-btn[hidden],body.winter .gift-btn{display:none}
 .howto-btn:hover,.howto-btn:focus-visible{text-decoration-style:solid;color:#7a2a22}.howto-btn{font-size:.95rem}.fv-btn{font-size:.9rem!important}
@@ -1102,7 +1104,8 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 <path d="M4.4 -8.6q-1.6 1.2-1 3.4q1.2-.6 1.6-2.4z" fill="#3b2a1a" stroke="#3b2a1a" stroke-width=".7" stroke-linejoin="round"/><circle cx="5.9" cy="-7.4" r=".4" fill="#3b2a1a"/>
 <path d="M3.2 -5.4q1.2 1 2.4.2" stroke="#c0262d" stroke-width=".9" fill="none"/></g></g></g><rect width="300" height="285" fill="url(#ht)"/></svg></div>
     <div class="ribbon"><h1>Hinter dem <em>Türchen</em></h1></div>
-    <p class="sub">Трохи дитячої радості для дорослих. Ауф Дойч :) – 2 bis 7 Minuten täglich bis Heiligabend.</p>
+    <p class="slogan" lang="uk">✦ Трохи дитячої радості для дорослих. Ауф Дойч :)</p>
+    <p class="sub">2&nbsp;bis&nbsp;7&nbsp;Minuten täglich bis Heiligabend.</p>
     <p class="divider" aria-hidden="true">✦ ❦ ✦</p>
     <p class="status" id="status"></p>
     <p class="fullv" id="fullv"><button type="button" class="howto-btn" id="howBtn" lang="uk">ⓘ Як це працює?</button><button type="button" class="fv-btn" id="fvBtn"></button><button type="button" class="howto-btn gift-btn" id="giftBtn" lang="uk" hidden>🎁 Подарувати</button></p>
@@ -1911,9 +1914,9 @@ function refreshDoors(){
   if(PREVIEW())line=`Vorschau: Alle Türchen sind offen.`;
   else if(winter())line=null;
   else if(!unlocked(1)){const k=nightsUntil(1);line=k>40?'❄ Der Kalender hält Winterschlaf. Am 1. Dezember öffnet sich das erste Türchen wieder.':`${schlafen(k)} Am 1. Dezember öffnet sich das erste Türchen.`;}
-  else if(nw.getMonth()===11&&nw.getDate()<=24)line=`Heute ist der ${nw.getDate()}. Dezember – Türchen ${nw.getDate()} freut sich auf dich ☺️`;
+  else if(nw.getMonth()===11&&nw.getDate()<=24)line=`Heute freut sich Türchen ${nw.getDate()} auf dich.`;
   else line='Alle Türchen sind offen – bis zum 13. Januar. Frohe Weihnachten!';
-  st.innerHTML=line!==null?`${line}<br><b>${n}</b> von 24 Sternen leuchten.`:FAREWELL(n);
+  st.innerHTML=line!==null?(n?`${line}<br><b>${n}</b> von 24 Sternen leuchten.`:line):FAREWELL(n);
   document.body.classList.toggle('winter',winter());if(winter())clearAudioStore();
   litSky($('#sky svg'));litVillage();document.body.classList.toggle('allDone',n>=24);document.body.classList.toggle('xmasOn',!!ST.done[24]);
   {const left=24-n,W=winter()&&left>0;$('.xmas .xm-de').textContent=W?'Dein Weihnachtsstern leuchtet weiter. Bis zum nächsten Advent! ✦':left<=0?'Alle 24 Türchen geschafft – dein Himmel leuchtet. ✦':`Dein Weihnachtsstern leuchtet! ${left===1?'Ein Türchen wartet':'Noch '+left+' Türchen warten'} bis zum 13. Januar auf dich. ✦`;
