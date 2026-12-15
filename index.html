@@ -1027,6 +1027,14 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 @keyframes buyPulse{0%,100%{box-shadow:0 2px 0 var(--red2),inset 0 0 0 1px rgba(232,197,111,.55)}50%{box-shadow:0 2px 0 var(--red2),inset 0 0 0 1px rgba(232,197,111,.8),0 0 0 4px rgba(240,207,126,.45),0 0 20px rgba(240,190,90,.55)}}
 @media (prefers-reduced-motion:reduce){.btn.buy,.btn.buy::after{animation:none}}
 .fv-btn:not(.on){background:linear-gradient(180deg,#5b7f5f 0%,#3f5a43 48%,#2a4130 100%);box-shadow:0 0 0 2px var(--gold),0 3px 0 #1f3324,inset 0 1px 0 rgba(255,244,200,.35)}
+   .fv-btn.on{cursor:pointer}
+.mc-card{margin:14px 0 6px;padding:16px 16px 14px;border:1.5px dashed #c99a3e;border-radius:4px;background:linear-gradient(#f8ecc9,#f1dfae);text-align:center}
+.mc-lbl{margin:0 0 6px;font-family:'IM Fell English SC',serif;letter-spacing:.06em;color:#7f241e}
+.mc-code{display:inline-block;margin:0 0 10px;padding:.3em .7em;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.35rem;font-weight:700;letter-spacing:.08em;color:#2b211a;background:#fbf3df;border:1.5px solid #d9c39a;border-radius:3px;user-select:all;-webkit-user-select:all}
+.mc-txt{margin:10px 0 0;line-height:1.5}
+.mc-help{margin:18px 0 0;padding-top:12px;border-top:1px dashed rgba(43,33,26,.25);font-size:.95rem;line-height:1.5;color:#5b4632}
+.mc-help a{color:#7f241e;text-underline-offset:3px}
+.mc-dev{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.06em;color:#2b211a;background:#f3e6c4;padding:.05em .35em;border-radius:3px;user-select:all;-webkit-user-select:all}
 </style>
 </head>
 <body>
@@ -2151,10 +2159,25 @@ function paywall(d,msg,reEnter,giftOnly){ST.pwN=(ST.pwN||0)+1;if(d)ST.pwD=(ST.pw
 /* Knopf unter dem Status: Vollversion jederzeit erreichbar */
 function refreshFullBtn(){const b=$('#fvBtn');if(!b)return;
   const g=$('#giftBtn');if(g){g.hidden=!ST.code;g.onclick=()=>openAccess(true);}
-  if(ST.code){b.classList.add('on');b.onclick=null;b.setAttribute('lang','uk');
+  if(ST.code){b.classList.add('on');b.onclick=openMyCode;b.setAttribute('lang','uk');
     if(!b.dataset.spk){b.dataset.spk='1';b.classList.add('fv-spark');b.innerHTML='✦ Повна версія активна<i class="fv-tw a" aria-hidden="true">✦</i><i class="fv-tw b" aria-hidden="true">✦</i>';}}
   else{delete b.dataset.spk;b.textContent='✦ Повна версія';b.classList.remove('on','fv-spark');b.onclick=openAccess;b.setAttribute('lang','uk');}}
-function openAccess(giftMode){giftMode=giftMode===true;
+function openMyCode(){
+  stopSpeech();curDay=null;const sh=$('#sheet');lastFocus=lastFocus||document.activeElement;sh.innerHTML='';sh.scrollTop=0;
+  sh.append(h('<button type="button" class="close" aria-label="Schließen">×</button>'));
+  sh.append(h('<div class="dayhead"><div class="meta"><span class="format">Hinter dem Türchen</span><h2 id="mTitle" lang="uk" style="color:#2f4734">✦ Повна версія активна</h2></div></div>'));
+  const dev=deviceId().replace(/-/g,'').slice(0,8);
+  const w=h(`<div lang="uk"><div class="mc-card"><p class="mc-lbl">Твій код</p><span class="mc-code"></span><br><button type="button" class="btn mc-copy">📋 Копіювати</button>
+    <p class="mc-txt">Код працює на 3 пристроях. Збережи його, щоб відкрити календар на іншому телефоні чи ноутбуці.</p></div>
+    <p class="mc-help">Якщо щось не працює – напиши нам у <a href="https://www.threads.com/@tut_fantastisch" target="_blank" rel="noopener">Threads @tut_fantastisch</a> і додай номер цього пристрою: <span class="mc-dev"></span></p></div>`);
+  $('.mc-code',w).textContent=ST.code;$('.mc-dev',w).textContent=dev;
+  $('.mc-copy',w).onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(ST.code);ok=true;}catch(e){}
+    if(!ok)try{const r=document.createRange();r.selectNodeContents($('.mc-code',w));const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy');}catch(e){}
+    toast(ok?'✦ Код скопійовано':'Виділи код і скопіюй його вручну');};
+  sh.append(w);
+  $('.close',sh).onclick=closeModal;$('#modal').classList.add('show');document.body.style.overflow='hidden';$('.close',sh).focus({preventScroll:true});
+}
+   function openAccess(giftMode){giftMode=giftMode===true;
   stopSpeech();curDay=null;const sh=$('#sheet');lastFocus=lastFocus||document.activeElement;sh.innerHTML='';sh.scrollTop=0;
   sh.append(h('<button type="button" class="close" aria-label="Schließen">×</button>'));
   sh.append(h('<div class="dayhead"><div class="meta"><span class="format">Hinter dem Türchen</span><h2 id="mTitle" lang="uk" style="color:#2f4734">'+(giftMode?'Подарувати календар':'✦ Повна версія')+'</h2></div></div>'));
@@ -2178,7 +2201,7 @@ function openHowTo(){
     <li><span class="ic">💾</span><span><b>Твій прогрес</b> зберігається лише в цьому браузері на цьому пристрої.</span></li>
   </ul>`);
   sh.append(w);
-  const fb=$('.hb-full',w);if(ST.code)fb.parentNode.innerHTML='<b>Повна версія активна.</b> Danke Dir! ✦';else fb.onclick=openAccess;
+  const fb=$('.hb-full',w);if(ST.code){fb.parentNode.innerHTML='<b>Повна версія активна.</b> Danke Dir!! ✦ <button type="button" class="mc-link" style="all:unset;cursor:pointer;color:#7f241e;text-decoration:underline;text-underline-offset:3px">Мій код →</button>';$('.mc-link',w).onclick=openMyCode;}else fb.onclick=openAccess;
   $('.close',sh).onclick=closeModal;$('#modal').classList.add('show');document.body.style.overflow='hidden';$('.close',sh).focus({preventScroll:true});
 }
 
