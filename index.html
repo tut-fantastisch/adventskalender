@@ -130,7 +130,8 @@ body.hascode .door .freetag{display:none}
 
 /* Modal */
 .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(6,10,18,.74)}
-.modal.show{display:flex}
+.modal.show{display:flex;animation:mdIn .35s ease}
+@keyframes mdIn{from{background:rgba(6,10,18,0)}}
 .sheet{position:relative;width:min(780px,100%);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;color:var(--text);
   background:radial-gradient(circle at 0 0, rgba(255,255,255,.5), transparent 50%), linear-gradient(#f6eedb,#efe3c7);
   border-radius:4px;padding:clamp(18px,4.5vw,40px);box-shadow:0 30px 90px rgba(0,0,0,.65);animation:sheetIn .55s cubic-bezier(.2,1.2,.4,1)}
@@ -477,7 +478,7 @@ footer .reset-btn.warn{color:#ffd9d0;border-color:#d0705a;background:rgba(208,11
 @keyframes glow{0%,100%{box-shadow:0 3px 0 rgba(0,0,0,.28),0 0 0 0 rgba(240,207,126,0)}50%{box-shadow:0 3px 0 rgba(0,0,0,.28),0 0 22px 6px rgba(240,207,126,.55)}}
 @keyframes rattle{0%,100%{transform:rotateY(0)}20%{transform:rotateY(-9deg)}40%{transform:rotateY(-2deg)}60%{transform:rotateY(-7deg)}80%{transform:rotateY(-1deg)}}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
-@keyframes sheetIn{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes sheetIn{from{opacity:.6;transform:translateY(40px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes pop{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
 @keyframes panelIn{from{opacity:0;transform:translateY(14px) rotate(-1deg)}to{opacity:1;transform:none}}
 @keyframes bar{0%,100%{height:6px}50%{height:26px}}
