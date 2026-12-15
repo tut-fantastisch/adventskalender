@@ -30,6 +30,7 @@ body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:col
 main{flex:1;width:min(860px,calc(100% - 20px));margin:16px auto 28px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#e8c56f;font-family:'IM Fell English SC',serif;font-size:1rem;padding:4px 2px 12px}
 .top a{color:#e8c56f}
+.top a.mark{text-decoration:none;-webkit-tap-highlight-color:transparent}
 .card{position:relative;padding:clamp(24px,5vw,54px) clamp(16px,5vw,52px);background:radial-gradient(circle at 15% 8%,rgba(255,255,255,.45),transparent 38%),radial-gradient(circle at 88% 92%,rgba(130,85,35,.2),transparent 40%),#efe0bc;border-radius:2px;box-shadow:0 30px 70px rgba(0,0,0,.6)}
 .card::before{content:"";position:absolute;inset:12px;border:2px solid var(--red);outline:1px solid var(--gold);outline-offset:4px;pointer-events:none}
 h1{font-family:'IM Fell Double Pica',serif;font-weight:400;font-size:clamp(1.8rem,5.5vw,2.6rem);line-height:1.1;margin:0 0 6px;color:var(--red2)}
@@ -52,7 +53,7 @@ footer a{color:#e8c56f}
 </head>
 <body class="uk">
 <main>
-  <div class="top"><span>🫰 DTFH</span><a href="./">← Hinter dem Türchen</a></div>
+  <div class="top"><a class="mark" href="./" aria-label="Zurück zum Kalender">🫰 DTFH</a><a href="./">← Hinter dem Türchen</a></div>
   <article class="card">
     <h1 data-lang="uk">Оферта і політика конфіденційності</h1>
     <h1 data-lang="de">Öffentliches Angebot und Datenschutz</h1>
