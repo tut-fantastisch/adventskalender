@@ -295,6 +295,8 @@ h3.part{font-family:'Young Serif',serif;font-weight:400;font-size:1.2rem;margin:
 .mitem{text-align:left;border:1.5px solid rgba(43,33,26,.25);background:#fbf6ea;border-radius:3px;padding:.55em .75em;cursor:pointer;font-size:1rem}
 .mitem.sel{border-color:var(--gold);background:#fff4d2;box-shadow:0 0 0 2px var(--gold)}
 .mitem.done{background:#e7f0e6;border-color:var(--ok);color:#24402f;cursor:default}
+.mitem.done[data-n]{position:relative;padding-right:2.3em;background:var(--pb);border-color:var(--pd);color:#3b2a1a;animation:pop .35s}
+.mitem.done[data-n]::after{content:attr(data-n);position:absolute;right:.5em;top:50%;transform:translateY(-50%);width:1.4em;height:1.4em;border-radius:50%;border:1.5px solid var(--pd);background:#fffaf0;color:#3b2a1a;font-size:.9rem;line-height:1.3em;text-align:center;font-weight:600}
 .made{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .made span{background:#24402f;color:var(--paper);border-radius:3px;padding:.25em .7em;font-size:.95rem;animation:pop .4s}
 .made span u{text-decoration:none;color:var(--gold2);font-weight:600}
@@ -1355,7 +1357,7 @@ function matcher(pairs,onDone,o={}){
   pairs.forEach((p,i)=>{const b=h(`<button type="button" class="mitem">${p[0]}</button>`);b.dataset.i=i;b.onclick=()=>{if(b.classList.contains('done'))return;$$('.mitem',L).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;};L.append(b);});
   shuffle(pairs.map((_,i)=>i)).forEach(i=>{const b=h(`<button type="button" class="mitem">${pairs[i][1]}</button>`);b.dataset.i=i;
     b.onclick=()=>{if(b.classList.contains('done'))return;if(!sel){fb.textContent=o.first||'Wähle zuerst links etwas aus.';return;}
-      if(sel.dataset.i===b.dataset.i){sel.classList.remove('sel');sel.classList.add('done');b.classList.add('done');sfx('right');fb.textContent='';
+      if(sel.dataset.i===b.dataset.i){const pc=[['#f6e1a2','#c99a3e'],['#f7cdb2','#c9835a'],['#f2c9d3','#b9748a'],['#d2e3f0','#7f9fb8'],['#dbeac4','#8aa865']][count%5];[sel,b].forEach(x=>{x.style.setProperty('--pb',pc[0]);x.style.setProperty('--pd',pc[1]);x.dataset.n=count+1;});sel.classList.remove('sel');sel.classList.add('done');b.classList.add('done');sfx('right');fb.textContent='';
         if(pairs[i][2]){const ch=h(`<span>${pairs[i][2]}</span>`);if(o.fx&&o.fx[i])ch.dataset.fx=o.fx[i];made.append(ch);}sel=null;count++;
         if(count===pairs.length){if(o.fx){made.classList.add('fx-on');$$('span[data-fx]',made).forEach(c=>{c.setAttribute('role','button');c.tabIndex=0;c.onclick=()=>wordFx(c.dataset.fx,c);c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();wordFx(c.dataset.fx,c);}};});made.after(h('<p class="fx-hint">✨ Tippe auf ein Wort – und schau, was passiert!</p>'));}if(onDone)onDone();}}
       else{sfx('wrong');b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);fb.textContent='Passt nicht ganz – probier ein anderes.';}};
