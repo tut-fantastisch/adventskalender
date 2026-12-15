@@ -850,6 +850,7 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .paywall h3{font-family:'IM Fell Double Pica','Young Serif',serif;font-weight:400;font-size:1.45rem;color:var(--red2);margin:.3em 0 .2em}
 .paywall p{margin:.5em auto;max-width:30em}
 .paywall .pw-price{font-family:'IM Fell Double Pica','Young Serif',serif;font-size:1.25rem;color:var(--red)}
+.paywall .pw-day{margin:-.3em auto .6em;font-family:'IM Fell Double Pica','Young Serif',serif;font-style:italic;font-size:1.05rem;color:#8a6420}
 .paywall .btn{font-size:1.05rem;padding:.7em 1.3em;margin-top:6px}
 .paywall .pw-small{font-size:.9rem;color:var(--muted)}
 .paywall .pw-small a{color:var(--red2)}
@@ -1157,6 +1158,7 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
    Die Web-App-URL steht in config.js (neben dieser Datei). */
 const API_URL = (window.DTFH_CONFIG && window.DTFH_CONFIG.apiUrl) || '';
 const PRICE_LABEL = (window.DTFH_CONFIG && window.DTFH_CONFIG.priceLabel) || '2,99 €';
+const PER_DAY = (()=>{const n=parseFloat(String(PRICE_LABEL).replace(/[^\d.,]/g,'').replace(',','.'));const d=Math.round(n/24);return d>=1?`≈ ${d} ${String(PRICE_LABEL).replace(/[\d.,\s]/g,'')} на день ✦`:'';})();
 
 /* ============ Basics ============ */
 const $=(s,r=document)=>r.querySelector(s);
@@ -2045,7 +2047,7 @@ function paywall(d,msg,reEnter,giftOnly){ST.pwN=(ST.pwN||0)+1;if(d)ST.pwD=(ST.pw
       <li><b>фінал на Святвечір:</b> твоє зоряне небо, святковий лист і невеличкий сюрприз.</li>
     </ul>
     <p lang="uk">Нове віконце відкривається щодня опівночі за київським часом – не раніше своєї дати. ${openNowText()}</p>
-    <p class="pw-price" lang="uk">Доступ на сезон 2026/27 – ${PRICE_LABEL}</p>
+    <p class="pw-price" lang="uk">Доступ на сезон 2026/27 – ${PRICE_LABEL}</p>${PER_DAY?`<p class="pw-day" lang="uk">${PER_DAY}</p>`:''}
     <div class="pw-gift" lang="uk" hidden>
       <div class="pw-gmode" role="radiogroup" aria-label="Як передати подарунок"><button type="button" class="gm on" data-m="mail" role="radio" aria-checked="true">📧 На e-mail друга</button><button type="button" class="gm" data-m="hand" role="radio" aria-checked="false">💌 Передам сам(а)</button></div>
       <p class="pw-gnote" hidden>Після оплати подарунок з’явиться тут – і ти зможеш переслати його в Telegram, Viber чи WhatsApp.</p>
