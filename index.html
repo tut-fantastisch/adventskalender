@@ -2201,6 +2201,7 @@ function openHowTo(){
     <li><span class="ic">📱</span><span><b>На головний екран:</b> ${ios?'«Поділитися» <span aria-hidden="true">⬆︎</span> → «На початковий екран».':'меню браузера ⋮ → «Додати на головний екран».'} Так віконце дня завжди під рукою.</span></li>
     <li><span class="ic">🌐</span><span><b>Потрібен інтернет.</b> Календар працює лише з підключенням до інтернету: віконця й аудіо завантажуються під час відкриття.</span></li>
     <li><span class="ic">💾</span><span><b>Твій прогрес</b> зберігається лише в цьому браузері на цьому пристрої.</span></li>
+    <li><span class="ic">🌙</span><span><b>Кольори виглядають дивно?</b> Деякі браузери (напр. Samsung Internet) або доповнення на кшталт Dark Reader примусово роблять сайти темними. Вимкни темний режим для цього сайту – і календар засяє, як задумано ✦</span></li>
   </ul>`);
   sh.append(w);
   const fb=$('.hb-full',w);if(ST.code){fb.parentNode.innerHTML='<b>Повна версія активна.</b> Danke Dir!! ✦ <button type="button" class="mc-link" style="all:unset;cursor:pointer;color:#7f241e;text-decoration:underline;text-underline-offset:3px">Мій код →</button>';$('.mc-link',w).onclick=openMyCode;}else fb.onclick=openAccess;
