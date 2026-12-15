@@ -1157,7 +1157,7 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 /* ============ Verbindung zum Google-Skript ============
    Die Web-App-URL steht in config.js (neben dieser Datei). */
 const API_URL = (window.DTFH_CONFIG && window.DTFH_CONFIG.apiUrl) || '';
-const PRICE_LABEL = (window.DTFH_CONFIG && window.DTFH_CONFIG.priceLabel) || '2,99 €';
+const PRICE_LABEL = (window.DTFH_CONFIG && window.DTFH_CONFIG.priceLabel) || '289 грн';
 const PER_DAY = (()=>{const n=parseFloat(String(PRICE_LABEL).replace(/[^\d.,]/g,'').replace(',','.'));const d=Math.round(n/24);return d>=1?`≈ ${d} ${String(PRICE_LABEL).replace(/[\d.,\s]/g,'')} на день ✦`:'';})();
 
 /* ============ Basics ============ */
