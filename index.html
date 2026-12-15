@@ -503,6 +503,7 @@ body::before{background:
  repeating-linear-gradient(88deg, rgba(255,220,180,.03) 0 1px, transparent 1px 27px),
  linear-gradient(#3b2718,#1d120a)}
 .mark{font-family:'IM Fell English SC',serif;font-size:1.05rem;color:var(--gold2)}
+a.mark{text-decoration:none;-webkit-tap-highlight-color:transparent}
 .tg{font-family:'IM Fell English SC',serif;background:#f1e4c3;color:var(--text);border:1px solid var(--gold);border-radius:2px;font-size:.95rem}
 .tg[aria-pressed="false"]{opacity:.65;background:#cbbd9c}
 
@@ -1032,7 +1033,7 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 <canvas id="snow" aria-hidden="true"></canvas>
 <main>
   <div class="topbar">
-    <span class="mark">🫰 DTFH</span>
+    <a class="mark" href="./" aria-label="Zum Anfang des Kalenders">🫰 DTFH</a>
     <div class="toggles">
       <button class="tg" id="tgUa" aria-pressed="true" title="Ukrainische Hinweise ein/aus">UA</button>
       <button class="tg" id="tgSound" aria-pressed="true" title="Klang ein/aus">♪ Klang</button>
@@ -2466,6 +2467,7 @@ function doorWave(){$$('.door.open').sort((a,b)=>a.dataset.d-b.dataset.d).forEac
 function closeModal(){const wasDay=curDay;stopSpeech();$('#modal').classList.remove('show');document.body.style.overflow='';$$('.lantern').forEach(l=>l.remove());curDay=null;refreshDoors();if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});lastFocus=null;if(wasDay)snowShower(!!ST.done[wasDay]);
   if(ST.done[24]&&!ST.wave24){ST.wave24=1;save();doorWave();}}
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+$('.topbar .mark').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').classList.contains('show'))closeModal();});
 
 function openPrivacy(){
