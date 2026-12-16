@@ -1051,6 +1051,7 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .mc-help a{color:#7f241e;text-underline-offset:3px}
 .mc-dev{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.06em;color:#2b211a;background:#f3e6c4;padding:.05em .35em;border-radius:3px;user-select:all;-webkit-user-select:all}
 #fvBtn{font-family:'Literata',Georgia,serif!important;font-size:1.05rem!important;letter-spacing:0!important}
+#tgCode{background:radial-gradient(ellipse at 20% 0%,rgba(255,236,170,.35),transparent 65%),#e3ecd6;color:#2f4734;border-color:rgba(63,107,74,.6)}
 </style>
 </head>
 <body>
@@ -1059,6 +1060,7 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
   <div class="topbar">
     <a class="mark" href="./" aria-label="Zum Anfang des Kalenders">🫰 DTFH</a>
     <div class="toggles">
+      <button class="tg" id="tgCode" lang="uk" hidden>Мій код 🔑</button>
       <button class="tg" id="tgUa" aria-pressed="true" title="Ukrainische Hinweise ein/aus">UA</button>
       <button class="tg" id="tgSound" aria-pressed="true" title="Klang ein/aus">♪ Klang</button>
     </div>
@@ -2174,6 +2176,8 @@ function paywall(d,msg,reEnter,giftOnly){ST.pwN=(ST.pwN||0)+1;if(d)ST.pwD=(ST.pw
 
 /* Knopf unter dem Status: Vollversion jederzeit erreichbar */
 function refreshFullBtn(){const b=$('#fvBtn');if(!b)return;
+  if(window.hadCode===undefined)window.hadCode=!!ST.code;
+  const k=$('#tgCode');if(k){k.hidden=!ST.code;k.onclick=openMyCode;}b.hidden=!!ST.code&&window.hadCode;
   const g=$('#giftBtn');if(g){g.hidden=!ST.code;g.onclick=()=>openAccess(true);}
   if(ST.code){b.classList.add('on');b.onclick=openMyCode;b.setAttribute('lang','uk');
     if(!b.dataset.spk){b.dataset.spk='1';b.classList.add('fv-spark');b.innerHTML='✦ Повна версія активна<i class="fv-tw a" aria-hidden="true">✦</i><i class="fv-tw b" aria-hidden="true">✦</i>';}}
