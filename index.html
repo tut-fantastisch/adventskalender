@@ -1061,9 +1061,11 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .vf::after{content:"";position:absolute;right:16px;top:58%;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c4,#c99a3e 60%,#8a6420);box-shadow:0 1px 2px rgba(0,0,0,.3)}
 .vf .vtag{background:#a8322a;color:#fbf2dc;padding:.1em .7em;border-radius:3px;font-family:'IM Fell Double Pica',serif}
 .vlist{gap:10px}
-.vlist li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;padding:10px 14px;border:0;border-radius:16px 16px 16px 4px;background:var(--vc,#f6e1a2);box-shadow:0 3px 0 rgba(120,80,30,.16);rotate:var(--r,0deg);line-height:1.4;animation:vlPop .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i,0)*70ms)}
+.vlist li{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:14px 18px;border:0;border-radius:2px;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.45),transparent 72%),var(--vc,#f2e4c0);box-shadow:inset 0 0 0 5px var(--vc,#f2e4c0),inset 0 0 0 6px rgba(156,47,42,.45),inset 0 0 0 8px rgba(255,255,255,.3),inset 0 0 0 9px rgba(201,154,62,.55),0 3px 8px rgba(80,50,20,.15);line-height:1.4;animation:vlIn .5s ease both;animation-delay:calc(var(--i,0)*70ms)}
 .vlist li:last-child{border-bottom:0}
-.vlist li:nth-child(4n+1){--vc:#f6e1a2;--r:-.6deg}.vlist li:nth-child(4n+2){--vc:#f7d3b8;--r:.5deg}.vlist li:nth-child(4n+3){--vc:#f3d6dd;--r:-.4deg}.vlist li:nth-child(4n){--vc:#f1e2bf;--r:.6deg}
+.vlist li:nth-child(5n+1){--vc:#f2e4c0}.vlist li:nth-child(5n+2){--vc:#e2b9a8}.vlist li:nth-child(5n+3){--vc:#c9d2bb}.vlist li:nth-child(5n+4){--vc:#c3cfd8}.vlist li:nth-child(5n){--vc:#ecd9a9}
+.vlist .vn{font-family:'Young Serif',serif;font-size:1.3rem;line-height:1;color:var(--red);opacity:.8}
+@keyframes vlIn{from{opacity:0;transform:translateY(8px)}}
 .vlist .ve{font-size:1.8rem;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .vlist .vua{color:#5a4630}
 @keyframes vlPop{from{opacity:0;transform:translateY(12px) scale(.9)}}
@@ -1073,7 +1075,7 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 @keyframes fbFly{0%,100%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(6px,-5px) rotate(4deg)}}
 .vhead{text-align:center;margin-top:34px}
 .vgarl{position:relative;display:flex;width:max-content;max-width:100%;margin:0 auto;gap:1px;height:56px;padding-top:8px}
-.vgarl::before{content:"";position:absolute;left:10px;right:10px;top:-24px;height:52px;border-bottom:1.5px solid #c99a3e;border-radius:50%}
+.vgarl::before{content:"";position:absolute;left:10px;right:10px;top:-24px;height:52px;border-bottom:2px solid #2f5d4a;border-radius:50%}
 .vgarl span{position:relative;display:inline-block;font-size:1.35rem;line-height:1;transform-origin:50% -6px;translate:0 var(--y);animation:vgSw 2.8s ease-in-out var(--d) infinite alternate;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .vgarl span::before{content:"";position:absolute;left:50%;top:-7px;width:1px;height:7px;background:#c99a3e}
 @keyframes vgSw{from{rotate:-7deg}to{rotate:7deg}}
@@ -1654,11 +1656,11 @@ function vocabRound(){
       <div class="vb"><b class="vword2"></b><span class="vdef"></span><span class="vex"></span><span class="vua" lang="uk"></span></div>
     </div></div>
     <div class="row vbtns" style="justify-content:center"><button type="button" class="btn ghost vagain">↺ Noch üben</button><button type="button" class="btn vknown">✓ Gewusst</button></div>
-    <div class="vdone" hidden><p class="hand" style="text-align:center">✦ Alle ${N} Wörter sitzen! Wunderbar 🎊</p><ul class="vlist"></ul><div style="text-align:center;margin:12px 0 4px"><button type="button" class="btn ghost vredo">↺ Karten nochmal üben</button></div><div class="fin-close"><p class="hand">Das war das letzte Türchen. Frohe Weihnachten! ✦</p><p class="ua" lang="uk">Це було останнє віконце. Веселого Різдва!</p><button type="button" class="btn fin-btn">✦ Zurück zu meinem Sternenhimmel</button></div></div></div>`);
+    <div class="vdone" hidden><p class="hand" style="text-align:center">✦ Alle ${N} Wörter sitzen! Wunderbar 🎄</p><ul class="vlist"></ul><div style="text-align:center;margin:12px 0 4px"><button type="button" class="btn ghost vredo">↺ Karten nochmal üben</button></div><div class="fin-close"><p class="hand">Das war das letzte Türchen. Frohe Weihnachten! ✦</p><p class="ua" lang="uk">Це було останнє віконце. Веселого Різдва!</p><button type="button" class="btn fin-btn">✦ Zurück zu meinem Sternenhimmel</button></div></div></div>`);
   let queue=VOKABELN.map((_,i)=>i),known=0,flipped=false,busy=false;const card=$('.vcard',w),btns=$('.vbtns',w),prog=$('.vprog',w),d=$('.vdone',w);
   function show(silent){
     if(!queue.length){ST.vocabDone=true;save();card.hidden=true;card.style.display='none';btns.hidden=true;btns.style.display='none';prog.textContent=`${N} von ${N} gewusst`;d.hidden=false;
-      $('.vlist',d).innerHTML=VOKABELN.map((v,i)=>`<li style="--i:${i}"><span class="ve" aria-hidden="true">${v[1]}</span><span><b>${vArt(v[0])}</b> – ${v[3]}<span class="vua" lang="uk"> · ${v[5]}</span></span></li>`).join('');
+      $('.vlist',d).innerHTML=VOKABELN.map((v,i)=>`<li style="--i:${i}"><span class="ve" aria-hidden="true">${v[1]}</span><span><b>${vArt(v[0])}</b> – ${v[3]}<span class="vua" lang="uk"> · ${v[5]}</span></span><span class="vn" aria-hidden="true">${v[2].replace(/\D/g,'')}</span></li>`).join('');
       if(!silent){sfx('star');const r=d.getBoundingClientRect();burst(r.left+r.width/2,r.top+20,24);snowShower(true);setTimeout(()=>snowShower(true),1700);}
       $('.fin-btn',d).onclick=finishCalendar;return;}
     const v=VOKABELN[queue[0]];flipped=false;card.classList.remove('on','vvanish','vtuck');card.classList.add('vappear');
