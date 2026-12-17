@@ -474,7 +474,7 @@ textarea{width:100%;min-height:140px;font:inherit;font-size:1.05rem;padding:12px
 /* Finale */
 .finale-sky{background:#0d1726;border-radius:6px;padding:12px;margin-top:14px}
 .finale-sky svg{width:100%;height:auto;display:block}
-.letter-ella{font-family:'Kalam',cursive;font-size:1.15rem;line-height:1.55;background:#fffaf0;padding:18px;border-radius:3px;margin-top:14px;box-shadow:3px 3px 0 rgba(214,165,72,.35)}
+.letter-ella{font-family:'Kalam',cursive;font-size:1.15rem;line-height:1.55;background:linear-gradient(#fbf2dc,#f5e6c4);padding:18px;border-radius:3px;margin-top:14px;box-shadow:3px 3px 0 rgba(214,165,72,.35)}
 
 /* Footer */
 footer{position:relative;z-index:2;margin-top:auto;padding:18px 16px 22px;text-align:center;font-size:.9rem;color:#948b7d;border-top:1px solid rgba(240,207,126,.15);background:rgba(8,13,22,.6)}
@@ -786,7 +786,7 @@ body.allDone footer{background:rgba(8,24,16,.7)}
 .fin-village svg,.fin-village .scene{width:100%;height:100%;display:block;max-width:none;margin:0}
 .fin-snow{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 .fin-wishes{position:absolute;inset:0;z-index:3;pointer-events:none}
-.fin-wish{position:absolute;bottom:18%;max-width:38%;font-family:'Kalam',cursive;font-size:.95rem;line-height:1.3;color:#2b211a;background:#fff4d2;border-radius:8px;padding:.3em .6em;box-shadow:0 0 22px rgba(255,220,140,.95);opacity:0;animation:wishUp 4.5s ease-out calc(var(--i)*1.3s + .8s) forwards,wishFloat 5s ease-in-out calc(var(--i)*1.3s + 5.3s) infinite alternate}
+.fin-wish{position:absolute;bottom:18%;max-width:46%;font-family:'Kalam',cursive;font-size:.95rem;line-height:1.3;color:#2b211a;background:#fff4d2;border-radius:8px;padding:.3em .6em;box-shadow:0 0 22px rgba(255,220,140,.95);opacity:0;animation:wishUp 4.5s ease-out calc(var(--i)*1.3s + .8s) forwards,wishFloat 5s ease-in-out calc(var(--i)*1.3s + 5.3s) infinite alternate}
 @keyframes wishUp{0%{opacity:0;bottom:18%}20%{opacity:1}100%{opacity:.95;bottom:calc(100% - var(--top) - 2em)}}
 @keyframes wishFloat{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-6px) rotate(1deg)}}
 @media (prefers-reduced-motion:reduce){.fin-wish{opacity:.95;bottom:calc(100% - var(--top) - 2em)}}
@@ -1668,7 +1668,7 @@ const WMANN_SVG=`<svg class="cardart" viewBox="0 0 160 150" aria-hidden="true"><
 
 /* ============ Finale: großer Sternenhimmel ============ */
 function finaleWishes(){
-  const s=(ST.wish||'').replace(/([.!?]|\p{Extended_Pictographic})\s+/gu,'$1\n').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  const s=(ST.wish||'').replace(/([.!?]|\p{Extended_Pictographic}\uFE0F?)\s+/gu,'$1\n').split(/\n+/).map(x=>x.trim()).filter(Boolean);
   const w=s.filter(x=>/(wünsche mir|hätte gern|hätte gerne|würde gern|würde gerne|möchte)/i.test(x)&&x.split(/\s+/).length>=3).slice(0,5);
   return w.length?w:['Frohe Weihnachten!','Stern für Stern.','Mut ist manchmal ganz leise.'];
 }
@@ -1692,7 +1692,7 @@ function startFinale(box){
   const tw=$('.fin-tw',f);let seed=3;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
   for(let i=0;i<60;i++){const s=document.createElement('i');s.style.left=(rnd()*100)+'%';s.style.top=(rnd()*55)+'%';s.style.animationDelay=(rnd()*3).toFixed(2)+'s';s.style.transform=`scale(${(0.5+rnd()).toFixed(2)})`;tw.appendChild(s);}
   // wishes: positions
-  $$('.fin-wish',f).forEach((el,i)=>{if(i%2)el.style.right='4%';else el.style.left='4%';el.style.setProperty('--top',(20+i*9)+'%');});
+  $$('.fin-wish',f).forEach((el,i)=>{if(i%2)el.style.right='4%';else el.style.left='4%';el.style.setProperty('--top',(28+i*8)+'%');});
   const vs=$('.fin-village svg',f);if(vs)vs.setAttribute('preserveAspectRatio','xMidYMax slice');
   // snow
   const c=$('.fin-snow',f),x=c.getContext('2d');const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let W,H,fl=[];
