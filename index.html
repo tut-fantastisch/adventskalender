@@ -1054,6 +1054,12 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 #tgCode{background:radial-gradient(ellipse at 20% 0%,rgba(255,236,170,.35),transparent 65%),#e3ecd6;color:#2f4734;border-color:rgba(63,107,74,.6)}
 .matcher .col.r .mitem:not(.done){background:#e0cfae;border-color:rgba(110,80,45,.6)}
 .matcher .col.r .mitem:not(.done)::before{background:#d3bf98}
+.vword{color:#4a2a1a}.vlist li b{color:#4a2a1a}
+.vf,.vb{border-radius:50% 50% 8px 8px / 24% 24% 8px 8px}
+.vcard{height:260px}
+.vf{border:3px solid #a8652e}
+.vf::after{content:"";position:absolute;right:16px;top:58%;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c4,#c99a3e 60%,#8a6420);box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.vf .vtag{background:#a8322a;color:#fbf2dc;padding:.1em .7em;border-radius:3px;font-family:'IM Fell Double Pica',serif}
 </style>
 </head>
 <body>
@@ -1230,6 +1236,7 @@ function sfx(kind){
     if(kind==='open'){rustle(n);[659,988,1319,1760].forEach((f,i)=>bell(f,n+.18+i*.09,1.8,.06));}
     else if(kind==='right'){bell(1047,n,.8,.07);bell(1568,n+.08,1,.06);}
     else if(kind==='wrong'){bell(196,n,.35,.08);}
+    else if(kind==='soft'){bell(880,n,.35,.035);}
     else if(kind==='lock'){bell(330,n,.25,.05);bell(311,n+.12,.3,.05);}
     else if(kind==='star')[784,988,1175,1568,1976].forEach((f,i)=>bell(f,n+i*.07,1.6,.06));
   }catch(e){}
@@ -1615,10 +1622,11 @@ const UA_TR={"In Winterhain gibt es einen Briefträger, der nur einmal im Jahr k
 
 /* ============ Vokabelrunde (Ende Türchen 24) ============ */
 const VOKABELN=[["heimlich", "🤫", "Türchen 1", "so, dass es niemand merkt", "Beim Wichteln schenkt man heimlich eine Kleinigkeit.", "таємно, потай"], ["blühen", "🌸", "Türchen 4", "Blüten bekommen", "Die Zweige blühen an Weihnachten.", "цвісти"], ["der Stiefel", "👢", "Türchen 6", "ein hoher Schuh", "Die Kinder stellen ihre Stiefel vor die Tür.", "чобіт"], ["das Pfand", "🪙", "Türchen 9", "Geld, das man zurückbekommt, wenn man etwas zurückgibt", "Plus 3 Euro Pfand für die Tasse.", "застава"], ["der Faden", "🧵", "Türchen 10", "etwas sehr Dünnes und Langes, zum Beispiel zum Nähen", "Zwischen ihnen erscheint ein Faden aus Licht.", "нитка"], ["die Sternschnuppe", "🌠", "Türchen 11", "ein Licht, das ganz schnell über den Himmel fliegt", "Bei einer Sternschnuppe darf man sich etwas wünschen.", "падаюча зірка"], ["verzieren", "🎨", "Türchen 13", "etwas schön machen, schmücken", "Abkühlen lassen und verzieren.", "прикрашати"], ["die Bescherung", "🎁", "Türchen 19", "der Moment, in dem man die Geschenke bekommt", "Die Bescherung ist am 24. Dezember am Abend.", "вручення подарунків"], ["die Vorfreude", "😊", "Türchen 22", "die Freude auf etwas, das noch kommt", "Vorfreude ist die schönste Freude.", "радісне передчуття"], ["anzünden", "🔥", "Türchen 23", "Feuer machen, etwas brennen lassen", "Wir zünden den Zuckerhut an.", "запалювати"]];
+const vArt=t=>t.replace(/^(der|die|das) /,(m,a)=>`<span style="color:${{der:'#3f6385',die:'#a8322a',das:'#3d6b4c'}[a]}">${a}</span> `);
 function vocabRound(){
   const N=VOKABELN.length;
   const w=h(`<div class="vocab"><h3 class="part">Vokabelrunde: ${N} Wörter aus deinem Kalender</h3>
-    <p>Erinnerst du dich noch? Klick auf „Gewusst“ / „Noch üben“ – oder auf die Karte, wenn du nachschauen möchtest.</p>
+    <p>Erinnerst du dich noch? Tippe auf „Gewusst“ / „Noch üben“ – oder auf die Karte, wenn du nachschauen möchtest.</p>
     <p class="vprog" aria-live="polite"></p>
     <div class="vcard" role="button" tabindex="0" aria-label="Karte umdrehen"><div class="vin">
       <div class="vf"><span class="vtag"></span><span class="vemo" aria-hidden="true"></span><b class="vword"></b><span class="vtap">antippen zum Umdrehen</span></div>
@@ -1629,20 +1637,20 @@ function vocabRound(){
   let queue=VOKABELN.map((_,i)=>i),known=0,flipped=false,busy=false;const card=$('.vcard',w),btns=$('.vbtns',w),prog=$('.vprog',w),d=$('.vdone',w);
   function show(silent){
     if(!queue.length){ST.vocabDone=true;save();card.hidden=true;card.style.display='none';btns.hidden=true;btns.style.display='none';prog.textContent=`${N} von ${N} gewusst`;d.hidden=false;
-      $('.vlist',d).innerHTML=VOKABELN.map(v=>`<li><b>${v[0]}</b> – ${v[3]}<span class="vua" lang="uk"> · ${v[5]}</span></li>`).join('');
+      $('.vlist',d).innerHTML=VOKABELN.map(v=>`<li><b>${vArt(v[0])}</b> – ${v[3]}<span class="vua" lang="uk"> · ${v[5]}</span></li>`).join('');
       if(!silent){sfx('star');const r=d.getBoundingClientRect();burst(r.left+r.width/2,r.top+20,24);snowShower(true);setTimeout(()=>snowShower(true),1700);}
       $('.fin-btn',d).onclick=finishCalendar;return;}
     const v=VOKABELN[queue[0]];flipped=false;card.classList.remove('on','vvanish','vtuck');card.classList.add('vappear');
     setTimeout(()=>card.classList.remove('vappear'),320);
-    $('.vtag',w).textContent=v[2];$('.vemo',w).textContent=v[1];$('.vword',w).textContent=v[0];
+    $('.vtag',w).textContent=v[2];$('.vemo',w).textContent=v[1];$('.vword',w).innerHTML=vArt(v[0]);
     $('.vword2',w).textContent=v[0];$('.vdef',w).textContent=v[3];$('.vex',w).textContent='„'+v[4]+'“';$('.vua',w).textContent='UA · '+v[5];
     prog.textContent=`${known} von ${N} gewusst`;
   }
   const vanish=(cls,fn)=>{if(busy)return;busy=true;card.classList.add(cls);setTimeout(()=>{busy=false;fn();},340);};
-  const flip=()=>{if(busy)return;flipped=!flipped;card.classList.toggle('on',flipped);sfx('right');};
+  const flip=()=>{if(busy)return;flipped=!flipped;card.classList.toggle('on',flipped);sfx('soft');};
   card.onclick=flip;card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}};
   $('.vknown',w).onclick=()=>{sfx('right');vanish('vvanish',()=>{queue.shift();known++;show();});};
-  $('.vagain',w).onclick=()=>{sfx('wrong');vanish('vtuck',()=>{queue.push(queue.shift());show();});};
+  $('.vagain',w).onclick=()=>{sfx('soft');vanish('vtuck',()=>{queue.push(queue.shift());show();});};
   $('.vredo',d).onclick=()=>{delete ST.vocabDone;save();queue=VOKABELN.map((_,i)=>i);known=0;d.hidden=true;card.hidden=false;card.style.display='';btns.hidden=false;btns.style.display='';show(true);};
   if(ST.vocabDone){queue=[];known=N;show(true);}else show();
   return w;
