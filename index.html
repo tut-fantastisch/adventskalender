@@ -1401,11 +1401,11 @@ function builder(tokens,onDone,o={}){
   ckB.onclick=()=>{
     if(solved)return;
     const got=$$('.tile',slot).map(b=>tokens[b.dataset.i]);
-    if(got.length<tokens.length){fb.className='fb';fb.textContent='Es fehlen noch Teile.';return;}
+    if(got.length<tokens.length){fb.className='fb';fb.innerHTML='Es fehlen noch Teile.<span class="glua" lang="uk"> (Ще бракує частин.)</span>';return;}
     if(got.join('|')===tokens.join('|')){solved=true;w.classList.add('solved');fb.className='fb good';fb.innerHTML='✦ '+(o.ok||'Genau so!');sfx('right');
       ckB.disabled=true;ckB.textContent='✓ Richtig';rsB.textContent='↺ Nochmal üben';
       if(!doneCalled){doneCalled=true;onDone&&onDone();}}
-    else{sfx('wrong');slot.classList.add('shake');setTimeout(()=>slot.classList.remove('shake'),400);fb.className='fb';fb.innerHTML=o.hint||'Fast! Schau noch einmal genau hin.';}
+    else{sfx('wrong');slot.classList.add('shake');setTimeout(()=>slot.classList.remove('shake'),400);fb.className='fb';fb.innerHTML=o.hint||'Fast! Schau noch einmal genau hin.<span class="glua" lang="uk"> (Майже! Подивись ще раз уважно.)</span>';}
   };
   reset();return w;
 }
@@ -1414,11 +1414,11 @@ function matcher(pairs,onDone,o={}){
   const L=$('.l',w),R=$('.r',w),made=$('.made',w),fb=$('.fb',w);let sel=null,count=0;
   pairs.forEach((p,i)=>{const b=h(`<button type="button" class="mitem">${p[0]}</button>`);b.dataset.i=i;b.onclick=()=>{if(b.classList.contains('done'))return;$$('.mitem',L).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;};L.append(b);});
   shuffle(pairs.map((_,i)=>i)).forEach(i=>{const b=h(`<button type="button" class="mitem">${pairs[i][1]}</button>`);b.dataset.i=i;
-    b.onclick=()=>{if(b.classList.contains('done'))return;if(!sel){fb.textContent=o.first||'Wähle zuerst links etwas aus.';return;}
+    b.onclick=()=>{if(b.classList.contains('done'))return;if(!sel){fb.innerHTML=o.first||'Wähle zuerst links etwas aus.<span class="glua" lang="uk"> (Спершу вибери щось ліворуч.)</span>';return;}
       if(sel.dataset.i===b.dataset.i){const pc=[['#f6e1a2','#c99a3e'],['#f7cdb2','#c9835a'],['#f2c9d3','#b9748a'],['#d2e3f0','#7f9fb8'],['#dbeac4','#8aa865']][count%5];[sel,b].forEach(x=>{x.style.setProperty('--pb',pc[0]);x.style.setProperty('--pd',pc[1]);x.dataset.n=count+1;});sel.classList.remove('sel');sel.classList.add('done');b.classList.add('done');sfx('right');fb.textContent='';
         if(pairs[i][2]){const ch=h(`<span>${pairs[i][2]}</span>`);if(o.fx&&o.fx[i])ch.dataset.fx=o.fx[i];made.append(ch);}sel=null;count++;
-        if(count===pairs.length){if(o.fx){made.classList.add('fx-on');$$('span[data-fx]',made).forEach(c=>{c.setAttribute('role','button');c.tabIndex=0;c.onclick=()=>wordFx(c.dataset.fx,c);c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();wordFx(c.dataset.fx,c);}};});made.after(h('<p class="fx-hint">✨ Tippe auf ein Wort – und schau, was passiert!</p>'));}if(onDone)onDone();}}
-      else{sfx('wrong');b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);fb.textContent='Passt nicht ganz – probier ein anderes.';}};
+        if(count===pairs.length){if(o.fx){made.classList.add('fx-on');$$('span[data-fx]',made).forEach(c=>{c.setAttribute('role','button');c.tabIndex=0;c.onclick=()=>wordFx(c.dataset.fx,c);c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();wordFx(c.dataset.fx,c);}};});made.after(h('<p class="fx-hint">✨ Tippe auf ein Wort – und schau, was passiert!<span class="glua" lang="uk"> (Натисни на слово – і подивись, що станеться!)</span></p>'));}if(onDone)onDone();}}
+      else{sfx('wrong');b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);fb.innerHTML='Passt nicht ganz – probier ein anderes.<span class="glua" lang="uk"> (Не зовсім – спробуй інше.)</span>';}};
     R.append(b);});
   return w;
 }
