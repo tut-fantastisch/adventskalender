@@ -1648,9 +1648,13 @@ function comic(panels){
   return w;
 }
 const fact=(lbl,html)=>h(`<div class="fact"><span class="lbl">${lbl}</span>${html}</div>`);
+function peekIn(el){/* reveal the next block gently: its top comes up to ~55% of the screen, so what the learner just read stays visible above */
+  if(!el||!el.isConnected||!el.getBoundingClientRect)return;const r=el.getBoundingClientRect(),vh=innerHeight;if(r.height===0||r.top<vh*.72)return;
+  let sc=el.parentElement;while(sc&&sc!==document.body){const o=getComputedStyle(sc).overflowY;if(o==='auto'||o==='scroll')break;sc=sc.parentElement;}
+  const opt={top:r.top-vh*.55,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'};(sc&&sc!==document.body?sc:window).scrollBy(opt);}
 function seq(...steps){/* chains blocks: each step(next) returns element; next block appears after previous done */
   const w=h('<div></div>');let i=0;
-  const next=()=>{i++;if(i<steps.length){const el=steps[i](next);w.append(el);el.scrollIntoView&&setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}),150);}};
+  const next=()=>{i++;if(i<steps.length){const el=steps[i](next);w.append(el);setTimeout(()=>peekIn(el),1200);}};
   w.append(steps[0](next));return w;
 }
 
