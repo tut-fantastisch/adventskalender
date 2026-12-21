@@ -1717,7 +1717,7 @@ const WMANN_SVG=`<svg class="cardart" viewBox="0 0 160 150" aria-hidden="true"><
 
 /* ============ Finale: großer Sternenhimmel ============ */
 function finaleWishes(){
-  const s=(ST.wish||'').replace(/([.!?]|\p{Extended_Pictographic}\uFE0F?)\s+/gu,'$1\n').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  const s=(ST.wish||'').replace(/\s+(?=ich\s+(wünsche|hätte|würde|möchte)\b)/gi,'\n').replace(/([.!?]|\p{Extended_Pictographic}\uFE0F?)\s+/gu,'$1\n').split(/\n+/).map(x=>x.trim()).filter(Boolean);
   const w=s.filter(x=>/(wünsche mir|hätte gern|hätte gerne|würde gern|würde gerne|möchte)/i.test(x)&&x.split(/\s+/).length>=3).slice(0,5);
   return w.length?w:[seasonWish()[0],'Stern für Stern.','Mut ist manchmal ganz leise.'];
 }
