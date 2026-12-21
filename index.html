@@ -1292,6 +1292,12 @@ function unlocked(d){return PREVIEW()||now()>=openDate(d);}
 function nightsUntil(d){const n=now();const t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());return Math.round((openDate(d)-t0)/864e5);}
 function schlafen(k){return k===1?'Noch einmal schlafen!':`Noch ${k} Mal schlafen!`;}
 /* Nach der Saison (14. Januar – Ende Oktober): Abschied statt Kauf */
+/* Gruß passend zum Datum (beachtet auch simulierte Tage): [Deutsch, Ukrainisch, kurz fürs Banner] */
+function seasonWish(){const n=now(),m=n.getMonth(),d=n.getDate();
+  if(m===11&&d<=26)return['Frohe Weihnachten!','Веселого Різдва!','Frohe Weihnachten'];
+  if(m===11)return['Guten Rutsch ins neue Jahr!','З наступаючим Новим роком!','Guten Rutsch'];
+  if(m<=1)return['Frohes neues Jahr!','З Новим роком!','Frohes neues Jahr'];
+  return['Bis zum nächsten Advent!','До наступного адвенту!','Bis bald'];}
 function winter(){if(PREVIEW())return false;const n=now(),m=n.getMonth();return (m===0&&n.getDate()>13)||(m>=1&&m<=9);}
 function isToday(d){const n=now();return n.getMonth()===11&&n.getDate()===d;}
 
@@ -1664,7 +1670,7 @@ function vocabRound(){
     </div></div>
     <div class="row vbtns" style="justify-content:center"><button type="button" class="btn ghost vagain">↺ Noch üben</button><button type="button" class="btn vknown">✓ Gewusst</button></div>
     <div class="vdone" hidden><p class="hand" style="text-align:center">✦ Alle ${N} Wörter sitzen! Wunderbar 🎄</p><ul class="vlist"></ul><div style="text-align:center;margin:12px 0 4px"><button type="button" class="btn ghost vredo">↺ Karten nochmal üben</button></div><div class="fin-close"><p class="hand">Das war das letzte Türchen. ${finWish()[0]} ✦</p><p class="ua" lang="uk">Це було останнє віконце. ${finWish()[1]}</p><button type="button" class="btn fin-btn">✦ Zurück zu meinem Sternenhimmel</button></div></div></div>`);
-  function finWish(){const t=new Date(),m=t.getMonth(),d=t.getDate();if(m===11&&d<=26)return['Frohe Weihnachten!','Веселого Різдва!'];if(m===11)return['Guten Rutsch ins neue Jahr!','З наступаючим Новим роком!'];return['Frohes neues Jahr!','З Новим роком!'];}
+  function finWish(){return seasonWish();}
   let queue=VOKABELN.map((_,i)=>i),known=0,flipped=false,busy=false;const card=$('.vcard',w),btns=$('.vbtns',w),prog=$('.vprog',w),d=$('.vdone',w);
   function show(silent){
     if(!queue.length){ST.vocabDone=true;save();card.hidden=true;card.style.display='none';btns.hidden=true;btns.style.display='none';prog.textContent=`${N} von ${N} gewusst`;d.hidden=false;
@@ -1709,7 +1715,7 @@ const WMANN_SVG=`<svg class="cardart" viewBox="0 0 160 150" aria-hidden="true"><
 function finaleWishes(){
   const s=(ST.wish||'').replace(/([.!?]|\p{Extended_Pictographic}\uFE0F?)\s+/gu,'$1\n').split(/\n+/).map(x=>x.trim()).filter(Boolean);
   const w=s.filter(x=>/(wünsche mir|hätte gern|hätte gerne|würde gern|würde gerne|möchte)/i.test(x)&&x.split(/\s+/).length>=3).slice(0,5);
-  return w.length?w:['Frohe Weihnachten!','Stern für Stern.','Mut ist manchmal ganz leise.'];
+  return w.length?w:[seasonWish()[0],'Stern für Stern.','Mut ist manchmal ganz leise.'];
 }
 function finaleScene(){
   const village=($('.arch .scene')||{outerHTML:''}).outerHTML;
@@ -1718,7 +1724,7 @@ function finaleScene(){
     <div class="fin-aurora a1"></div><div class="fin-aurora a2"></div><div class="fin-aurora a3"></div>
     <div class="fin-tw"></div>
     <i class="fin-shoot s1"></i><i class="fin-shoot s2"></i><i class="fin-shoot s3"></i>
-    <p class="fin-title">Frohe Weihnachten!</p>
+    <p class="fin-title">${seasonWish()[0]}</p>
     <div class="fin-sky">${skySvg(true)}</div>
     <div class="fin-village">${village}</div>
     <canvas class="fin-snow" aria-hidden="true"></canvas>
@@ -1993,13 +1999,14 @@ function refreshDoors(){
   else if(winter())line=null;
   else if(!unlocked(1)){const k=nightsUntil(1);line=k>40?'❄ Der Kalender hält Winterschlaf. Am 1. Dezember öffnet sich das erste Türchen wieder.':`${schlafen(k)} Am 1. Dezember öffnet sich das erste Türchen.`;}
   else if(nw.getMonth()===11&&nw.getDate()<=24)line=`Heute freut sich Türchen <button type="button" class="tn" data-d="${nw.getDate()}" aria-label="Türchen ${nw.getDate()} öffnen">${nw.getDate()}</button> auf dich.`;
-  else line='Alle Türchen sind offen – bis zum 13. Januar. Frohe Weihnachten!';
+  else line='Alle Türchen sind offen – bis zum 13. Januar. '+seasonWish()[0];
   st.innerHTML=line!==null?(n?`${line}<br><b>${n}</b> von 24 Sternen leuchten.`:line):FAREWELL(n);
   const tn=$('.tn',st);if(tn)tn.onclick=()=>{const d=+tn.dataset.d,db=$(`.door[data-d="${d}"]`);if(db)clickDoor(d,db);};
   document.body.classList.toggle('winter',winter());if(winter())clearAudioStore();
   litSky($('#sky svg'));litVillage();document.body.classList.toggle('allDone',n>=24);document.body.classList.toggle('xmasOn',!!ST.done[24]);
   {const left=24-n,W=winter()&&left>0;$('.xmas .xm-de').textContent=W?'Dein Weihnachtsstern leuchtet weiter. Bis zum nächsten Advent! ✦':left<=0?'Alle 24 Türchen geschafft – dein Himmel leuchtet. ✦':`Dein Weihnachtsstern leuchtet! ${left===1?'Ein Türchen wartet':'Noch '+left+' Türchen warten'} bis zum 13. Januar auf dich. ✦`;
-   $('.xmas .xm-ua').textContent=W?'Твоя різдвяна зірка сяє й далі. До наступного адвенту! ✦':left<=0?'Усі 24 віконця пройдено – твоє небо сяє. Веселого Різдва!':`Твоя різдвяна зірка сяє! ${left===1?'Ще одне віконце чекає':'Ще '+left+' '+uaWindows(left)+' чекають'} на тебе до 13 січня.`;}
+   $('.xmas .fw-t').textContent=seasonWish()[2];
+   $('.xmas .xm-ua').textContent=W?'Твоя різдвяна зірка сяє й далі. До наступного адвенту! ✦':left<=0?'Усі 24 віконця пройдено – твоє небо сяє. '+seasonWish()[1]:`Твоя різдвяна зірка сяє! ${left===1?'Ще одне віконце чекає':'Ще '+left+' '+uaWindows(left)+' чекають'} на тебе до 13 січня.`;}
   document.body.classList.toggle('testmode',TESTMODE());refreshFullBtn();
   const sel=$('#tbDay');if(sel)sel.value=PREVIEW()?'vorschau':(simDay()===99?'winter':simDay()!==null?'tag-'+simDay():'vorschau');
 }
