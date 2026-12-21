@@ -2141,7 +2141,7 @@ function paywall(d,msg,reEnter,giftOnly){ST.pwN=(ST.pwN||0)+1;if(d)ST.pwD=(ST.pw
     <button type="button" class="btn buy">✦ Хочу всі 24 віконця</button>
     <p class="pw-msg pw-bmsg" aria-live="polite"></p>
     <button type="button" class="pw-giftlink" lang="uk">🎁 Подарувати</button>
-    <p class="pw-small" lang="uk"><span class="pw-how">Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати повернися сюди – календар відкриється сам, а код доступу прийде на вказаний e-mail.</span> Доступ діє до 13 січня 2027 р., одночасно щонайбільше на 3 пристроях. Натискаючи кнопку оплати, ти погоджуєшся з <a href="rechtliches.html#oferta" target="_blank" rel="noopener">публічною офертою</a>.</p>
+    <p class="pw-small" lang="uk"><span class="pw-how">Сторінка оплати WayForPay відкриється в новій вкладці. Після оплати повернися сюди – календар відкриється сам, а код доступу прийде на вказаний e-mail.</span> Доступ діє до 13 січня 2027 р., одночасно щонайбільше на 3 пристроях. Натискаючи кнопку оплати, ти погоджуєшся з <a href="rechtliches.html#oferta" target="_blank" rel="noopener">публічною офертою</a> та <a href="rechtliches.html#datenschutz" target="_blank" rel="noopener">політикою конфіденційності</a>.</p>
     </p></div>`);
   const m=$('.pw-msg:not(.pw-bmsg)',w),bm=$('.pw-bmsg',w),inp=$('.pw-code input',w),mail=$('.b-mail',w),buyB=$('.buy',w),actB=$('.act',w);
   const gBox=$('.pw-gift',w),gMail=$('.g-mail',w),gFrom=$('.g-from',w),gLink=$('.pw-giftlink',w);
@@ -2621,10 +2621,10 @@ window.addEventListener('hashchange',()=>{syncMode();refreshDoors();});
 /* Statistik (anonym) + persönliche Nachricht aus dem Sheet. Abschalten: index.html#ohne-statistik · wieder an: #mit-statistik */
 (function(){
   if(location.hash==='#ohne-statistik'||location.hash==='#mit-statistik'){ST.noStats=location.hash==='#ohne-statistik'?1:0;save();history.replaceState(null,'',location.pathname+location.search);
-    setTimeout(()=>toast(ST.noStats?'✦ Анонімну статистику вимкнено.':'✦ Анонімну статистику знову ввімкнено.'),800);}
+    setTimeout(()=>toast(ST.noStats?'✦ Надсилання прогресу вимкнено.':'✦ Надсилання прогресу знову ввімкнено.'),800);}
   let last=0,pend=null,busy=false;
   const sig=t=>{let x=5381;for(let i=0;i<t.length;i++)x=((x<<5)+x+t.charCodeAt(i))|0;return (x>>>0).toString(36);};
-  async function ask(){if(busy||Date.now()-last<120000||TESTMODE()||(ST.noStats&&!ST.code))return;busy=true;last=Date.now();
+  async function ask(){if(busy||Date.now()-last<120000||TESTMODE()||!ST.code)return;busy=true;last=Date.now();
     const data={deviceId:deviceId()};
     if(ST.noStats)data.nostat=1;else{data.opened=Object.keys(ST.opened||{}).map(Number);data.done=Object.keys(ST.done||{}).map(Number);data.pw=ST.pwN||0;data.pwd=ST.pwD||0;data.pwb=ST.pwB||0;data.pwg=ST.pwG||0;data.mob=matchMedia('(pointer:coarse)').matches;}
     if(ST.code)data.code=ST.code;
