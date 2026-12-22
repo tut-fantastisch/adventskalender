@@ -2218,7 +2218,7 @@ function paywall(d,msg,reEnter,giftOnly){ST.pwN=(ST.pwN||0)+1;if(d)ST.pwD=(ST.pw
     const code=inp.value.trim().toUpperCase();if(code.length<8){m.className='pw-msg';m.textContent='Введи код повністю, наприклад HDT-1A2B-3C0D.';return;}
     actB.disabled=true;m.className='pw-msg';m.textContent='Перевіряємо …';
     try{const r=await api('activate',{code,deviceId:deviceId()});
-      if(r.ok){clearDoorCache();ST.code=r.code||code;save();m.className='pw-msg good';m.textContent='✦ Код активовано!';sfx('star');toast('✦ Повна версія відкрита!');setTimeout(()=>{refreshFullBtn();if(d)openModal(d);else closeModal();},700);return;}
+      if(r.ok){clearDoorCache();ST.code=r.code||code;save();if(window.syncNow)setTimeout(syncNow,1200);m.className='pw-msg good';m.textContent='✦ Код активовано!';sfx('star');toast('✦ Повна версія відкрита!');setTimeout(()=>{refreshFullBtn();if(d)openModal(d);else closeModal();},700);return;}
       m.textContent=r.error==='invalid_code'?'Такого коду немає. Перевір, будь ласка, ще раз.':r.error==='code_limit'?'Цей код сьогодні вже активували на багатьох пристроях. Спробуй завтра або напиши нам 💌':r.error==='too_many'?'Забагато спроб. Спробуй через годину.':r.error==='season_over'?'Сезон уже завершився.':'Не вдалося перевірити код. Спробуй ще раз.';
     }catch(e){m.textContent='Немає з’єднання із сервером. Спробуй ще раз.';}
     actB.disabled=false;};
@@ -2622,7 +2622,7 @@ window.addEventListener('hashchange',()=>{syncMode();refreshDoors();});
 /* Statistik (anonym) + persönliche Nachricht aus dem Sheet. Abschalten: index.html#ohne-statistik · wieder an: #mit-statistik */
 (function(){
   if(location.hash==='#ohne-statistik'||location.hash==='#mit-statistik'){ST.noStats=location.hash==='#ohne-statistik'?1:0;save();history.replaceState(null,'',location.pathname+location.search);
-    setTimeout(()=>toast(ST.noStats?'✦ Надсилання прогресу вимкнено.':'✦ Надсилання прогресу знову ввімкнено.'),800);}
+    setTimeout(()=>toast(ST.noStats?'✦ Надсилання прогресу вимкнено. Зірочки більше не синхронізуються між пристроями.':'✦ Надсилання прогресу знову ввімкнено.'),800);}
   let last=0,pend=null,busy=false;
   const sig=t=>{let x=5381;for(let i=0;i<t.length;i++)x=((x<<5)+x+t.charCodeAt(i))|0;return (x>>>0).toString(36);};
   async function ask(){if(busy||Date.now()-last<120000||TESTMODE()||!ST.code)return;busy=true;last=Date.now();
@@ -2630,8 +2630,16 @@ window.addEventListener('hashchange',()=>{syncMode();refreshDoors();});
     if(ST.noStats)data.nostat=1;else{data.opened=Object.keys(ST.opened||{}).map(Number);data.done=Object.keys(ST.done||{}).map(Number);data.pw=ST.pwN||0;data.pwd=ST.pwD||0;data.pwb=ST.pwB||0;data.pwg=ST.pwG||0;data.mob=matchMedia('(pointer:coarse)').matches;}
     if(ST.code)data.code=ST.code;
     try{const r=await api('ping',data);
+      if(r&&r.ok&&r.sync)mergeSync(r.sync);
       if(r&&r.ok&&r.msg){const k=sig(r.msg+'|'+(r.door||0));if(ST.helloSeen!==k){pend={msg:r.msg,door:r.door||0,k};show();}}}catch(e){}
     busy=false;}
+  /* stars from the other devices of this code (the server keeps the union) */
+  function mergeSync(s){if(TESTMODE())return;let ch=0,n=0;const ok=d=>d>=1&&d<=24;
+    (s.o||[]).map(Number).filter(ok).forEach(d=>{if(!ST.opened[d]){ST.opened[d]=1;ch=1;}});
+    (s.d||[]).map(Number).filter(ok).forEach(d=>{if(!ST.done[d]){ST.done[d]=1;ch=1;n++;}});
+    if(!ch)return;save();refreshDoors();
+    if(n){const t=Object.keys(ST.done).length,w=t%10===1&&t%100!==11?'зірочка':t%10>=2&&t%10<=4&&(t%100<12||t%100>14)?'зірочки':'зірочок';setTimeout(()=>toast(`✦ На твоєму небі вже ${t} ${w}`),600);}}
+  window.syncNow=()=>{last=0;ask();};
   function show(){if(!pend)return;if($('#modal').classList.contains('show')||$('.hello-bg')){setTimeout(show,3000);return;}
     const p=pend;pend=null;const L=(ua,de)=>ST.ua?ua:de;const can=p.door&&unlocked(p.door);
     const bg=h(`<div class="hello-bg" role="dialog" aria-modal="true" aria-label="Post für dich"><div class="hello-card"><svg class="hello-k" viewBox="62 8 76 164" aria-hidden="true">${kruemel(100,0,1)}</svg><p class="hello-from">✉ Post für dich</p><p class="hello-txt"></p><div class="hello-re"><button type="button" class="hello-open">${L('✍ Відповісти','✍ Antworten')}</button><div class="hello-reb" hidden><textarea maxlength="1000" lang="${L('uk','de')}" rows="2" placeholder="${L('Твоя відповідь …','Deine Antwort …')}" aria-label="${L('Твоя відповідь','Deine Antwort')}"></textarea><button type="button" class="btn ghost hello-send" disabled>${L('Надіслати ✦','Senden ✦')}</button></div><p class="hello-sent" lang="${L('uk','de')}" hidden>${L('✓ Надіслано 📤 Дякуємо за відповідь ✦','✓ Gesendet 📤 Danke für deine Antwort ✦')}</p></div><div class="hello-row">${can?`<button type="button" class="btn hello-go">✦ Zum Türchen ${p.door}</button>`:''}<button type="button" class="btn ghost hello-ok">Danke ✦</button></div></div></div>`);
@@ -2725,7 +2733,7 @@ if(location.hash==='#zugang'&&!winter())setTimeout(openAccess,400);
   const code=m[1].toUpperCase();if(ST.code===code)return;
   toast('Активуємо твій код …');
   api('activate',{code,deviceId:deviceId()}).then(r=>{
-    if(r.ok){clearDoorCache();ST.code=r.code||code;save();refreshDoors();sfx('star');toast('✦ Повна версія відкрита на цьому пристрої!');burst(innerWidth/2,innerHeight/3,26);}
+    if(r.ok){clearDoorCache();ST.code=r.code||code;save();refreshDoors();if(window.syncNow)setTimeout(syncNow,1200);sfx('star');toast('✦ Повна версія відкрита на цьому пристрої!');burst(innerWidth/2,innerHeight/3,26);}
     else toast(r.error==='invalid_code'?'Код не знайдено. Перевір лист або напиши нам.':'Не вдалося активувати код. Спробуй ще раз або введи його вручну.');
   }).catch(()=>toast('Немає з’єднання із сервером. Спробуй ще раз.'));})();
 if(!ST.uaHint&&ST.ua&&location.hash!=='#zugang'){setTimeout(()=>{toast('UA-підказки можна вимкнути кнопкою «UA» вгорі ↗');ST.uaHint=1;save();},1800);}
