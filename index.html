@@ -2635,7 +2635,7 @@ window.addEventListener('hashchange',()=>{syncMode();refreshDoors();});
     setTimeout(()=>toast(ST.noStats?'✦ Надсилання прогресу вимкнено. Зірочки більше не синхронізуються між пристроями.':'✦ Надсилання прогресу знову ввімкнено.'),800);}
   let last=0,pend=null,busy=false;
   const sig=t=>{let x=5381;for(let i=0;i<t.length;i++)x=((x<<5)+x+t.charCodeAt(i))|0;return (x>>>0).toString(36);};
-  async function ask(){if(busy||Date.now()-last<120000||TESTMODE()||!ST.code)return;busy=true;last=Date.now();
+  async function ask(){if(busy||Date.now()-last<30000||TESTMODE()||!ST.code)return;busy=true;last=Date.now();
     const data={deviceId:deviceId()};
     if(ST.noStats)data.nostat=1;else{data.opened=Object.keys(ST.opened||{}).map(Number);data.done=Object.keys(ST.done||{}).map(Number);data.pw=ST.pwN||0;data.pwd=ST.pwD||0;data.pwb=ST.pwB||0;data.pwg=ST.pwG||0;data.mob=matchMedia('(pointer:coarse)').matches;}
     if(ST.code)data.code=ST.code;
@@ -2667,7 +2667,7 @@ window.addEventListener('hashchange',()=>{syncMode();refreshDoors();});
     setTimeout(()=>{const r=$('.hello-card',bg).getBoundingClientRect();burst(r.left+r.width/2,r.top+30,18);($('.hello-go',bg)||$('.hello-ok',bg)).focus({preventScroll:true});},350);}
   setTimeout(ask,1500);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)ask();});
-  window.addEventListener('focus',ask);})();
+   window.addEventListener('focus',ask);setInterval(()=>{if(!document.hidden)ask();},90000);})();
 /* Rückmeldung am Ende von Türchen 24 (Türchen 24 ruft feedbackBox() auf, wenn es sie gibt) */
 window.feedbackBox=function(){const U=!!ST.ua,L=(ua,de)=>U?ua:de;
   const w=h(`<div class="fb24 fb24-min" lang="${L('uk','de')}"><button type="button" class="hello-open fb24-open">${L('💌 Захочеш – напиши нам пару слів','💌 Wenn du magst – schreib uns ein paar Worte')}</button><div class="fb24-in" hidden><p>${L('Що сподобалося, а що варто змінити? Нам важливе кожне слово 🫶 Можна й німецькою 😉','Was hat dir gefallen, was können wir besser machen? Jedes Wort ist uns wichtig 🫶 Du kannst auch auf Ukrainisch schreiben.')}</p><div class="fb24-form"><textarea maxlength="1000" rows="4" placeholder="${L('Твоє повідомлення …','Deine Nachricht …')}" aria-label="${L('Твоє повідомлення','Deine Nachricht')}"></textarea><label class="fb24-ok"><input type="checkbox"> ${L('Можна показати мій відгук іншим (без імені)','Du darfst mein Feedback anderen zeigen (ohne Namen)')}</label><div class="row" style="justify-content:center"><button type="button" class="btn fb24-send" disabled>${L('Надіслати ✦','Senden ✦')}</button></div><p class="fb"></p></div></div><p class="fb24-done" hidden>${L('✓ Дякуємо! Твій відгук уже в нас ✦','✓ Danke! Dein Feedback ist bei uns angekommen ✦')}</p></div>`);
