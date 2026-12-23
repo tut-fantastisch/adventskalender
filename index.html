@@ -2079,7 +2079,7 @@ function loadPaid(d,body,doneFn){
     if(res.ok&&res.content){cacheDoor(d,res.content);show(res.content);return;}
     body.innerHTML='';
     if(res.ok)body.append(note('Це віконце ще готується. Зазирни трохи пізніше! ✦'));
-    else if(res.error==='device')body.append(paywall(d,'Твій код зараз активний на 3 інших пристроях, тому тут доступ завершився. Введи код ще раз, щоб знову відкрити календар на цьому пристрої.',true));
+    else if(res.error==='device')body.append(paywall(d,'❄️ Код уже вписано – просто натисни «Активувати», і календар знову відкриється. Твої зірочки на місці ✦',true));
     else if(res.error==='invalid_code'){ST.code='';save();clearDoorCache();body.append(paywall(d,'Цей код більше не дійсний. Якщо це помилка – напиши нам.'));}
     else if(res.error==='not_yet')body.append(note(TESTMODE()?'🧪 Testmodus: Das Datum ist nur auf diesem Gerät simuliert – der Server kennt das echte Datum. Für den Test bitte bei deinem Code in der Tabelle (Spalte note) „preview“ eintragen.':'Це віконце відкриється опівночі за київським часом. 🌙'));
     else if(res.error==='season_over')body.append(note('Сезон 2026/27 завершився. Дякую, що була/був з нами! ✦'));
