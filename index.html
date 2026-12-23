@@ -2361,7 +2361,7 @@ async function claimPending(){
   try{const r=await api('claim',{order:p.order,deviceId:deviceId()});
     if(r.ok&&r.code){
       try{localStorage.setItem(PENDING_KEY,JSON.stringify({...p,done:{code:r.code,mailLater:!!r.mailLater}}));}catch(e){}
-      ST.code=r.code;save();clearDoorCache();
+      ST.code=r.code;save();clearDoorCache();if(window.syncNow)setTimeout(syncNow,1200);
       refreshFullBtn();refreshDoors&&refreshDoors();
       if(curDay&&!dayData(curDay).render)openModal(curDay);else if($('#modal').classList.contains('show')&&$('#sheet .paywall'))closeModal();
       if(showParked(PENDING_KEY)){sfx('star');burst(innerWidth/2,innerHeight/3,30);}
