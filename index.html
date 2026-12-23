@@ -1092,6 +1092,14 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .pw-peek .pw-key::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:16px;margin-left:-4px;background:#4a2a12;clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
 @keyframes pkPulse{0%,100%{box-shadow:0 3px 8px rgba(0,0,0,.35),0 0 0 0 rgba(246,220,140,.6)}50%{box-shadow:0 3px 8px rgba(0,0,0,.35),0 0 0 10px rgba(246,220,140,0)}}
 </style>
+   <style>/* missing stars + star marks + heute label */
+.status .tn.tm{font-size:1.08em;font-weight:600;text-shadow:none;color:#9c2f2a;border-bottom:2px dotted #c99a3e;padding:0 .2em;margin:0}
+.status .msep{color:#b08d4a;margin:0 .15em}.status .missl{white-space:nowrap}
+.door .inside .ok{font-size:1.35rem;right:7px;bottom:4px;line-height:1}
+.door.solved .inside .ok{color:#ffd77a;text-shadow:0 0 6px rgba(255,214,120,.9),0 0 14px rgba(255,190,80,.55)}
+.door.open:not(.solved) .inside .ok{animation:none;color:#e8c56f;opacity:.7;text-shadow:none}
+.door.today.open::after{left:auto;right:3px;transform:none;font-size:.95rem;padding:.04em .55em .1em}
+</style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -1995,7 +2003,7 @@ function buildGrid(){
 function refreshDoors(){
   $$('.door').forEach(b=>{const d=+b.dataset.d,u=unlocked(d);
     b.classList.toggle('locked',!u);b.classList.toggle('open',u&&!!ST.opened[d]);b.classList.toggle('today',isToday(d)&&u);b.classList.toggle('start',d===1&&u&&!ST.opened[1]&&!isToday(1));b.classList.toggle('avail',u&&!ST.opened[d]);
-    $('.ok',b).hidden=!ST.done[d];b.classList.toggle('solved',!!ST.done[d]);if(!b.style.getPropertyValue('--dl'))b.style.setProperty('--dl',(-((d*2.9)%7)).toFixed(1)+'s');
+    {const ok=$('.ok',b);ok.hidden=!(ST.done[d]||(u&&ST.opened[d]&&(ST.code||FREE_DOORS.has(d))));ok.textContent=ST.done[d]?'✦':'✧';}b.classList.toggle('solved',!!ST.done[d]);if(!b.style.getPropertyValue('--dl'))b.style.setProperty('--dl',(-((d*2.9)%7)).toFixed(1)+'s');
     b.setAttribute('aria-label',`Türchen ${d}`+(FREE_DOORS.has(d)&&!ST.code?' – kostenlos':'')+(!u?' – noch verschlossen':ST.done[d]?' – gelöst':ST.opened[d]?' – geöffnet':''));});
   document.body.classList.toggle('hascode',!!ST.code);
   const n=Object.keys(ST.done).length,st=$('#status'),nw=now();
@@ -2005,8 +2013,10 @@ function refreshDoors(){
   else if(!unlocked(1)){const k=nightsUntil(1);line=k>40?'❄ Der Kalender hält Winterschlaf. Am 1. Dezember öffnet sich das erste Türchen wieder.':`${schlafen(k)} Am 1. Dezember öffnet sich das erste Türchen.`;}
   else if(nw.getMonth()===11&&nw.getDate()<=24)line=`Heute freut sich Türchen <button type="button" class="tn" data-d="${nw.getDate()}" aria-label="Türchen ${nw.getDate()} öffnen">${nw.getDate()}</button> auf dich.`;
   else line='Alle Türchen sind offen – bis zum 13. Januar. '+seasonWish()[0];
-  st.innerHTML=line!==null?(n?`${line}<br><b>${n}</b> von 24 Sternen leuchten.`:line):FAREWELL(n);
-  const tn=$('.tn',st);if(tn)tn.onclick=()=>{const d=+tn.dataset.d,db=$(`.door[data-d="${d}"]`);if(db)clickDoor(d,db);};
+    const miss=(n&&line!==null)?$$('.door').map(b=>+b.dataset.d).filter(d=>unlocked(d)&&!ST.done[d]&&!isToday(d)&&(ST.code||FREE_DOORS.has(d))).sort((a,b)=>a-b):[];
+  const missL=miss.length?`<br><span class="missl">Noch ohne Stern:</span> ${miss.map(d=>`<button type="button" class="tn tm" data-d="${d}" aria-label="Türchen ${d} öffnen">${d}</button>`).join('<span class="msep" aria-hidden="true">·</span>')}<span class="glua" lang="uk"> (Ще без зірочки)</span>`:'';
+  st.innerHTML=line!==null?(n?`${line}<br><b>${n}</b> von 24 Sternen leuchten.${missL}`:line):FAREWELL(n);
+  $$('.tn',st).forEach(tn=>tn.onclick=()=>{const d=+tn.dataset.d,db=$(`.door[data-d="${d}"]`);if(db)clickDoor(d,db);});
   document.body.classList.toggle('winter',winter());if(winter())clearAudioStore();
   litSky($('#sky svg'));litVillage();document.body.classList.toggle('allDone',n>=24);document.body.classList.toggle('xmasOn',!!ST.done[24]);
   {const left=24-n,W=winter()&&left>0;$('.xmas .xm-de').textContent=W?'Dein Weihnachtsstern leuchtet weiter. Bis zum nächsten Advent! ✦':left<=0?'Alle 24 Türchen geschafft – dein Himmel leuchtet. ✦':`Dein Weihnachtsstern leuchtet! ${left===1?'Ein Türchen wartet':'Noch '+left+' Türchen warten'} bis zum 13. Januar auf dich. ✦`;
