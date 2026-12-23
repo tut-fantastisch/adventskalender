@@ -2251,7 +2251,7 @@ function openMyCode(){
   sh.append(h('<div class="dayhead"><div class="meta"><span class="format">Hinter dem Türchen</span><h2 id="mTitle" lang="uk" style="color:#2f4734">✦ Повна версія активна</h2></div></div>'));
   const dev=deviceId().replace(/-/g,'').slice(0,8);
   const w=h(`<div lang="uk"><div class="mc-card"><p class="mc-lbl">Твій код</p><span class="mc-code"></span><br><button type="button" class="btn mc-copy">📋 Копіювати</button>
-    <p class="mc-txt">Код працює на 3 пристроях. Збережи його, щоб відкрити календар на іншому телефоні чи ноутбуці.</p></div>
+    <p class="mc-txt">Код працює на 3 пристроях (браузерах). Збережи його, щоб відкрити календар на іншому телефоні чи ноутбуці.</p></div>
     <p class="mc-help">Якщо щось не працює – напиши нам у <a href="https://www.threads.com/@tut_fantastisch" target="_blank" rel="noopener">Threads @tut_fantastisch</a> і додай номер цього пристрою: <span class="mc-dev"></span></p></div>`);
   $('.mc-code',w).textContent=ST.code;$('.mc-dev',w).textContent=dev;
   $('.mc-copy',w).onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(ST.code);ok=true;}catch(e){}
@@ -2317,13 +2317,13 @@ function showCodeCard(o){
       <div class="row"><button type="button" class="copylink">Копіювати посилання</button><button type="button" class="copy">Копіювати код</button></div><p class="done" aria-live="polite"></p>
       <p>Подарунковий код: </p><div class="code">${code}</div>
       <p>${o.mailLater?'Копія з кодом прийде тобі на e-mail трохи пізніше – тож збережи код уже зараз.':'Копію з кодом і готовим текстом ми надіслали тобі на e-mail.'}</p>
-      <p class="s">Будь ласка, не відкривай посилання сам(а) – інакше календар активується на твоєму пристрої (код працює на 3 пристроях).</p>`
+      <p class="s">Будь ласка, не відкривай посилання сам(а) – інакше календар активується на твоєму пристрої (код працює на 3 пристроях/браузерах).</p>`
     :o.gift
     ?`<div class="ic">🎁</div><p class="t">Подарунок оплачено!</p><p>Подарунковий код:</p><div class="code">${code}</div>
       <div class="row"><button type="button" class="share">Поділитися</button><button type="button" class="copy">Копіювати код</button></div><p class="done" aria-live="polite"></p>
       <p>${o.mailLater?(to?`Лист для <b>${to}</b> прийде трохи пізніше.`:'Лист прийде трохи пізніше.')+' Хочеш передати подарунок уже зараз? Просто перешли код через «Поділитися».'
         :(to?`Ми надіслали його на <b>${to}</b>.`:'Ми надіслали його на e-mail отримувача.')+' Якщо лист не прийде – просто перешли код сам(а).'}</p>
-      <p class="s">Код – для людини, якій ти даруєш. Не відкривай посилання на своєму пристрої, щоб не забрати в неї місце (код працює на 3 пристроях).</p>`
+      <p class="s">Код – для людини, якій ти даруєш. Не відкривай посилання на своєму пристрої, щоб не забрати в неї місце (код працює на 3 пристроях/браузерах).</p>`
     :`<div class="ic">✦</div><p class="t">Оплату отримано!</p><p>Усі віконця вже відкриті на цьому пристрої. Твій код доступу:</p><div class="code">${code}</div>
       <div class="row"><button type="button" class="copy">Копіювати код</button></div><p class="done" aria-live="polite"></p>
       <p class="s">${o.mailLater?'Лист із кодом прийде трохи пізніше – тож збережи код уже зараз (скопіюй або зроби скриншот).':'Копія коду вже летить на твій e-mail. Про всяк випадок збережи його і тут.'} З цим кодом календар відкривається ще на 2 пристроях: «Повна версія» → «У мене вже є код».</p>`;
