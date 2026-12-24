@@ -1100,6 +1100,16 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .door.open:not(.solved) .inside .ok{animation:none;color:#e8c56f;opacity:.7;text-shadow:none}
 .door.today.open::after{left:auto;right:3px;transform:none;font-size:.95rem;padding:.04em .55em .1em}
 </style>
+   <style>/* gift tag: doors open until 13 January */
+.till{margin:14px auto 2px;text-align:center}
+.till-tag{display:inline-block;position:relative;max-width:min(30em,88%);padding:.5em 1.1em .55em 2.1em;background:linear-gradient(170deg,#fdf5e1,#f2e0b2);border:1px solid #c99a3e;border-radius:4px 16px 16px 4px;transform:rotate(-1.8deg);box-shadow:3px 4px 0 rgba(201,154,62,.28),0 8px 16px rgba(90,60,20,.12);font-family:'Kalam',cursive;font-size:1.08rem;line-height:1.35;color:#4a2f17;text-wrap:balance}
+.till-tag b{color:#9c2f2a}
+.till-tag::before{content:'';position:absolute;left:.75em;top:50%;width:.62em;height:.62em;margin-top:-.31em;border-radius:50%;background:#f6ecd4;border:1.5px solid #c99a3e;box-shadow:inset 1px 1px 2px rgba(0,0,0,.15)}
+.till-tag::after{content:'';position:absolute;left:-1.1em;top:50%;width:1.7em;height:2px;background:#a8322a;transform:rotate(-16deg);transform-origin:right}
+.ua-on .till-ua{display:block;margin-top:.15em;font-family:'Literata',Georgia,serif;font-size:.92rem;line-height:1.35}
+@media (prefers-reduced-motion:no-preference){.till-tag{animation:tillSwing 5s ease-in-out infinite;transform-origin:0 50%}}
+@keyframes tillSwing{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(-.6deg)}}
+</style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -1189,6 +1199,7 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
     <div class="ribbon"><h1><span class="t1">Hinter</span> <span class="t2">dem</span> <em>Türchen</em></h1></div>
     <p class="slogan" lang="uk">✦ Трохи дитячої радості для дорослих</span> :)</p>
     <p class="sub">2&nbsp;bis&nbsp;7&nbsp;Minuten täglich bis Heiligabend.</p>
+         <p class="till" id="till" hidden></p>
     <p class="divider" aria-hidden="true">✦ ❦ ✦</p>
     <p class="status" id="status"></p>
     <p class="fullv" id="fullv"><button type="button" class="howto-btn" id="howBtn" lang="uk">ⓘ Як це працює?</button><button type="button" class="fv-btn" id="fvBtn"></button><button type="button" class="howto-btn gift-btn" id="giftBtn" lang="uk" hidden>🎁 Подарувати</button></p>
@@ -2275,13 +2286,13 @@ function openHowTo(){
   sh.append(h('<div class="dayhead"><div class="meta"><span class="format">Hinter dem Türchen · ❄️</span><h2 id="mTitle" lang="uk">🎄 Як це працює</h2></div></div>'));
   const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
   const w=h(`<ul class="howto" lang="uk">
-    <li><span class="ic">🗓</span><span><b>Щодня одне віконце – маленька пригода на 2–7 хвилин.</b> З 1 по 24 грудня відкривається одне нове віконце – не раніше своєї дати (опівночі за київським часом). Пропущені віконця залишаються відкритими.</span></li>
+    <li><span class="ic">🗓</span><span><b>Щодня одне віконце – маленька пригода на 2–7 хвилин.</b> З 1 по 24 грудня відкривається одне нове віконце – не раніше своєї дати (опівночі за київським часом). Пропущені віконця залишаються відкритими, а з 24 грудня всі 24 віконця доступні до 13 січня включно.</span></li>
     <li><span class="ic" style="color:var(--red2)">✦</span><span><b>Зірки й віконця.</b> За кожне пройдене віконце на твоєму небі загоряється зірка, а в селі – вікно. На Святвечір небо засяє повністю.</span></li>
     <li><span class="ic">🎁</span><span><b>Віконця <button type="button" style="background:rgba(212,166,74,.24);border:none;padding:1px 5px;border-radius:3px;font:inherit;font-weight:700;color:var(--red,#1a3a2c);text-decoration:underline;text-decoration-color:#c99a3e;text-underline-offset:2px;cursor:pointer;-webkit-tap-highlight-color:transparent" onclick="goDoor(1)">1</button>, <button type="button" style="background:rgba(212,166,74,.24);border:none;padding:1px 5px;border-radius:3px;font:inherit;font-weight:700;color:var(--red,#1a3a2c);text-decoration:underline;text-decoration-color:#c99a3e;text-underline-offset:2px;cursor:pointer;-webkit-tap-highlight-color:transparent" onclick="goDoor(2)">2</button> та <button type="button" style="background:rgba(212,166,74,.24);border:none;padding:1px 5px;border-radius:3px;font:inherit;font-weight:700;color:var(--red,#1a3a2c);text-decoration:underline;text-decoration-color:#c99a3e;text-underline-offset:2px;cursor:pointer;-webkit-tap-highlight-color:transparent" onclick="goDoor(3)">3</button> безкоштовні.</b> Повна версія з усіма 24 віконцями – ${PRICE_LABEL} за сезон 2026/27. <button type="button" class="howto-btn hb-full">Детальніше</button></span></li>
     <li><span class="ic">🇺🇦</span><span><b>Українські підказки</b> вмикаються й вимикаються кнопкою «UA» вгорі, звук – кнопкою «♪ Klang».</span></li>
     <li><span class="ic">📱</span><span><b>На головний екран:</b> ${ios?'«Поділитися» <span aria-hidden="true">⬆︎</span> → «На початковий екран».':'меню браузера ⋮ → «Додати на головний екран».'} Так віконце дня завжди під рукою.</span></li>
     <li><span class="ic">🌐</span><span><b>Потрібен інтернет.</b> Календар працює лише з підключенням до інтернету: віконця й аудіо завантажуються під час відкриття.</span></li>
-    <li><span class="ic">💾</span><span><b>Твій прогрес</b> зберігається лише в цьому браузері на цьому пристрої.</span></li>
+    <li><span class="ic">💾</span><span><b>Твій прогрес</b> зберігається в цьому браузері. З повною версією твої зірочки з'являються на всіх пристроях, де введено твій код.</span></li>
     <li><span class="ic">🌙</span><span><b>Кольори виглядають дивно?</b> Деякі браузери (напр. Samsung Internet) або доповнення на кшталт Dark Reader примусово роблять сайти темними. Вимкни темний режим для цього сайту – і календар засяє, як задумано ✦</span></li>
   </ul>`);
   sh.append(w);
@@ -2292,7 +2303,17 @@ function openHowTo(){
 
 /* Nach dem letzten Türchen: zurück zum Himmel, Schnee, Weihnachtsgruß */
 function uaWindows(n){const a=n%10,b=n%100;return a===1&&b!==11?'віконце':(a>=2&&a<=4&&(b<12||b>14))?'віконця':'віконець';}
-function finishCalendar(){
+/* gift tag under the title: how long the doors stay open (1 Dec – 13 Jan) */
+function tillBanner(){const el=$('#till');if(!el)return;const nw=now(),m=nw.getMonth(),d=nw.getDate();
+  const on=!winter()&&((m===11&&unlocked(1))||(m===0&&d<=13));el.hidden=!on;
+  const sub=$('.hero .sub');if(sub)sub.textContent=(m===11&&d<24)?'2 bis 7 Minuten täglich bis Heiligabend.':'2 bis 7 Minuten pro Türchen.';
+  if(!on)return;let de,ua;
+  if(m===11&&d<24){de='Verpasst? Kein Problem: Alle Türchen bleiben <b>bis 13. Januar</b> offen.';ua='Усі віконця залишаються відкритими до 13 січня – можна наздогнати.';}
+  else if(m===0&&d===13){de='<b>Heute</b> ist der letzte Tag – alle 24 Türchen sind noch offen.';ua='Сьогодні останній день – усі 24 віконця ще відкриті.';}
+  else if(m===0&&d>=7){const k=14-d;de=`Noch <b>${k} Tage</b>: Alle 24 Türchen sind bis 13. Januar offen.`;ua=`Ще ${k} ${k<5?'дні':'днів'}: усі 24 віконця відкриті до 13 січня.`;}
+  else{de='Alle 24 Türchen sind offen – <b>bis 13. Januar</b> ✦';ua='Усі 24 віконця відкриті до 13 січня.';}
+  el.innerHTML=`<span class="till-tag"><span class="till-de">${de}</span><span class="glua till-ua" lang="uk">${ua}</span></span>`;}
+function finishCalendar(){tillBanner();
   closeModal();refreshDoors();
   window.scrollTo({top:0,behavior:'smooth'});
   setTimeout(()=>{sfx('star');snowShower(true);const r=$('.xmas').getBoundingClientRect();burst(innerWidth/2,Math.max(80,r.top+30),34);},700);
