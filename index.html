@@ -2011,7 +2011,7 @@ function buildGrid(){
     b.onclick=()=>clickDoor(d,b);g.append(b);});
   refreshDoors();
 }
-function refreshDoors(){
+function refreshDoors(){tillBanner();
   $$('.door').forEach(b=>{const d=+b.dataset.d,u=unlocked(d);
     b.classList.toggle('locked',!u);b.classList.toggle('open',u&&!!ST.opened[d]);b.classList.toggle('today',isToday(d)&&u);b.classList.toggle('start',d===1&&u&&!ST.opened[1]&&!isToday(1));b.classList.toggle('avail',u&&!ST.opened[d]);
     {const ok=$('.ok',b);ok.hidden=!(ST.done[d]||(u&&ST.opened[d]&&(ST.code||FREE_DOORS.has(d))));ok.textContent=ST.done[d]?'✦':'✧';}b.classList.toggle('solved',!!ST.done[d]);if(!b.style.getPropertyValue('--dl'))b.style.setProperty('--dl',(-((d*2.9)%7)).toFixed(1)+'s');
@@ -2313,7 +2313,7 @@ function tillBanner(){const el=$('#till');if(!el)return;const nw=now(),m=nw.getM
   else if(m===0&&d>=7){const k=14-d;de=`Noch <b>${k} Tage</b>: Alle 24 Türchen sind bis 13. Januar offen.`;ua=`Ще ${k} ${k<5?'дні':'днів'}: усі 24 віконця відкриті до 13 січня.`;}
   else{de='Alle 24 Türchen sind offen – <b>bis 13. Januar</b> ✦';ua='Усі 24 віконця відкриті до 13 січня.';}
   el.innerHTML=`<span class="till-tag"><span class="till-de">${de}</span><span class="glua till-ua" lang="uk">${ua}</span></span>`;}
-function finishCalendar(){tillBanner();
+function finishCalendar(){
   closeModal();refreshDoors();
   window.scrollTo({top:0,behavior:'smooth'});
   setTimeout(()=>{sfx('star');snowShower(true);const r=$('.xmas').getBoundingClientRect();burst(innerWidth/2,Math.max(80,r.top+30),34);},700);
