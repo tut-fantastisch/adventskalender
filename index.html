@@ -2616,7 +2616,7 @@ function resetProgress(btn,label,ask){
   if(!btn.dataset.sure){btn.dataset.sure=1;btn.textContent=ask||'Wirklich alles löschen? Noch einmal tippen';btn.classList.add('warn');
     setTimeout(()=>{if(btn.dataset.sure){delete btn.dataset.sure;btn.textContent=label;btn.classList.remove('warn');}},4000);return;}
   delete btn.dataset.sure;btn.textContent=label;btn.classList.remove('warn');
-  ST.opened={};ST.done={};ST.wish='';save();clearSnaps();clearAudioStore();$$('.door').forEach(b=>b.classList.remove('open'));refreshDoors();$('.sky')&&$('.sky').classList.remove('full');toast('↺ Alles zurückgesetzt – der Himmel ist wieder dunkel.');
+  ST.opened={};ST.done={};ST.wish='';if(ST.code&&!TESTMODE()){ST.pendingReset=1;if(window.syncNow)setTimeout(syncNow,300);}save();clearSnaps();clearAudioStore();$$('.door').forEach(b=>b.classList.remove('open'));refreshDoors();$('.sky')&&$('.sky').classList.remove('full');toast('↺ Alles zurückgesetzt – der Himmel ist wieder dunkel.');
 }
 $('#footReset').onclick=e=>resetProgress(e.currentTarget,'↺ Хочу noch einmal!','Точно все скинути? Натисни ще раз');
 $('#tbReset').onclick=e=>resetProgress(e.currentTarget,'↺ Fortschritt zurücksetzen');
@@ -2660,12 +2660,16 @@ window.addEventListener('hashchange',()=>{syncMode();refreshDoors();});
     const data={deviceId:deviceId()};
     if(ST.noStats)data.nostat=1;else{data.opened=Object.keys(ST.opened||{}).map(Number);data.done=Object.keys(ST.done||{}).map(Number);data.pw=ST.pwN||0;data.pwd=ST.pwD||0;data.pwb=ST.pwB||0;data.pwg=ST.pwG||0;data.mob=matchMedia('(pointer:coarse)').matches;}
     if(ST.code)data.code=ST.code;
+      data.se=ST.syncEpoch||0;if(ST.pendingReset)data.rs=1;
     try{const r=await api('ping',data);
       if(r&&r.ok&&r.sync)mergeSync(r.sync);
       if(r&&r.ok&&r.msg){const k=sig(r.msg+'|'+(r.door||0));if(ST.helloSeen!==k){pend={msg:r.msg,door:r.door||0,k};show();}}}catch(e){}
     busy=false;}
   /* stars from the other devices of this code (the server keeps the union) */
   function mergeSync(s){if(TESTMODE())return;let ch=0,n=0;const ok=d=>d>=1&&d<=24;
+    if(s.ack||s.reset){delete ST.pendingReset;}
+    if(s.reset){const had=Object.keys(ST.done||{}).length;ST.opened={};ST.done={};ST.wish='';ST.syncEpoch=s.e;save();clearSnaps();$$('.door').forEach(b=>b.classList.remove('open'));$('.sky')&&$('.sky').classList.remove('full');refreshDoors();if(had)setTimeout(()=>toast('↺ Auf deinem anderen Gerät wurde neu angefangen – der Himmel ist wieder dunkel.'),600);return;}
+    if(s.e!==undefined&&ST.syncEpoch!==s.e){ST.syncEpoch=s.e;save();}
     (s.o||[]).map(Number).filter(ok).forEach(d=>{if(!ST.opened[d]){ST.opened[d]=1;ch=1;}});
     (s.d||[]).map(Number).filter(ok).forEach(d=>{if(!ST.done[d]){ST.done[d]=1;ch=1;n++;}});
     if(!ch)return;save();refreshDoors();
