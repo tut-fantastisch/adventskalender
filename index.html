@@ -2023,7 +2023,7 @@ function refreshDoors(){tillBanner();
   else if(winter())line=null;
   else if(!unlocked(1)){const k=nightsUntil(1);line=k>40?'❄ Der Kalender hält Winterschlaf. Am 1. Dezember öffnet sich das erste Türchen wieder.':`${schlafen(k)} Am 1. Dezember öffnet sich das erste Türchen.`;}
   else if(nw.getMonth()===11&&nw.getDate()<=24)line=`Heute freut sich Türchen <button type="button" class="tn" data-d="${nw.getDate()}" aria-label="Türchen ${nw.getDate()} öffnen">${nw.getDate()}</button> auf dich.`;
-  else line='Alle Türchen sind offen – bis zum 13. Januar. '+seasonWish()[0];
+    else line=seasonWish()[0];
     const miss=(n&&line!==null)?$$('.door').map(b=>+b.dataset.d).filter(d=>unlocked(d)&&!ST.done[d]&&!isToday(d)&&(ST.code||FREE_DOORS.has(d))).sort((a,b)=>a-b):[];
   const missL=miss.length?`<br><span class="missl">Noch ohne Stern:</span> ${miss.map(d=>`<button type="button" class="tn tm" data-d="${d}" aria-label="Türchen ${d} öffnen">${d}</button>`).join('<span class="msep" aria-hidden="true">·</span>')}<span class="glua" lang="uk"> (Ще без зірочки)</span>`:'';
   st.innerHTML=line!==null?(n?`${line}<br><b>${n}</b> von 24 Sternen leuchten.${missL}`:line):FAREWELL(n);
