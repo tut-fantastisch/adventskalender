@@ -1110,6 +1110,16 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 @media (prefers-reduced-motion:no-preference){.till-tag{animation:tillSwing 5s ease-in-out infinite;transform-origin:0 50%}}
 @keyframes tillSwing{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(-.6deg)}}
 </style>
+   <style>/* tap-to-translate */
+.tapw{border-bottom:1.5px dotted #c99a3e;cursor:help;-webkit-tap-highlight-color:transparent;border-radius:2px;transition:background .2s}
+.tapw.tapon,span.tapw:hover{background:rgba(212,166,74,.22)}
+.tapw:focus-visible{outline:2px solid #c99a3e;outline-offset:1px}
+#twb{position:fixed;z-index:9999;max-width:min(17em,calc(100vw - 16px));padding:.5em .85em .55em;background:linear-gradient(170deg,#fffaf0,#f6e8c6);border:1px solid #c99a3e;border-radius:10px;box-shadow:0 8px 22px rgba(60,35,15,.25);font-family:'Literata',Georgia,serif;font-size:1rem;line-height:1.35;color:#1f3f8f;animation:twIn .16s ease-out}
+#twb b{display:block;color:#9c2f2a;font-weight:600;margin-bottom:.1em}
+#twb::before{content:'';position:absolute;left:calc(var(--ax,50%) - 7px);top:-7px;width:12px;height:12px;background:#fffaf0;border-left:1px solid #c99a3e;border-top:1px solid #c99a3e;transform:rotate(45deg)}
+#twb.up::before{top:auto;bottom:-7px;transform:rotate(225deg);background:#f6e8c6}
+@keyframes twIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -2313,7 +2323,286 @@ function tillBanner(){const el=$('#till');if(!el)return;const nw=now(),m=nw.getM
   else if(m===0&&d>=7){const k=14-d;de=`Noch <b>${k} Tage</b>: Alle 24 Türchen sind bis 13. Januar offen.`;ua=`Ще ${k} ${k<5?'дні':'днів'}: усі 24 віконця відкриті до 13 січня.`;}
   else{de='Alle 24 Türchen sind offen – <b>bis 13. Januar</b> ✦';ua='Усі 24 віконця відкриті до 13 січня.';}
   el.innerHTML=`<span class="till-tag"><span class="till-de">${de}</span><span class="glua till-ua" lang="uk">${ua}</span></span>`;}
-function finishCalendar(){
+
+/* ---------- tap-to-translate: underlined words show their Ukrainian meaning in a small bubble ---------- */
+/* Word list: German forms | … | Ukrainian meaning. One word per line – edit or add lines freely. */
+const GL_SRC=`
+Abendessen|вечеря
+Abkühlen|охолодження; abkühlen – охолонути
+Achtung|увага!
+Adventskranz|Adventskränze|Adventskranzes|адвентовий вінок
+Adventssonntag|Adventssonntage|неділя Адвенту
+Adventszeit|час Адвенту, передріздвяний час
+Andenken|пам’ятка, сувенір
+Angeberei|хизування, вихваляння
+Anhieb|auf Anhieb – з першого разу
+Anweisungen|Anweisung|інструкція, вказівка
+Arznei|ліки
+Backstube|пекарня (місце, де печуть)
+Barbarazweige|Barbarazweig|гілочки святої Варвари (ставлять у воду 4 грудня)
+Bargeld|готівка
+Becher|кухоль, стаканчик
+Bescherung|вручення подарунків (на Святвечір)
+Bewegung|рух
+Beweise|Beweis|доказ
+Bratwürste|Bratwurst|смажена ковбаска
+Brauch|Bräuche|звичай, традиція
+Briefträger|листоноша
+Bürgerkrieg|громадянська війна
+Bäckerei|пекарня
+Christbaum|Christbaumes|ялинка (різдвяне дерево)
+Christbaumkugeln|Christbaumkugel|ялинкові кульки
+Christkind|Христос-немовля (приносить подарунки)
+Eiszapfen|бурулька
+Einparken|паркування
+Eislaufen|катання на ковзанах
+Elisenlebkuchen|Elisenlebkuchen – найкращий нюрнберзький пряник
+Engel|ангел
+Fabelwesen|казкова істота
+Faden|Fäden|нитка
+Fensterbank|підвіконня
+Feuerzange|вогняні щипці
+Feuerzangenbowle|гарячий пунш із палаючим цукром
+Fliegenpilz|мухомор
+Flocke|Flocken|сніжинка, пластівець
+Flügeln|Flügel|крило
+Früchte|фрукти, плоди
+Gebäck|випічка
+Gedanken|Gedanke|думка
+Gemütliche|gemütlich|gemütliche|gemütlichen|затишний
+Gerücht|чутка
+Gewürzen|Gewürze|Gewürz|прянощі, спеції
+Glasbläser|склодув
+Glasgurke|скляний огірок (ялинкова прикраса)
+Gleichfalls|навзаєм
+Glöckchen|дзвіночок
+Glückskeks|печиво з передбаченням
+Glühwein|глінтвейн
+Glühweinstand|ятка з глінтвейном
+Gönn|gönn dir – дозволь собі, потіш себе
+Graf|граф
+Gurke|огірок
+Handschuhe|рукавички
+Heiligabend|Святвечір (24 грудня)
+Heizung|опалення, батарея
+Hochzeit|весілля
+Holzrad|Holzräder|дерев’яне колесо
+Häuschen|будиночок
+Hügel|пагорб
+Kanne|глечик, кавник
+Kinderheim|Kinderheims|дитячий притулок
+Kinderpunsch|дитячий пунш (без алкоголю)
+Kirchenglocke|церковний дзвін
+Kirchturm|церковна вежа, дзвіниця
+Kirschzweige|Kirschzweig|вишнева гілочка
+Kiste|ящик
+Kleinigkeit|дрібничка
+Knete|knete|kneten|knetest|knetet|місити (тісто)
+Kranz|Kränze|Kranzes|вінок
+Kälte|холод
+Laterne|Laternen|ліхтар
+Laternenanzünder|ліхтарник (той, хто запалює ліхтарі)
+Lebkuchen|пряник
+Lebkuchenherz|Lebkuchenherzen|пряникове серце
+Legende|легенда
+Leiter|драбина
+Lichterkette|гірлянда
+Mandarine|Mandarinen|мандарин
+Mandeln|Mandel|мигдаль
+Marktplatz|ринкова площа
+Mehl|борошно
+Mistelzweig|гілочка омели
+Mitte|середина
+Mütze|шапка
+Nordhalbkugel|Північна півкуля
+Nüsse|Nüssen|Nuss|горіхи
+Ofen|піч, духовка
+Pfand|застава (гроші за чашку)
+Pflanze|рослина
+Plätzchen|різдвяне печиво
+Prüfstand|auf dem Prüfstand – на перевірці
+Prüfbericht|звіт про перевірку
+Rotwein|червоне вино
+Rückseite|зворотний бік
+Schlafanzug|піжама
+Schlange|черга (також: змія)
+Schleife|бант, стрічка
+Schlitten|санки, сани
+Schneeballschlacht|гра в сніжки
+Schneeflocken|Schneeflocke|сніжинка
+Schneewittchen|Білосніжка
+Schokolade|шоколад
+Schrift|почерк, шрифт
+Schuss|mit Schuss – з краплею алкоголю
+Sommersachen|літні речі
+Sorge|Keine Sorge – не хвилюйся
+Sorten|Sorte|сорт, вид
+Spitze|верхівка
+Steckbrief|Steckbriefe|коротке досьє, анкета
+Sternenhimmel|зоряне небо
+Sternschnuppe|падаюча зірка
+Stiefel|чобіт
+Stollen|штолен (різдвяний кекс)
+Streichholz|сірник
+Striezel|старе слово для «штолен»
+Striezelmarkt|Штрітцельмаркт (ярмарок у Дрездені)
+Sturm|буря, шторм
+Stände|Stand|ятка, прилавок
+Süßigkeiten|солодощі
+Tageslicht|денне світло
+Tagundnachtgleiche|рівнодення
+Tannenbaum|Tannenbäume|ялинка
+Tannengrün|ялинове гілля
+Teig|тісто
+Theologe|Theologen|богослов
+Topf|каструля
+Treppe|сходи
+Trägertop|топ на бретельках
+Tüte|пакет, торбинка
+Uhrmacher|годинникар
+Umschlag|конверт
+Urkunde|грамота, документ
+Vase|ваза
+Verkäufer|продавець
+Verspätung|запізнення
+Verzier|verzieren|Verzieren|прикрашати
+Vorfreude|радісне очікування
+Walnüsse|Walnuss|волоські горіхи
+Wechselgeld|решта (гроші)
+Wecker|будильник
+Weihnachtsbaum|ялинка
+Weihnachtsgurke|різдвяний огірок (ялинкова прикраса)
+Weihnachtsmann|Санта-Клаус (Weihnachtsmann)
+Weihnachtsmarkt|Weihnachtsmärkte|Weihnachtsmärkten|різдвяний ярмарок
+Weihnachtsmythen|різдвяні міфи
+Wichtel|гном, ельф
+Wichteln|таємний Санта (гра в подарунки)
+Wintersonnenwende|зимове сонцестояння
+Wollsocken|вовняні шкарпетки
+Zaunkönig|волове очко (маленька пташка)
+Zeichnung|малюнок
+Zettel|записка, папірець
+Zimt|кориця
+Zucker|цукор
+Zuckerhut|цукрова голова
+Zufall|випадок, збіг
+Zweig|Zweige|гілочка
+abgefahren|поїхав, відправився
+abschneiden|abschneidet|відрізати
+aneinander|одне про одного
+angezogen|вдягнений
+angezündet|anzünden|anzündet|zündet|zünden|Zündest|zündest|запалювати
+anstoßen|цокатися
+aufgepasst|будь уважним!
+ausgehungerten|знесилений голодом
+ausrollen|розкачати (тісто)
+ausstechen|sticht|вирізати (формочкою)
+begegnet|зустрічає, трапляється
+begeistert|у захваті
+bekam|отримав
+berühmt|відомий
+bestellen|bestellt|Bestellt|замовляти
+betont|betonte|наголошений
+biss|gebissen|вкусив
+bliesen|видували
+brennende|brennen|горіти
+brummte|буркнув
+dazugeben|додати
+drauflos|сміливо, не думаючи
+duftet|пахне
+durcheinander|переплутано, безладно
+eingepackt|загорнутий, запакований
+eingeschlichen|прокралася, закралася
+enthalten|містити
+erfunden|вигаданий, винайдений
+erwähnt|згадано
+festhielt|тримала (міцно)
+flüstern|flüstert|flüsterte|шепотіти
+freiwillig|добровільно
+gefährlich|gefährliche|gefährliches|небезпечний
+gefühllosen|бездушний
+geschützt|захищений
+gestrickt|selbstgestrickten|сам(а) зв’язаний
+giftig|отруйний
+glänzen|glänzten|блищати
+grinsen|усміхатися (широко)
+guttut|йде на користь, тішить
+heimlich|таємно
+heiraten|одружуватися
+hängte|повісив
+kahler|голий (без листя)
+klingelt|klingelte|дзвонить
+krumm|krumme|кривий
+langweilig|langweiliger|нудний
+lecker|смачний
+leuchten|leuchtet|світити, сяяти
+mischen|змішувати
+mutig|сміливий
+peinlich|незручно, соромно
+pünktlich|pünktlicher|пунктуальний, вчасно
+riecht|пахне
+riesig|величезний
+schmücken|schmückt|прикрашати
+schwitzt|пітніє
+sortiert|розсортований
+spazieren|гуляти
+spontan|спонтанно, одразу
+spüren|spürte|відчувати
+stolz|гордий
+träumerisch|мрійливий
+tränkt|просочує
+tropft|капає
+umgangssprachlich|розмовне
+unregelmäßig|неправильний (про дієслово)
+unsichtbar|невидимий
+verrät|видає, розкриває
+verrühren|розмішати
+verschwand|зник
+versteckt|сховав, захований
+versüßt|підсолоджує, робить приємнішим
+verziert|прикрашений
+vorsichtig|обережно
+weggelaufen|втік
+weinte|плакала
+winzigen|winziges|крихітний
+zugleich|водночас
+zusammenhalten|триматися разом
+Übermorgen|післязавтра
+Überraschung|Überraschungen|сюрприз
+`;
+const GLOSS={};
+GL_SRC.trim().split('\n').forEach(l=>{const p=l.split('|').map(x=>x.trim());const ua=p.pop();p.forEach(w=>{if(!w)return;GLOSS[w]=ua;if(w[0]===w[0].toLowerCase()&&w[0]!==w[0].toUpperCase())GLOSS[w[0].toUpperCase()+w.slice(1)]=GLOSS[w[0].toUpperCase()+w.slice(1)]||ua;});});
+let GL_RX=null;
+   function glRx(){if(GL_RX)return GL_RX;const k=Object.keys(GLOSS).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));GL_RX=k.length?new RegExp('(?<![\\p{L}\\p{N}])('+k.join('|')+')(?![\\p{L}\\p{N}])','gu'):null;return GL_RX;}
+const GL_SKIP='script,style,svg,textarea,input,select,option,.glua,.tapw,.matcher,.vocab,.nogl,.close,.dayhead .format';
+function glossify(root){
+  if(!root||!root.querySelectorAll)return;
+  /* word glosses written into the doors (.gl + .glua) become tappable too – German stays in front */
+  root.querySelectorAll('.gl').forEach(g=>{const u=g.querySelector(':scope > .glua');if(!u||g.classList.contains('tapw'))return;g.dataset.ua=u.textContent.trim().replace(/^\(\s*|\s*\)$/g,'');u.remove();g.classList.add('tapw');g.tabIndex=0;g.setAttribute('role','button');});
+  const rx=glRx();if(!rx)return;
+  const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){const p=n.parentElement;if(!p||!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;if(p.closest(GL_SKIP))return NodeFilter.FILTER_REJECT;const ia=p.closest('button,[role=button],a,label,[onclick],[contenteditable]');if(ia&&(!ia.matches('.opt')||ia.textContent.trim().split(/\s+/).length<3))return NodeFilter.FILTER_REJECT;/* in answers only longer phrases: single-word answers are the task itself */return NodeFilter.FILTER_ACCEPT;}});
+  const list=[];while(tw.nextNode())list.push(tw.currentNode);
+  list.forEach(n=>{const t=n.nodeValue;rx.lastIndex=0;if(!rx.test(t))return;rx.lastIndex=0;const f=document.createDocumentFragment();let i=0,m;
+    while((m=rx.exec(t))){if(m.index>i)f.append(t.slice(i,m.index));const s=document.createElement('span');s.className='tapw';s.tabIndex=0;s.setAttribute('role','button');s.dataset.ua=GLOSS[m[1]];s.textContent=m[1];f.append(s);i=m.index+m[1].length;}
+    if(i<t.length)f.append(t.slice(i));n.replaceWith(f);});
+}
+(()=>{let bub=null,cur=null;
+  const hide=()=>{if(bub)bub.hidden=true;if(cur)cur.classList.remove('tapon');cur=null;};
+      const show=el=>{if(!bub){bub=document.createElement('div');bub.id='twb';bub.setAttribute('role','tooltip');bub.setAttribute('aria-live','polite');document.body.append(bub);}
+    if(cur===el){hide();return;}hide();cur=el;el.classList.add('tapon');
+    bub.innerHTML='';const de=document.createElement('b');de.textContent=el.dataset.de||el.textContent.replace(/\s+/g,' ').trim();const ut=el.dataset.ua;bub.append(de);if(ut&&ut!=='undefined'){const ua=document.createElement('span');ua.lang='uk';ua.textContent=ut;bub.append(ua);}bub.hidden=false;
+    const r=el.getBoundingClientRect(),bw=bub.offsetWidth,bh=bub.offsetHeight;let x=r.left+r.width/2-bw/2;x=Math.max(8,Math.min(innerWidth-bw-8,x));let y=r.bottom+10,up=false;if(y+bh>innerHeight-8){y=r.top-bh-10;up=true;}
+    bub.style.left=x+'px';bub.style.top=y+'px';bub.classList.toggle('up',up);bub.style.setProperty('--ax',(r.left+r.width/2-x)+'px');
+     if(el.dataset.front!=null&&el.parentNode&&el!==el.parentNode.lastElementChild)el.parentNode.appendChild(el);/* pictures: the tapped thing comes to the front */
+    if(!ST.twHint){ST.twHint=1;save();}};
+  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.tapw');if(t){e.preventDefault();e.stopPropagation();show(t);return;}if(bub&&!bub.hidden&&!(e.target.closest&&e.target.closest('#twb')))hide();},true);
+  document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.tapw');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();show(t);}else if(e.key==='Escape')hide();},true);
+      document.addEventListener('scroll',hide,true);addEventListener('resize',hide);
+  const sheet=document.getElementById('sheet');let q=null;
+  if(sheet)new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=null;glossify(sheet);
+    if(!ST.twHint&&sheet.querySelector('.tapw')&&!sheet.dataset.twh){sheet.dataset.twh='1';setTimeout(()=>toast('✦ Unterstrichene Wörter antippen = Übersetzung'),900);}});}).observe(sheet,{childList:true,subtree:true});
+})();
+   function finishCalendar(){
   closeModal();refreshDoors();
   window.scrollTo({top:0,behavior:'smooth'});
   setTimeout(()=>{sfx('star');snowShower(true);const r=$('.xmas').getBoundingClientRect();burst(innerWidth/2,Math.max(80,r.top+30),34);},700);
