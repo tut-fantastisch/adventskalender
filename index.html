@@ -564,7 +564,7 @@ a.mark{text-decoration:none;-webkit-tap-highlight-color:transparent}
 @media (max-width:430px){.ribbon::before,.ribbon::after{width:18px}.ribbon::before{left:-12px}.ribbon::after{right:-12px}}
 
 .board{margin-top:22px;padding:clamp(10px,2.4vw,20px) clamp(10px,2.4vw,20px) 0;border-radius:2px;
- background:radial-gradient(circle, rgba(255,255,255,.55) 1px, transparent 1.6px) 0 0/14px 18px, linear-gradient(#4f6d86 0%,#7d97a8 45%,#c9d2cf 72%,#efe8d6 100%);
+ background:radial-gradient(circle, rgba(255,255,255,.55) 1px, transparent 1.6px) 0 0/14px 18px, linear-gradient(#8d9fb0 0%,#7180a0 38%,#4f5384 70%,#33325f 88%,#2a2950 100%);
  box-shadow:inset 0 0 0 2px var(--red2),inset 0 0 0 5px #efe0bc,inset 0 0 0 6px var(--gold),0 2px 6px rgba(59,42,26,.3)}
 .village path{fill:#33495a}
 
@@ -1125,8 +1125,8 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .door.w2:not(.h2) .fi,.door.h2:not(.w2) .fi{width:46px;height:46px}
 .door .front{gap:4px}
 .door .inside svg.tb{width:62%;max-width:92px;max-height:78%;filter:drop-shadow(0 0 1.5px #ffe2a0) drop-shadow(0 0 9px rgba(255,214,120,.75))}
-#strasse{position:relative;z-index:1;margin-top:-4px;display:block;width:100%;height:auto;aspect-ratio:1000/150;max-height:none}
-@media (max-width:760px){#strasse{aspect-ratio:auto;height:104px}.door .fi{width:36px;height:36px}}
+#strasse{--rp:calc(clamp(10px,2.4vw,20px) - 6px);position:relative;z-index:1;margin:4px calc(-1*var(--rp)) 0;border-bottom:6px solid transparent;display:block;width:calc(100% + 2*var(--rp));max-width:none;height:68px;max-height:none;background:linear-gradient(rgba(46,45,88,.35),#2e2d58 30%,#2a2950) padding-box}
+@media (max-width:760px){#strasse{height:60px}.door .fi{width:36px;height:36px}}
 .ztuer{position:absolute;left:48.7%;bottom:12.4%;width:16%;min-width:48px;aspect-ratio:1;transform:translateX(-50%);z-index:4;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ztuer svg{display:block;width:100%;height:100%;overflow:visible}
 .ztuer:focus-visible{outline:2px dashed #ffe2a0;outline-offset:2px;border-radius:12px}
@@ -1182,6 +1182,7 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 @media (prefers-reduced-motion:reduce){.vk-ball,.vk-poof,.vk-hop,.vk-tail,.vk-run{animation:none}.vk-poof{opacity:0}}
 
 .arch{background:#5f568c}
+.arch::after,.arch .archsnow{border-radius:inherit}
 .arch::after{content:"";position:absolute;inset:0;z-index:2;background:var(--grain);background-size:180px;pointer-events:none}
 .scene .win .w{fill:#46506e;transition:fill 1s}.scene .win.on .w{fill:#ffc64f}
 .arch .scene{margin:0;max-width:none}
@@ -1830,12 +1831,22 @@ const TB={
 const TBK=Object.keys(TB),TBM={};
 function tuerbild(k){if(!TB[k])return '';if(TBM[k])return TBM[k];I.seed(900+TBK.indexOf(k));return TBM[k]=`<svg class="tb" viewBox="-20 -20 40 40" aria-hidden="true">${TB[k]()}</svg>`;}
 /* Häuserreihe unter den Türen, 1000 x 150 */
-function strasse(){I.seed(1212);let g=`<path d="${I.area('M-10 122Q130 104 260 116Q420 128 560 112Q760 100 1010 118V160H-10Z',1)}" fill="#e9e2ea"/>`;
-  const F=[[14,130,60],[182,128,46],[334,130,64],[470,128,40],[650,130,58],[812,128,46],[986,132,66]];F.forEach(([x,y,h],i)=>{if(i%2)g+=fir(x,y,h,'#54755a');});
-  [[36,58,44,'#b5492f','#ecd2a0',{fw:1,smoke:1}],[104,50,38,'#6f8590','#e9c594',{door:'#4f6f5a'}],[204,60,46,'#8a5a3c','#f0dcb0',{fw:1}],[274,46,36,'#b5492f','#e8c18d',{}],[356,56,44,'#6b7d66','#f0dcb0',{fw:1,smoke:1}],[552,56,42,'#b5492f','#ecd2a0',{fw:1,smoke:1}],[672,60,46,'#6f8590','#e9c594',{door:'#8b3b2e'}],[742,48,36,'#8a5a3c','#f0dcb0',{fw:1}],[834,58,44,'#b5492f','#e8c18d',{smoke:1,door:'#4f6f5a'}],[906,54,40,'#6b7d66','#ecd2a0',{fw:1}]].forEach(([x,w,h,r,c,o],i)=>{g+=haus(x,131+(i%3),w,h,r,c,o);});
-  g+=kirche(446,132,1.250);F.forEach(([x,y,h],i)=>{if(!(i%2))g+=fir(x,y+6,h);});
-  g+=`<path d="${I.area('M-10 134Q120 126 270 135Q430 142 600 132Q800 126 1010 136V160H-10Z',.7)}" fill="#fdf5e2"/>`+I.line('M-6 134Q120 126.500 270 135Q430 142 600 132Q800 126.500 1006 136',1,{o:.6});
-  return g.replace(/ class="sc-(win|pulse)"( style="--d:[^"]*")?/g,'').replace(/#fbeccb/g,'#8f9bb0');}
+/* Dorf unter den Türchen: kleine, ruhige Silhouette am Nachthimmel. W = Breite bei Höhe 100. */
+function strasse(W=1000){I.seed(1212);const r=I.r,hinten='#3d3b69',vorn='#1b1934',licht='#e9b45a';
+  const F=(d,c,w=.35)=>`<path d="${I.area(d,w)}" fill="${c}"/>`,fe=(x,y,b=2.200,h=3)=>`<path d="${I.area(`M${x} ${y}H${x+b}V${y+h}H${x}Z`,.12)}" fill="${licht}" opacity=".85"/>`;
+  const hs=(x,w,h,c,li)=>{const y=96,t=y-h,a=t-w*.5;return F(`M${x} ${y}V${t}L${x-2.500} ${t+1}L${x+w/2} ${a}L${x+w+2.500} ${t+1}L${x+w} ${t}V${y}Z`,c)+F(`M${x+w*.7} ${t-w*.12}V${a+1}H${x+w*.7+3.500}V${t-w*.02}Z`,c,.2)+(li||[]).map(k=>fe(x+w*[.24,.6,.42][k],k===2?t-w*.14:t+4)).join('');};
+  const ta=(x,h,c)=>{const y=97,b=h*.23;let d=`M${x} ${y-h}`;for(let i=1;i<=4;i++){const q=y-h+h*i/4.300,s=b*i/4;d+=`L${x+s} ${q}L${x+s*.55} ${q-.6}`;}d+=`L${x+1} ${y-h*.07}V${y}H${x-1}V${y-h*.07}`;for(let i=4;i>=1;i--){const q=y-h+h*i/4.300,s=b*i/4;d+=`L${x-s*.55} ${q-.6}L${x-s} ${q}`;}return F(d+'Z',c,.3);};
+  let g='';const st=Math.round(W/17);
+  for(let i=0;i<st;i++){const x=6+(i+r()*.9)*(W-12)/st,y=33+r()*36,s=i%6===0?1.500:.8;g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s}" fill="#fbe9bd" opacity="${(i%6===0?.85:.35+r()*.3).toFixed(2)}"/>`;}
+  /* hintere Reihe */
+  g+=F(`M-6 82Q${W*.18} 66 ${W*.36} 78Q${W*.56} 88 ${W*.74} 72Q${W*.9} 64 ${W+6} 80V104H-6Z`,hinten,1);
+  for(let x=18,i=0;x<W-22;i++){const z=i%4;if(z===3){g+=ta(x+6,34,hinten);x+=20;}else{const w=[20,16,23][z];g+=hs(x,w,[20,24,18][z],hinten);x+=w+12+r()*8;}}
+  /* vordere Reihe, Kirche in der Mitte */
+  const m=W*.5;g+=F(`M${m-6} 97V62H${m+6}V97ZM${m-8} 63Q${m-2} 57 ${m} 41Q${m+2} 57 ${m+8} 63Z`,vorn)+I.line(`M${m} 42V35M${m-2} 37.500H${m+2}`,1,{c:vorn,wob:.1})+F(`M${m+5} 97V74L${m+16} 64L${m+28} 74V97Z`,vorn)+fe(m-1.200,69,2.400,4)+fe(m+15,80,2.400,4);
+  const M=[[24,15,[0,1]],[0,28],[19,18,[1]],[27,14,[0,2]],[0,22],[0,33],[21,17,[0]],[25,14,[1]],[0,25],[18,19,[0,1]]];
+  [[1,m+38],[-1,m-16]].forEach(([s,x],k)=>{for(let i=k*3;;i++){const q=M[i%M.length],b=q[0]||q[1]*.4;if(s>0?x+b>W-20:x-b<20)break;if(q[0])g+=hs(s>0?x:x-b,q[0],q[1],vorn,q[2]);else g+=ta(s>0?x+b/2:x-b/2,q[1],vorn);x+=s*(b+7+r()*5);}});
+  g+=ta(10,34,vorn)+ta(W-11,38,vorn)+ta(W-24,24,vorn);
+  return g+F(`M-6 94Q${W*.2} 90 ${W*.4} 94Q${W*.62} 97 ${W*.8} 93Q${W*.92} 91 ${W+6} 94V106H-6Z`,vorn,.6);}
 const kugel=(x,y,c)=>I.shape(O(x,y,4),c,{w:1});
 return {O,T,fir,geschenk,fenster,zimmer,mann,frau,wichtel,kugel,haus,kirche,laterne,figur,hund,start,band,umschlag,keks,wichtelFx,wort,wortBild,schlittenHimmel,schlittenBau,schlittenVorn,sackHinten,sackVorn,zahlschild,post3,zimt,anis,zauberTuer,tuerbild,strasse};
 })();
@@ -2148,7 +2159,7 @@ function finaleWishes(){
   return w.length?w:[seasonWish()[0],'Stern für Stern.','Mut ist manchmal ganz leise.'];
 }
 function finaleScene(){
-  const village=$$('.arch .scene').map(e=>e.outerHTML).join('');
+  const village=$$('.arch .scene').map(e=>e.outerHTML).join('').replace(/ clip-path="url\(#bogen\d\)"/g,'').replace(/<clipPath id="bogen\d">.*?<\/clipPath>/g,'');
   const wishes=finaleWishes().map((t,i)=>`<div class="fin-wish" style="--i:${i}">${t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</div>`).join('');
   return `<div class="finale" aria-label="Dein Sternenhimmel über Winterhain">
     <div class="fin-aurora a1"></div><div class="fin-aurora a2"></div><div class="fin-aurora a3"></div>
@@ -3440,7 +3451,7 @@ window.feedbackBox=function(){const U=!!ST.ua,L=(ua,de)=>U?ua:de;
   size();addEventListener('resize',()=>{size();});draw();
 })();
 /* ============ Init ============ */
-$$('.arch .scene').forEach((e,i,l)=>{if(!i)l.art=ART.start();e.innerHTML=l.art[i];});$('.ribbon').prepend(h(`<svg class="bandbild" viewBox="0 0 500 90" preserveAspectRatio="none" aria-hidden="true">${ART.band()}</svg>`));setTimeout(()=>{$('#strasse').innerHTML=ART.strasse();},500);$('#sky').innerHTML=skySvg();
+$$('.arch .scene').forEach((e,i,l)=>{if(!i)l.art=ART.start();/* Bogenform steckt im Bild selbst: Chrome auf Android lässt den runden Ausschnitt der Seite manchmal weg */e.innerHTML=`<clipPath id="bogen${i}"><path d="M0 125.4C0 56.1 67.2 0 150 0S300 56.1 300 125.4V281.500Q300 285 296.500 285H3.500Q0 285 0 281.500Z"/></clipPath><g clip-path="url(#bogen${i})">${l.art[i]}</g>`;});$('.ribbon').prepend(h(`<svg class="bandbild" viewBox="0 0 500 90" preserveAspectRatio="none" aria-hidden="true">${ART.band()}</svg>`));{const s=$('#strasse');let alt=0,uhr;const mal=()=>{const b=s.clientWidth||s.getBoundingClientRect().width,H=parseFloat(getComputedStyle(s).height)-6;if(!b||H<20||Math.abs(b-alt)<2)return;alt=b;const W=Math.round(b/H*70);s.setAttribute('viewBox',`0 30 ${W} 70`);s.innerHTML=ART.strasse(W);};setTimeout(mal,500);addEventListener('resize',()=>{clearTimeout(uhr);uhr=setTimeout(mal,250);});}$('#sky').innerHTML=skySvg();
 applyToggles();buildGrid();claimPending();claimGift();
 /* Samsung Internet im Dunkelmodus färbt Seiten selbst dunkel – das können wir nicht abschalten.
    Darum ein kurzer Hinweis, wie man es behebt (nur dort, nur einmal). */
