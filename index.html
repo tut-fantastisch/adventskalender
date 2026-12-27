@@ -954,6 +954,10 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .pw-giftlink[hidden],.pw-gift[hidden],.pw-code[hidden]{display:none}
 .pw-msg{min-height:1.4em;font-size:.95rem;color:var(--red2);margin:.6em 0 0}
 .pw-msg.good{color:var(--ok)}
+.pw-back>:not(.pw-code):not(.pw-peek):not(.pw-other),.pw-back .pw-code summary,.pw-back .pw-small{display:none}
+.pw-why b{font-size:1.2rem}.pw-why p{margin:.4em 0 .9em}
+.pw-other{all:unset;cursor:pointer;display:block;margin:0 auto;padding:.7em;font-size:.95rem;text-decoration:underline;text-underline-offset:3px}
+.pw-other:focus-visible{outline:2px dashed var(--gold)}
 .loading{text-align:center;padding:30px 0;font-family:'IM Fell Double Pica','Old Standard TT','Young Serif',serif;font-style:italic;font-size:1.1rem;color:var(--muted)}
 .loading .ld-star{display:block;font-size:2rem;color:var(--gold);animation:ldspin 1.6s ease-in-out infinite}
 @keyframes ldspin{0%,100%{transform:rotate(0) scale(1);opacity:.6}50%{transform:rotate(72deg) scale(1.25);opacity:1}}
@@ -2515,7 +2519,7 @@ function loadPaid(d,body,doneFn){
     api('door',{code:ST.code,deviceId:deviceId(),day:d}).then(res=>{
       if(res.ok&&res.content&&res.content!==c){cacheDoor(d,res.content);
         if(!touched&&curDay===d){body.style.transition='opacity .25s';body.style.opacity='0';setTimeout(()=>{if(!touched&&curDay===d)show(res.content);body.style.opacity='';},260);}}
-      else if(res.error==='invalid_code'){ST.code='';save();clearDoorCache();refreshFullBtn&&refreshFullBtn();}
+      else if(res.error==='invalid_code'){dropCode();}
       else if(res.error==='device'){try{localStorage.removeItem(DOOR_CACHE+d);}catch(e){}}
     }).catch(()=>{});
     return;}
@@ -2526,7 +2530,7 @@ function loadPaid(d,body,doneFn){
     body.innerHTML='';
     if(res.ok)body.append(note('Це віконце ще готується. Зазирни трохи пізніше! ✦'));
     else if(res.error==='device')body.append(paywall(d,'❄️ Код уже вписано – просто натисни «Активувати», і календар знову відкриється. Твої зірочки на місці ✦',true));
-    else if(res.error==='invalid_code'){ST.code='';save();clearDoorCache();body.append(paywall(d,'Цей код більше не дійсний. Якщо це помилка – напиши нам.'));}
+    else if(res.error==='invalid_code'){dropCode();body.append(paywall(d));}
     else if(res.error==='not_yet')body.append(note(TESTMODE()?'🧪 Testmodus: Das Datum ist nur auf diesem Gerät simuliert – der Server kennt das echte Datum. Für den Test bitte bei deinem Code in der Tabelle (Spalte note) „preview“ eintragen.':'Це віконце відкриється опівночі за київським часом. 🌙'));
     else if(res.error==='season_over')body.append(note('Сезон 2026/27 завершився. Дякую, що була/був з нами! ✦'));
     else body.append(retryNote(d,body,doneFn));
@@ -2570,6 +2574,8 @@ function checkMail(v){
   return {ok:true,v};
 }
 
+/* Code wurde vom Server abgelehnt: merken, damit wir es erklären können */
+function dropCode(){ST.codeGone=ST.code;ST.code='';save();clearDoorCache();refreshFullBtn();refreshDoors();}
 function paywall(d,msg,reEnter,giftOnly){ST.pwN=(ST.pwN||0)+1;if(d)ST.pwD=(ST.pwD||0)+1;else ST.pwB=(ST.pwB||0)+1;save();
   const w=h(`<div class="paywall">
     ${d?'<div class="pw-peek" aria-hidden="true"><img src="teaser/t'+d+'.jpg" alt="" onerror="this.parentNode.remove()"><span class="pw-key"></span></div><div hidden class="pw-star" aria-hidden="true">✦</div>':'<div class="pw-img"><picture><source srcset="kalender-bild.webp" type="image/webp"><img src="kalender-bild.jpg" alt="Hinter dem Türchen – Adventskalender für Deutschlernende" width="840" height="441" decoding="async"></picture></div>'}
@@ -2632,6 +2638,15 @@ function paywall(d,msg,reEnter,giftOnly){ST.pwN=(ST.pwN||0)+1;if(d)ST.pwD=(ST.pw
   [mail,gMail].forEach(inp=>{let t=0;inp.addEventListener('input',()=>{upd();clearTimeout(t);t=setTimeout(()=>hint(inp),900);});});
   if(giftOnly)setGift(true);
   if(msg)m.textContent=msg;
+  /* war schon Käufer: erst helfen, nicht verkaufen */
+  const gone=!ST.code&&ST.codeGone;
+  if(d&&(gone||(reEnter&&ST.code))){
+    w.classList.add('pw-back');$('.pw-code',w).open=true;m.textContent='';inp.value=gone||ST.code;
+    $('.pw-codebox',w).prepend(h(gone
+      ?'<div class="pw-why" lang="uk"><b>Цей код зараз не діє</b><p>Твої зірочки на місці. Якщо це помилка, дай відповідь на лист із кодом або напиши нам у Threads: <a href="https://www.threads.com/@tut_fantastisch" target="_blank" rel="noopener" style="color:#7f241e">@tut_fantastisch</a> – ми допоможемо. Уже все виправили? Тоді натисни «Активувати».</p></div>'
+      :'<div class="pw-why" lang="uk"><b>Календар чекає на тебе ✦</b><p>Код працює щонайбільше на 3 пристроях одночасно, і цей пристрій зараз не активний. Натисни «Активувати» – і все знову відкриється. Твої зірочки на місці.</p></div>'));
+    if(gone){const o=h('<button type="button" class="pw-other" lang="uk">Переглянути повну версію</button>');o.onclick=()=>{w.classList.remove('pw-back');o.remove();};w.append(o);}
+  }
   if(reEnter&&ST.code)inp.value=ST.code;
   buyB.onclick=async()=>{
     const cg=checkMail(gMail.value),cm=checkMail(mail.value),em=mail.value.trim(),ge=gMail.value.trim();bm.className='pw-msg pw-bmsg';
@@ -2675,7 +2690,7 @@ function paywall(d,msg,reEnter,giftOnly){ST.pwN=(ST.pwN||0)+1;if(d)ST.pwD=(ST.pw
     actB.disabled=true;m.className='pw-msg';m.textContent='Перевіряємо …';
     try{const r=await api('activate',{code,deviceId:deviceId()});
       if(r.ok){clearDoorCache();ST.code=r.code||code;save();if(window.syncNow)setTimeout(syncNow,1200);m.className='pw-msg good';m.textContent='✦ Код активовано!';sfx('star');toast('✦ Повна версія відкрита!');setTimeout(()=>{refreshFullBtn();if(d)openModal(d);else closeModal();},700);return;}
-      m.textContent=r.error==='invalid_code'?'Такого коду немає. Перевір, будь ласка, ще раз.':r.error==='code_limit'?'Цей код сьогодні вже активували на багатьох пристроях. Спробуй завтра або напиши нам 💌':r.error==='too_many'?'Забагато спроб. Спробуй через годину.':r.error==='season_over'?'Сезон уже завершився.':'Не вдалося перевірити код. Спробуй ще раз.';
+      m.textContent=r.error==='invalid_code'&&code===ST.codeGone?'Код поки що не діє. Дай відповідь на лист із кодом або напиши нам у Threads: @tut_fantastisch.':r.error==='invalid_code'?'Такого коду немає. Перевір, будь ласка, ще раз.':r.error==='code_limit'?'Цей код сьогодні вже активували на багатьох пристроях. Спробуй завтра або напиши нам 💌':r.error==='too_many'?'Забагато спроб. Спробуй через годину.':r.error==='season_over'?'Сезон уже завершився.':'Не вдалося перевірити код. Спробуй ще раз.';
     }catch(e){m.textContent='Немає з’єднання із сервером. Спробуй ще раз.';}
     actB.disabled=false;};
   actB.onclick=activate;inp.onkeydown=e=>{if(e.key==='Enter')activate();};
