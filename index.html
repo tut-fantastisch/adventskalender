@@ -1500,8 +1500,8 @@ function laterne(x,y,s=1){return T(x,y,s,`<circle cx="0" cy="-41" r="22" fill="u
 function fir(x,y,h,c='#4a6b4a'){ // Tanne: lockere Zweigstriche statt Umriss
   let d=`M${x} ${y-h}`,R=[],l=[];const n=5;for(let i=1;i<=n;i++){const yy=y-h+h*.94*i/n,w=h*.36*i/n;R.push([w,yy]);}
   R.forEach(([w,yy])=>{d+=`L${x+w} ${yy}L${x+w*.55} ${yy-h*.03}`;});R.reverse().forEach(([w,yy])=>{d+=`L${x-w*.55} ${yy-h*.03}L${x-w} ${yy}`;});d+='Z';
-  let p='';const m=h>50?5:3;R.forEach(([w,yy],ri)=>{if(!ri){p+=I.pen([[x,y-h*1.02],[x-.3,yy-h*.02]],Math.min(1.7,h*.012+.5),.2);}
-    for(let k=-m;k<=m;k++){if(!ri&&Math.abs(k)%2)continue;const u=k/m,e=I.r();p+=I.pen([[x+u*w*(.62+e*.12),yy-h*((ri?.085:.05)+e*.03)],[x+u*w*.85,yy-h*.035],[x+u*w*1.02,yy+(I.r()*.6)*h*.03]],Math.min(1.7,h*.011+.42),.15);}});
+  let p='';const m=h>50?5:3;R.forEach(([w,yy],i)=>{const ri=n-1-i,mm=[1,1,2,3,4,5][Math.min(5,ri+(m>3?1:0))],q=[.62,.8,1,1,1][ri];if(!ri){p+=I.pen([[x,y-h*1.02],[x-.3,yy-h*.05]],Math.min(1.3,h*.009+.4),.2);}
+    for(let k=-mm;k<=mm;k++){if(!ri&&!k)continue;const u=k/mm,e=I.r();p+=I.pen([[x+u*w*(.62+e*.12),yy-h*((ri?.085:.05)+e*.03)],[x+u*w*.85,yy-h*.035],[x+u*w*1.02,yy+(I.r()*.6)*h*.03]],Math.min(1.7,h*.011+.42)*q,.15);}});
   let s='';R.forEach(([w,yy],i)=>{if(i>0)s+=`<path d="${I.area(`M${x-w*.86} ${yy-h*.03}Q${x-w*.45} ${yy-h*.13} ${x-w*.08} ${yy-h*.13}Q${x-w*.4} ${yy-h*.06} ${x-w*.86} ${yy-h*.03}Z`,.3)}" fill="#fdf5e2" opacity=".95"/>`;});
   return I.line(`M${x} ${y-h*.14}L${x} ${y+h*.07}`,h*.045+1,{wob:.1})+`<path d="${I.area(d,0)}" fill="#e9dfc0"/>`+I.wash(d,c,{o:.9,wob:.8})+I.hatch(d,{from:.56,st:h*.05+.8,w:.5,a:.9,o:.5})+s+`<path d="${p}" fill="${I.INKC}"/>`;}
 function geschenk(x,y,s,c){return T(x,y,s,I.shape('M-19 -10L-18 18L18 19L19 -10Z',c,{h:{from:.6,st:3,w:.6},w:1.5})+I.shape('M-22 -19L22 -20L22.500 -10L-22 -9Z',c,{w:1.5})+I.shape('M-4 -19.500L-3.500 18.500H3.500L4 -20Z','#efc563',{w:1})+I.shape('M0 -20C-7 -34 -21 -31 -16 -23C-13 -19 -6 -19 0 -20ZM0 -20C6 -34 21 -32 17 -24C13 -19 6 -19 0 -20Z','#efc563',{w:1.3}));}
