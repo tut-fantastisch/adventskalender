@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Hinter dem Türchen – Adventskalender für Deutschlernende</title>
+<title>Hinter dem Türchen – 24 маленькі пригоди німецькою</title>
 <script>/* nach dem Neuladen oben beginnen */if('scrollRestoration' in history)history.scrollRestoration='manual';</script>
-<meta name="description" content="24 kleine Deutsch-Abenteuer für jeden Tag im Advent – je 2–7 Minuten: Hörgeschichten, Mini-Comics, Rätsel und Weihnachtsfakten für Deutschlernende. Türchen 1–3 kostenlos.">
+<meta name="description" content="Адвент-календар з німецької, у якому хочеться лишитися довше: аудіоісторії, мінікомікси, ігри та загадки. По 5–15 хвилин, віконця 1–3 безкоштовні.">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="de_DE">
-<meta property="og:title" content="Hinter dem Türchen – ein magischer Adventskalender für Deutschlernende">
-<meta property="og:description" content="24 kleine Deutsch-Abenteuer für jeden Tag im Advent – je 2–7 Minuten: Hörgeschichten, Mini-Comics, Rätsel. Türchen 1–3 kostenlos.">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="Hinter dem Türchen – 24 маленькі пригоди німецькою">
+<meta property="og:description" content="Адвент-календар, у якому хочеться лишитися довше: аудіоісторії, мінікомікси, ігри та загадки німецькою. По 5–15 хвилин, віконця 1–3 безкоштовні.">
 <meta property="og:url" content="https://tut-fantastisch.github.io/adventskalender/">
-<meta property="og:image" content="https://tut-fantastisch.github.io/adventskalender/og-adventskalender-v2.png">
+<meta property="og:image" content="https://tut-fantastisch.github.io/adventskalender/og-adventskalender-v3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Hinter dem Türchen – Adventskalender für Deutschlernende: verschneites Dorf unter einem Sternenhimmel">
-<meta name="twitter:image" content="https://tut-fantastisch.github.io/adventskalender/og-adventskalender-v2.png">
+<meta property="og:image:alt" content="Hinter dem Türchen – 24 маленькі пригоди німецькою: відчинені дверцята, а за ними засніжене село під зоряним небом">
+<meta name="twitter:image" content="https://tut-fantastisch.github.io/adventskalender/og-adventskalender-v3.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#24170e">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1142,6 +1142,8 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 @keyframes ztL{0%,100%{opacity:.5;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
 .ztuer.neu{animation:ztNeu 3.2s ease .9s both}
 @keyframes ztNeu{from{opacity:0;filter:brightness(2.4)}to{opacity:1;filter:none}}
+/* Funken beim Antippen */
+.funk{position:fixed;z-index:10001;width:0;height:0;pointer-events:none}.funk svg{position:absolute;left:0;top:0;display:block;max-width:none;overflow:visible;will-change:transform}.funk b{position:absolute;left:-27px;top:-27px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,110,.75),rgba(255,206,90,.28) 45%,rgba(255,206,90,0) 70%)}
 /* Goldener Faden zur kleinen Tür */
 .hero{position:relative}#fzTuer{position:absolute;left:0;top:0;width:100%;z-index:1;pointer-events:none;overflow:visible}
 #fzTuer path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000 1100;stroke-dashoffset:1000}
@@ -1260,7 +1262,7 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
     <div class="ribbon"><h1><span class="t1">Hinter</span> <span class="t2">dem</span> <em>Türchen</em></h1></div>
     <p class="slogan" lang="uk">✦ Трохи дитячої радості для дорослих</span> :)</p>
     <p class="zruf" id="zruf" hidden><button type="button">Da ist noch eine Tür …<span class="glua" lang="uk"> (Там є ще одні дверцята …)</span></button></p>
-    <p class="sub">2&nbsp;bis&nbsp;7&nbsp;Minuten täglich bis Heiligabend.</p>
+    <p class="sub">5&nbsp;bis&nbsp;15&nbsp;Minuten täglich bis Heiligabend.</p>
          <p class="till" id="till" hidden></p>
     <p class="divider" aria-hidden="true">✦ ❦ ✦</p>
     <p class="status" id="status"></p>
@@ -1332,7 +1334,7 @@ function bell(f,t,dur,vol){
 }
 function rustle(t){const len=AC.sampleRate*.32,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2)*(Math.random()<.3?1:.35);
   const src=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();src.buffer=buf;f.type='bandpass';f.frequency.value=2600;f.Q.value=.7;g.gain.value=.22;src.connect(f).connect(g).connect(AC.destination);src.start(t);}
-function sfx(kind){
+function sfx(kind){if(kind==='wrong'||kind==='lock')funkAus=performance.now();
   if(!ST.sound)return;
   try{
     AC=AC||new (window.AudioContext||window.webkitAudioContext)();
@@ -1355,6 +1357,18 @@ function burst(x,y,n=16){
     s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',Math.sin(a)*r+'px');
     s.style.animationDelay=(Math.random()*.15)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),1300);}
 }
+
+/* Kleine Funken beim Antippen: überall gleich leise. Nach einer falschen Antwort keine, sonst wirkt sie wie gelobt */
+let funkAus=0,funkZuletzt=0;
+addEventListener('click',e=>{const x=e.clientX,y=e.clientY,t=e.target,j=performance.now();
+  if(!e.isTrusted||(!x&&!y)||j-funkZuletzt<110||!t.closest||t.closest('input,textarea,select,#zauber')||!document.body.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  funkZuletzt=j;setTimeout(()=>{if(funkAus>=j)return;const f=document.createElement('div');f.className='funk';f.setAttribute('aria-hidden','true');f.style.left=x+'px';f.style.top=y+'px';
+    const n=7,a0=Math.random()*6.28,k=['#ffd45e','#fff0b8','#f2b23a'];let s='<b></b>';for(let i=0;i<n;i++){const g=[15,10,12,8,14,9,11][i];s+=`<svg viewBox="-12 -12 24 24" width="${g}" height="${g}" style="margin:${-g/2}px"><path d="M0 -10.5Q1.4 -1.8 10 0Q1.6 1.7 .3 10.5Q-1.5 1.6 -10.3 .2Q-1.7 -1.5 0 -10.5Z" fill="${k[i%3]}" stroke="#8a5418" stroke-width="1.7" stroke-linejoin="round"/></svg>`;}
+    f.innerHTML=s;document.body.append(f);const w=n=>({duration:n,easing:'cubic-bezier(.3,.45,.6,1)',fill:'forwards'});
+    f.firstChild.animate([{transform:'scale(.2)',opacity:.75},{transform:'scale(1)',opacity:0}],w(480));
+    [...f.querySelectorAll('svg')].forEach((q,i)=>{const a=a0+i*6.28/n+(Math.random()-.5)*.5,r=22+Math.random()*22,dx=Math.cos(a)*r,dy=Math.sin(a)*r-5,d=(Math.random()*120-60)|0;
+      q.animate([{transform:'translate(0,0) scale(.2)',opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(${d}deg) scale(1.1)`,opacity:1,offset:.55},{transform:`translate(${dx*1.2}px,${dy*1.2+9}px) rotate(${d*1.6}deg) scale(.1)`,opacity:0}],w(620+Math.random()*260));});
+    setTimeout(()=>f.remove(),950);},0);},true);
 
 /* ============ Dates ============ */
 const PREVIEW=()=>location.hash==='#vorschau';
@@ -2638,18 +2652,20 @@ function checkMail(v){
 function dropCode(){ST.codeGone=ST.code;ST.code='';save();clearDoorCache();refreshFullBtn();refreshDoors();}
 function paywall(d,msg,reEnter,giftOnly){ST.pwN=(ST.pwN||0)+1;if(d)ST.pwD=(ST.pwD||0)+1;else ST.pwB=(ST.pwB||0)+1;save();
   const w=h(`<div class="paywall">
-    ${d?'<div class="pw-peek" aria-hidden="true"><img src="teaser/t'+d+'.jpg" alt="" onerror="this.parentNode.remove()"><span class="pw-key"></span></div><div hidden class="pw-star" aria-hidden="true">✦</div>':'<div class="pw-img"><picture><source srcset="kalender-bild.webp" type="image/webp"><img src="kalender-bild.jpg" alt="Hinter dem Türchen – Adventskalender für Deutschlernende" width="840" height="441" decoding="async"></picture></div>'}
+    ${d?'<div class="pw-peek" aria-hidden="true"><img src="teaser/t'+d+'.jpg" alt="" onerror="this.parentNode.remove()"><span class="pw-key"></span></div><div hidden class="pw-star" aria-hidden="true">✦</div>':'<div class="pw-img"><picture><source srcset="kalender-bild-2.webp" type="image/webp"><img src="kalender-bild-2.jpg" alt="Hinter dem Türchen – 24 маленькі пригоди німецькою" width="840" height="441" decoding="async"></picture></div>'}
     <details class="pw-code"${reEnter||msg?' open':''}><summary lang="uk"><span>У мене вже є код</span> <span class="spk green" aria-hidden="true">✦</span></summary>
       <div class="pw-codebox"><div class="row"><input type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="HDT-XXXX-XXXX" aria-label="Код доступу"><button type="button" class="btn act">Активувати</button></div>
       <p class="pw-small" lang="uk">Код прийшов тобі на e-mail після оплати. Він працює одночасно щонайбільше на 3 пристроях.</p>
       <p class="pw-msg" aria-live="polite"></p></div></details>
     <h3 lang="uk">Це віконце – у повній версії</h3>
-    <p lang="uk">Щодня – маленька пригода з німецької на 2–7 хвилин. <mark style="background:linear-gradient(transparent 55%,#f3d98c 55%);color:inherit;padding:0 .15em">Віконця <button type="button" style="background:rgba(212,166,74,.24);border:none;padding:1px 5px;border-radius:3px;font:inherit;font-weight:700;color:var(--red,#1a3a2c);text-decoration:underline;text-decoration-color:#c99a3e;text-underline-offset:2px;cursor:pointer;-webkit-tap-highlight-color:transparent" onclick="goDoor(1)">1</button>, <button type="button" style="background:rgba(212,166,74,.24);border:none;padding:1px 5px;border-radius:3px;font:inherit;font-weight:700;color:var(--red,#1a3a2c);text-decoration:underline;text-decoration-color:#c99a3e;text-underline-offset:2px;cursor:pointer;-webkit-tap-highlight-color:transparent" onclick="goDoor(2)">2</button> та <button type="button" style="background:rgba(212,166,74,.24);border:none;padding:1px 5px;border-radius:3px;font:inherit;font-weight:700;color:var(--red,#1a3a2c);text-decoration:underline;text-decoration-color:#c99a3e;text-underline-offset:2px;cursor:pointer;-webkit-tap-highlight-color:transparent" onclick="goDoor(3)">3</button> – одразу у подарунок</mark>, у повній версії ще 21:</p>
+    <p lang="uk">Адвент-календар, у якому хочеться лишитися довше: 24 маленькі пригоди німецькою, кожна на 5–15 хвилин. <mark style="background:linear-gradient(transparent 55%,#f3d98c 55%);color:inherit;padding:0 .15em">Віконця <button type="button" style="background:rgba(212,166,74,.24);border:none;padding:1px 5px;border-radius:3px;font:inherit;font-weight:700;color:var(--red,#1a3a2c);text-decoration:underline;text-decoration-color:#c99a3e;text-underline-offset:2px;cursor:pointer;-webkit-tap-highlight-color:transparent" onclick="goDoor(1)">1</button>, <button type="button" style="background:rgba(212,166,74,.24);border:none;padding:1px 5px;border-radius:3px;font:inherit;font-weight:700;color:var(--red,#1a3a2c);text-decoration:underline;text-decoration-color:#c99a3e;text-underline-offset:2px;cursor:pointer;-webkit-tap-highlight-color:transparent" onclick="goDoor(2)">2</button> та <button type="button" style="background:rgba(212,166,74,.24);border:none;padding:1px 5px;border-radius:3px;font:inherit;font-weight:700;color:var(--red,#1a3a2c);text-decoration:underline;text-decoration-color:#c99a3e;text-underline-offset:2px;cursor:pointer;-webkit-tap-highlight-color:transparent" onclick="goDoor(3)">3</button> – одразу у подарунок</mark>, у повній версії ще 21:</p>
     <ul class="pw-list" lang="uk">
-      <li><b>3 історії для слухання</b> – з текстом, перекладом та квізами</li>
-      <li><b>комікси, ігри й вікторини зі святковою анімацією</b> – запалюй свічки на вінку 🕯️, відправляй потяги 🚂, лови слова 🧤. Граматика й лексика для всіх, хто вже знає основи, і не лише.</li>
+      <li><b>3 історії для слухання</b> – з текстом і перекладом</li>
+      <li><b>ігри, у яких усе оживає</b> – прикрашай вінок 🕯️, відправляй потяги 🚂, печи печиво 🍪, лови слова 🧤</li>
+      <li><b>жива німецька</b> – вислови, small talk, теплі слова й тости, які справді кажуть. Для всіх, хто вже знає основи, і не лише</li>
+      <li><b>німецьке Різдво зблизька</b> – звичаї, ярмарок і хто ж приносить подарунки</li>
       <li><b>українські підказки</b> до завдань і слів – їх можна вмикати й вимикати</li>
-      <li><b>фінал на Святвечір:</b> твоє зоряне небо, святковий лист і невеличкий сюрприз.</li>
+      <li><b>фінал на Святвечір:</b> твоє зоряне небо, святковий лист і невеличкий сюрприз</li>
     </ul>
     <p lang="uk">Нове віконце відкривається щодня опівночі за київським часом – не раніше своєї дати. ${openNowText()}</p>
     <p class="pw-price" lang="uk">Доступ на сезон 2026/27 – ${PRICE_LABEL}</p>${PER_DAY?`<p class="pw-day" lang="uk">${PER_DAY}</p>`:''}
@@ -2796,7 +2812,7 @@ function openHowTo(){
   sh.append(h('<div class="dayhead"><div class="meta"><span class="format">Hinter dem Türchen · ❄️</span><h2 id="mTitle" lang="uk">🎄 Як це працює</h2></div></div>'));
   const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
   const w=h(`<ul class="howto" lang="uk">
-    <li><span class="ic">🗓</span><span><b>Щодня одне віконце – маленька пригода на 2–7 хвилин.</b> З 1 по 24 грудня відкривається одне нове віконце – не раніше своєї дати (опівночі за київським часом). Пропущені віконця залишаються відкритими, а з 24 грудня всі 24 віконця доступні до 13 січня включно.</span></li>
+    <li><span class="ic">🗓</span><span><b>Щодня одне віконце – маленька пригода на 5–15 хвилин.</b> З 1 по 24 грудня відкривається одне нове віконце – не раніше своєї дати (опівночі за київським часом). Пропущені віконця залишаються відкритими, а з 24 грудня всі 24 віконця доступні до 13 січня включно.</span></li>
     <li><span class="ic" style="color:var(--red2)">✦</span><span><b>Зірки й віконця.</b> За кожне пройдене віконце на твоєму небі загоряється зірка, а в селі – вікно. На Святвечір небо засяє повністю.</span></li>
     <li><span class="ic">🎁</span><span><b>Віконця <button type="button" style="background:rgba(212,166,74,.24);border:none;padding:1px 5px;border-radius:3px;font:inherit;font-weight:700;color:var(--red,#1a3a2c);text-decoration:underline;text-decoration-color:#c99a3e;text-underline-offset:2px;cursor:pointer;-webkit-tap-highlight-color:transparent" onclick="goDoor(1)">1</button>, <button type="button" style="background:rgba(212,166,74,.24);border:none;padding:1px 5px;border-radius:3px;font:inherit;font-weight:700;color:var(--red,#1a3a2c);text-decoration:underline;text-decoration-color:#c99a3e;text-underline-offset:2px;cursor:pointer;-webkit-tap-highlight-color:transparent" onclick="goDoor(2)">2</button> та <button type="button" style="background:rgba(212,166,74,.24);border:none;padding:1px 5px;border-radius:3px;font:inherit;font-weight:700;color:var(--red,#1a3a2c);text-decoration:underline;text-decoration-color:#c99a3e;text-underline-offset:2px;cursor:pointer;-webkit-tap-highlight-color:transparent" onclick="goDoor(3)">3</button> безкоштовні.</b> Повна версія з усіма 24 віконцями – ${PRICE_LABEL} за сезон 2026/27. <button type="button" class="howto-btn hb-full">Детальніше</button></span></li>
     <li><span class="ic">🇺🇦</span><span><b>Українські підказки</b> вмикаються й вимикаються кнопкою «UA» вгорі, звук – кнопкою «♪ Klang».</span></li>
@@ -2816,7 +2832,7 @@ function uaWindows(n){const a=n%10,b=n%100;return a===1&&b!==11?'віконце'
 /* gift tag under the title: how long the doors stay open (1 Dec – 13 Jan) */
 function tillBanner(){const el=$('#till');if(!el)return;const nw=now(),m=nw.getMonth(),d=nw.getDate();
   const on=!winter()&&((m===11&&unlocked(1))||(m===0&&d<=13));el.hidden=!on;
-  const sub=$('.hero .sub');if(sub)sub.textContent=(m===11&&d<24)?'2 bis 7 Minuten täglich bis Heiligabend.':'2 bis 7 Minuten pro Türchen.';
+  const sub=$('.hero .sub');if(sub)sub.textContent=(m===11&&d<24)?'5 bis 15 Minuten täglich bis Heiligabend.':'5 bis 15 Minuten pro Türchen.';
   if(!on)return;let de,ua;
   if(m===11&&d<24){de='Verpasst? Kein Problem: Alle Türchen bleiben <b>bis 13. Januar</b> offen.';ua='Усі віконця залишаються відкритими до 13 січня – можна наздогнати.';}
   else if(m===0&&d===13){de='<b>Heute</b> ist der letzte Tag – alle 24 Türchen sind noch offen.';ua='Сьогодні останній день – усі 24 віконця ще відкриті.';}
