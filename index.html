@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-title" content="🎄 Türchen 🎄">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+Double+Pica:ital@0;1&family=IM+Fell+English+SC&family=Kalam:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Pinyon+Script&family=Young+Serif&family=Old+Standard+TT:ital@0;1&family=Noto+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+Double+Pica:ital@0;1&family=IM+Fell+English+SC&family=Kalam:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Pinyon+Script&family=Young+Serif&family=Old+Standard+TT:ital@0;1&family=Noto+Serif:ital@1&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=IM+Fell+Double+Pica:ital@0;1&family=IM+Fell+English+SC&family=Kalam:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Pinyon+Script&family=Young+Serif&family=Old+Standard+TT:ital@0;1&family=Noto+Serif:ital@1&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{color-scheme:only dark}
 /* Wir melden dem Browser "dark", damit Samsung Internet, Chrome & WebViews die
@@ -1334,7 +1334,7 @@ function bell(f,t,dur,vol){
 }
 function rustle(t){const len=AC.sampleRate*.32,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2)*(Math.random()<.3?1:.35);
   const src=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();src.buffer=buf;f.type='bandpass';f.frequency.value=2600;f.Q.value=.7;g.gain.value=.22;src.connect(f).connect(g).connect(AC.destination);src.start(t);}
-function sfx(kind){if(kind==='wrong'||kind==='lock')funkAus=performance.now();
+function sfx(kind){if(kind==='wrong'||kind==='lock')funkAus=performance.now();else if(kind==='right'||kind==='star')funkJa=performance.now();
   if(!ST.sound)return;
   try{
     AC=AC||new (window.AudioContext||window.webkitAudioContext)();
@@ -1358,12 +1358,15 @@ function burst(x,y,n=16){
     s.style.animationDelay=(Math.random()*.15)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),1300);}
 }
 
-/* Kleine Funken beim Antippen: überall gleich leise. Nach einer falschen Antwort keine, sonst wirkt sie wie gelobt */
-let funkAus=0,funkZuletzt=0;
+/* Kleine Funken beim Antippen, nur wo sie etwas bedeuten: Startseite (Türen, Dorf, Band, Kaufen/Schenken), Bezahlseite,
+   in den Türen bei Bildern und richtigen Antworten. Nie nach einer falschen Antwort, sonst wirkt sie wie gelobt */
+let funkAus=0,funkJa=0,funkZuletzt=0;
+const funkBild=(t,x,y)=>t.closest('svg,.tusche,.szene')||!t.closest('button')&&$$('#sheet svg').some(c=>{const q=c.getBoundingClientRect();return q.width>150&&q.height>90&&x>q.left&&x<q.right&&y>q.top&&y<q.bottom;});
+const funkOrt=(t,x,y)=>t.closest('.paywall')?7:t.closest('.tapw,.close,.topbar,#uaf')?0:t.closest('#modal')?(!t.closest('.btn')&&funkBild(t,x,y)?5:0):t.closest('.arch,.ribbon,.door,.zruf,#strasse,.fv-btn,.gift-btn')?7:t.closest('svg')&&!t.closest('.btn,.howto-btn')?5:0;
 addEventListener('click',e=>{const x=e.clientX,y=e.clientY,t=e.target,j=performance.now();
   if(!e.isTrusted||(!x&&!y)||j-funkZuletzt<110||!t.closest||t.closest('input,textarea,select,#zauber')||!document.body.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  funkZuletzt=j;setTimeout(()=>{if(funkAus>=j)return;const f=document.createElement('div');f.className='funk';f.setAttribute('aria-hidden','true');f.style.left=x+'px';f.style.top=y+'px';
-    const n=7,a0=Math.random()*6.28,k=['#ffd45e','#fff0b8','#f2b23a'];let s='<b></b>';for(let i=0;i<n;i++){const g=[15,10,12,8,14,9,11][i];s+=`<svg viewBox="-12 -12 24 24" width="${g}" height="${g}" style="margin:${-g/2}px"><path d="M0 -10.5Q1.4 -1.8 10 0Q1.6 1.7 .3 10.5Q-1.5 1.6 -10.3 .2Q-1.7 -1.5 0 -10.5Z" fill="${k[i%3]}" stroke="#8a5418" stroke-width="1.7" stroke-linejoin="round"/></svg>`;}
+  const ort=funkOrt(t,x,y);setTimeout(()=>{const n=ort||(funkJa>=j?5:0);if(!n||funkAus>=j)return;funkZuletzt=j;const f=document.createElement('div');f.className='funk';f.setAttribute('aria-hidden','true');f.style.left=x+'px';f.style.top=y+'px';
+    const a0=Math.random()*6.28,k=['#ffd45e','#fff0b8','#f2b23a'];let s='<b></b>';for(let i=0;i<n;i++){const g=[15,10,12,8,14,9,11][i];s+=`<svg viewBox="-12 -12 24 24" width="${g}" height="${g}" style="margin:${-g/2}px"><path d="M0 -10.5Q1.4 -1.8 10 0Q1.6 1.7 .3 10.5Q-1.5 1.6 -10.3 .2Q-1.7 -1.5 0 -10.5Z" fill="${k[i%3]}" stroke="#8a5418" stroke-width="1.7" stroke-linejoin="round"/></svg>`;}
     f.innerHTML=s;document.body.append(f);const w=n=>({duration:n,easing:'cubic-bezier(.3,.45,.6,1)',fill:'forwards'});
     f.firstChild.animate([{transform:'scale(.2)',opacity:.75},{transform:'scale(1)',opacity:0}],w(480));
     [...f.querySelectorAll('svg')].forEach((q,i)=>{const a=a0+i*6.28/n+(Math.random()-.5)*.5,r=22+Math.random()*22,dx=Math.cos(a)*r,dy=Math.sin(a)*r-5,d=(Math.random()*120-60)|0;
@@ -2517,7 +2520,7 @@ let fzNeu=null;
 function fadenZurTuer(an){const H=$('.hero'),r=$('#zruf');let s=$('#fzTuer');if(!an){if(s)s.remove();r.classList.remove('mitFaden');return;}
   if(!s){s=h('<svg id="fzTuer" aria-hidden="true"><path class="f0"/><path class="f1"/><path class="f2"/><path class="f3"/></svg>');H.append(s);
     const los=()=>{clearTimeout(fzNeu);fzNeu=setTimeout(()=>fadenZurTuer(zauberOffen()),60);};
-    if(!H.fzDa){H.fzDa=1;if('ResizeObserver' in window){const o=new ResizeObserver(los);o.observe(H);o.observe(r);}else addEventListener('resize',los);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(los);}
+    if(!H.fzDa){H.fzDa=1;if('ResizeObserver' in window){const o=new ResizeObserver(los);o.observe(H);o.observe(r);}else addEventListener('resize',los);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(los);if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',los);}
     if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){s.classList.add('los');o.disconnect();}},{threshold:.9});o.observe(r);}else s.classList.add('los');}
   const B=H.getBoundingClientRect(),box=e=>{const q=e.getBoundingClientRect();return {l:q.left-B.left,r:q.right-B.left,t:q.top-B.top,b:q.bottom-B.top};};
   const txt=e=>{const g=document.createRange();g.selectNodeContents(e);return [...g.getClientRects()].filter(q=>q.width>2).map(q=>({l:q.left-B.left,r:q.right-B.left,t:q.top-B.top,b:q.bottom-B.top}));};
@@ -3612,7 +3615,7 @@ try{if(window.speechSynthesis)speechSynthesis.getVoices();}catch(e){}
 })();
 
 /* das Bild im Fenster „Повна версія / Подарунок“ schon vorab laden, wenn der Browser gerade nichts zu tun hat */
-(window.requestIdleCallback||function(f){setTimeout(f,2500);})(()=>{try{const i=new Image();i.src='kalender-bild.webp';}catch(e){}});
+(window.requestIdleCallback||function(f){setTimeout(f,2500);})(()=>{try{const i=new Image();i.src='kalender-bild-2.webp';}catch(e){}});
 </script>
 </body>
 </html>
