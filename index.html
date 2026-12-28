@@ -1208,7 +1208,27 @@ body.winter .fv-btn,body.winter .howto-btn{display:none}
 .comic.ink .bubble::after{background:#fff8e6}
 @media (max-width:620px){.comic.ink .panel{width:100%;max-width:440px;margin:0 auto}.comic.ink .panel svg{height:clamp(140px,19vh,180px)}.comic.ink .bubble{margin-bottom:8px}}
 </style>
-
+<style>/* ---- Frage beim ersten Türchen: Hinweise auf Ukrainisch? ---- */
+#uaf{position:fixed;inset:0;z-index:120;display:grid;overflow:auto;padding:88px 14px 18px;background:rgba(28,22,44,.72);color:#2b211a;outline:none;animation:uafA .35s ease}#uaf.weg{opacity:0;transition:opacity .28s}@keyframes uafA{from{opacity:0}}
+.uaf-k{position:relative;width:100%;max-width:560px;margin:auto;animation:uafB .5s cubic-bezier(.25,1.200,.4,1)}@keyframes uafB{from{transform:translateY(26px)}}
+.uaf-w{position:absolute;left:50%;top:-79px;width:72px;height:85px;margin-left:-36px;will-change:transform}
+.uaf-i{position:relative;padding:20px 18px 14px;text-align:center;background:var(--grain,none),#fbeecb;border:solid #3b2a1e;border-width:2px 2.500px 3.500px 2px;border-radius:14px 20px 13px 22px}
+#uaf h2{margin:0 0 12px;font-size:1.45rem;line-height:1.25;color:#7f241e}.uaf-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#uaf button{display:flex;flex-direction:column;gap:8px;padding:12px 12px 13px;font:inherit;line-height:1.35;color:#2b211a;text-align:center;background:#f6dda0;border:solid #3b2a1e;border-width:1.500px 2px 3px 1.500px;border-radius:10px 14px 9px 15px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,transform .2s}#uaf button:hover{background:#f3cf7c}#uaf button:focus-visible{outline:3px solid #a8322a;outline-offset:2px}#uaf button.ja{background:#f3cf7c;border-color:#3f6b4a;transform:scale(.98)}
+#uaf button b{font-size:1.12rem}#uaf small{margin-top:auto;font-size:.95rem;color:#5a4630}
+.uaf-b{position:relative;display:block;padding:9px 8px;font-size:1.02rem;background:#fdf3d8;border:1px solid #c9a86a;border-radius:8px 11px 7px 12px}.uaf-b u{text-decoration:underline;text-decoration-color:#c99a3e;text-underline-offset:4px}.uaf-b em{font-style:normal;color:#3f6385}
+.uaf-z{padding-bottom:46px!important}.uaf-b u{position:relative;display:inline-block;padding:0 3px;border-radius:5px;animation:uafW 4.500s ease-in-out .7s infinite}
+.uaf-b u::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:2.500px solid #a8322a;border-radius:50%;opacity:0;animation:uafR 4.500s ease-out .7s infinite}
+.uaf-b i{position:absolute;left:50%;top:calc(100% + 8px);padding:1px 12px 2px;font-style:normal;white-space:nowrap;color:#3f6385;background:#fbe9bd;border:1.500px solid #c9a04c;border-radius:9px;transform:translateX(-50%);transform-origin:50% -6px;animation:uafP 4.500s ease .7s infinite backwards}.uaf-b i::before{content:"";position:absolute;left:50%;top:-6px;width:9px;height:9px;margin-left:-5px;background:#fbe9bd;border:solid #c9a04c;border-width:1.500px 0 0 1.500px;transform:rotate(45deg)}
+@keyframes uafR{0%,8%{opacity:0;transform:scale(1.500)}16%{opacity:.9;transform:scale(.55)}20%{opacity:.9;transform:scale(.55)}34%,100%{opacity:0;transform:scale(1.350)}}
+@keyframes uafW{0%,16%{background:transparent}21%,86%{background:#f3cf7c}94%,100%{background:transparent}}
+@keyframes uafP{0%,20%{opacity:0;transform:translateX(-50%) scale(.3)}27%{opacity:1;transform:translateX(-50%) scale(1.100)}31%,86%{opacity:1;transform:translateX(-50%) scale(1)}94%,100%{opacity:0;transform:translateX(-50%) scale(.9)}}
+#uaf p{margin:13px 0 0;font-size:1rem;line-height:1.5}.uaf-t{display:inline-block;padding:0 9px;font-size:.95rem;color:#3b2a1e;background:#ead7a8;border:1.500px solid #a8782c;border-radius:4px}
+@media (max-width:479px){.uaf-g{grid-template-columns:1fr;gap:10px}#uaf button{gap:6px;padding:9px 12px 10px}.uaf-b{padding:6px 8px}}
+@media (max-width:359px),(max-height:640px) and (max-width:479px){#uaf{padding-top:64px}.uaf-w{top:-56px;width:52px;height:61px;margin-left:-26px}.uaf-i{padding:14px 12px 10px}#uaf h2{font-size:1.25rem;margin-bottom:8px}#uaf button b{font-size:1.05rem}.uaf-b{font-size:.98rem}#uaf p{margin-top:8px}}
+@media (max-height:480px) and (min-width:480px){#uaf{padding:56px 14px 8px}.uaf-w{top:-51px;width:47px;height:55px;margin-left:-24px}.uaf-i{padding:12px 16px 10px}#uaf h2{margin-bottom:8px;font-size:1.3rem}#uaf p{margin-top:9px}}
+@media (prefers-reduced-motion:reduce){#uaf,.uaf-k,.uaf-b u,.uaf-b u::after,.uaf-b i{animation:none}.uaf-b u{background:#f3cf7c}}
+</style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -2446,9 +2466,23 @@ function refreshDoors(){tillBanner();
   document.body.classList.toggle('testmode',TESTMODE());refreshFullBtn();
   const sel=$('#tbDay');if(sel)sel.value=PREVIEW()?'vorschau':(simDay()===99?'winter':simDay()!==null?'tag-'+simDay():'vorschau');
 }
+   /* ============ Einmal fragen: nur Deutsch oder mit ukrainischen Hinweisen? Erscheint beim ersten Türchen ============ */
+function uaFrage(weiter){
+  if(ST.uaWahl||Object.keys(ST.opened).length)return false;
+  if($('#uaf'))return true;
+  INK.seed(3301);const vor=document.activeElement;
+  const o=h(`<div id="uaf" role="dialog" aria-modal="true" aria-labelledby="uafT" lang="uk"><div class="uaf-k"><svg class="uaf-w" viewBox="-34 8 68 80" aria-hidden="true">${ART.wichtel(0,0,.66)}</svg><div class="uaf-i"><h2 id="uafT">Як тобі зручніше?</h2><div class="uaf-g">
+    <button type="button" data-ua="0"><b>Лише німецька</b><span class="uaf-b uaf-z" lang="de">Draußen schneit es <u>leise<i lang="uk">тихо</i></u>.</span><small>Підкреслені слова можна натискати.</small></button>
+    <button type="button" data-ua="1"><b>Німецька з підказками</b><span class="uaf-b" lang="de">Draußen schneit es leise. <em lang="uk">(Надворі тихо йде сніг.)</em></span><small>Завдання й пояснення є також українською.</small></button></div>
+    <p>Змінити можна будь-коли: кнопка <span class="uaf-t">UA</span> вгорі.</p></div></div></div>`);
+  const zu=ua=>{removeEventListener('keydown',tz,true);ST.ua=ua;ST.uaWahl=1;save();applyToggles();sfx('soft');o.classList.add('weg');setTimeout(()=>o.remove(),300);if(vor&&vor.focus)vor.focus({preventScroll:true});setTimeout(weiter,220);};
+  const K=$$('button',o);K.forEach(b=>{b.onclick=()=>{K.forEach(x=>{x.onclick=null;});b.classList.add('ja');setTimeout(()=>zu(b.dataset.ua==='1'),180);};});
+  const tz=e=>{if(e.key==='Tab'){e.preventDefault();e.stopImmediatePropagation();const i=K.indexOf(document.activeElement);K[i<0?0:(i+1)%2].focus();}else if(e.key==='Escape'){e.stopImmediatePropagation();o.remove();removeEventListener('keydown',tz,true);if(vor&&vor.focus)vor.focus({preventScroll:true});}};
+  addEventListener('keydown',tz,true);document.body.append(o);o.tabIndex=-1;o.focus({preventScroll:true});return true;}
 function clickDoor(d,b){
   if(winter()){sfx('lock');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');toast('❄ Der Kalender hält Winterschlaf – bis zum nächsten Advent! · Календар спить до наступного грудня.');return;}
   if(!unlocked(d)){sfx('lock');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');toast(`${schlafen(nightsUntil(d))} Türchen ${d} öffnet sich am ${d}. Dezember. 🌙`+(ST.ua?` · Віконце ${d} відкриється ${d} грудня.`:'')+(d>3&&!ST.code?' Повний доступ – кнопка під зірками ✦':''));return;}
+  if(uaFrage(()=>clickDoor(d,b)))return;
   if(!ST.opened[d]){ST.opened[d]=1;save();b.classList.add('open');sfx('open');const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,20);setTimeout(()=>openModal(d),750);}
   else openModal(d);
 }
@@ -3244,7 +3278,7 @@ function openModal(d){
   let touched=false;const mark=()=>{touched=true;};sh.addEventListener('touchstart',mark,{once:true,passive:true});sh.addEventListener('wheel',mark,{once:true,passive:true});
   [0,60,350,900].forEach(t=>setTimeout(()=>{if(!touched&&curDay===d)sh.scrollTop=0;},t));
 }
-function goDoor(d){if(!ST.opened[d]){ST.opened[d]=1;save();refreshDoors();sfx('open');}openModal(d);}
+function goDoor(d){if(uaFrage(()=>goDoor(d)))return;if(!ST.opened[d]){ST.opened[d]=1;save();refreshDoors();sfx('open');}openModal(d);}
 
 /* ============ Wort-Effekte (Türchen 11) ============ */
 function wordFx(kind,chip){
@@ -3520,7 +3554,6 @@ if(location.hash==='#zugang'&&!winter())setTimeout(openAccess,400);
     if(r.ok){clearDoorCache();ST.code=r.code||code;save();refreshDoors();if(window.syncNow)setTimeout(syncNow,1200);sfx('star');toast('✦ Повна версія відкрита на цьому пристрої!');burst(innerWidth/2,innerHeight/3,26);}
     else toast(r.error==='invalid_code'?'Код не знайдено. Перевір лист або напиши нам.':'Не вдалося активувати код. Спробуй ще раз або введи його вручну.');
   }).catch(()=>toast('Немає з’єднання із сервером. Спробуй ще раз.'));})();
-if(!ST.uaHint&&ST.ua&&location.hash!=='#zugang'){setTimeout(()=>{toast('UA-підказки можна вимкнути кнопкою «UA» вгорі ↗');ST.uaHint=1;save();},1800);}
 try{if(window.speechSynthesis)speechSynthesis.getVoices();}catch(e){}
 </script>
 <script>
