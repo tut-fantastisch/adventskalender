@@ -25,7 +25,17 @@
 <meta name="apple-mobile-web-app-title" content="🎄 Türchen 🎄">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+Double+Pica:ital@0;1&family=IM+Fell+English+SC&family=Kalam:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Pinyon+Script&family=Young+Serif&family=Old+Standard+TT:ital@0;1&family=Noto+Serif:ital@1&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=IM+Fell+Double+Pica:ital@0;1&family=IM+Fell+English+SC&family=Kalam:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Pinyon+Script&family=Young+Serif&family=Old+Standard+TT:ital@0;1&family=Noto+Serif:ital@1&display=swap" rel="stylesheet"></noscript>
+<link id="schriften" href="https://fonts.googleapis.com/css2?family=IM+Fell+Double+Pica:ital@0;1&family=IM+Fell+English+SC&family=Kalam:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Pinyon+Script&family=Young+Serif&family=Old+Standard+TT:ital@0;1&family=Noto+Serif:ital@1&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=IM+Fell+Double+Pica:ital@0;1&family=IM+Fell+English+SC&family=Kalam:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Pinyon+Script&family=Young+Serif&family=Old+Standard+TT:ital@0;1&family=Noto+Serif:ital@1&display=swap" rel="stylesheet"></noscript>
+<script>document.documentElement.classList.add('laedt');</script>
+<style>
+/* Erster Aufbau: ein ruhiger Stern statt der halbfertigen Seite. Verschwindet spätestens nach 7 Sekunden von selbst */
+html.laedt::before,html.laedt::after{position:fixed;z-index:100000;animation:lzWeg .01s 7s forwards}
+html.laedt::before{content:"";inset:0;background:#24170e radial-gradient(circle at 50% 44%,rgba(242,178,58,.17),rgba(242,178,58,0) 42%)}
+html.laedt::after{content:"";left:50%;top:44%;width:54px;height:54px;margin:-27px;background:#f2c04c;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:lzPuls 1.3s ease-in-out infinite alternate,lzWeg .01s 7s forwards}
+html.laedt.da::before,html.laedt.da::after{animation:lzAus .4s ease-out forwards}
+@keyframes lzPuls{from{transform:scale(.7);opacity:.65}to{transform:scale(1.05);opacity:1}}@keyframes lzAus{to{opacity:0;visibility:hidden}}@keyframes lzWeg{to{visibility:hidden;opacity:0}}
+@media (prefers-reduced-motion:reduce){html.laedt::after{animation:lzWeg .01s 7s forwards}}
+</style>
 <style>
 :root{color-scheme:only dark}
 /* Wir melden dem Browser "dark", damit Samsung Internet, Chrome & WebViews die
@@ -2580,6 +2590,19 @@ function cachedDoor(d){try{const o=JSON.parse(localStorage.getItem(DOOR_CACHE+d)
 function cacheDoor(d,src){try{localStorage.setItem(DOOR_CACHE+d,JSON.stringify({code:ST.code,src}));}catch(e){}}
 function clearDoorCache(){try{Object.keys(localStorage).filter(k=>k.indexOf(DOOR_CACHE)===0).forEach(k=>localStorage.removeItem(k));}catch(e){}}
 
+/* Türchen vom Server: eine laufende Anfrage wird geteilt, damit Vorladen und Antippen nicht doppelt fragen */
+const unterwegs={};
+function holTuer(d){return unterwegs[d]||(unterwegs[d]=api('door',{code:ST.code,deviceId:deviceId(),day:d}).finally(()=>{delete unterwegs[d];}));}
+/* Vorladen: offene Türchen, die dieses Gerät noch nicht hat, leise nacheinander holen – das nächste zuerst */
+let vlLauf=false;const vlWar=new Set();
+async function vorladen(nach){if(vlLauf||!ST.code||document.hidden||winter())return;vlLauf=true;
+  try{const fehlt=d=>{try{return localStorage.getItem(DOOR_CACHE+d)===null;}catch(e){return false;}},key=d=>ST.code+d;
+    const spar=navigator.connection&&navigator.connection.saveData;let n=0;const ab=nach||Math.max(0,...Object.keys(ST.done||{}).map(Number).filter(d=>d<24));
+    const L=[...Array(21)].map((_,i)=>i+4).filter(d=>unlocked(d)&&fehlt(d)&&!vlWar.has(key(d))).sort((a,b)=>(a>ab?0:1)-(b>ab?0:1)||a-b);
+    let aus=false;const hol=async()=>{while(L.length&&!aus){if(document.hidden||!ST.code||(spar&&n>1))break;const d=L.shift(),k=key(d),code=ST.code;n++;const r=await holTuer(d).catch(()=>null);if(!r||!r.ok||!r.content){aus=true;break;}vlWar.add(k);if(ST.code===code&&fehlt(d))cacheDoor(d,r.content);await new Promise(f=>setTimeout(f,250));}};
+    await Promise.all([hol(),hol()]);/* zwei gleichzeitig */
+  }catch(e){}vlLauf=false;}
+
 function loadPaid(d,body,doneFn){
   const D=dayData(d);
   const show=src=>{
@@ -2601,8 +2624,8 @@ function loadPaid(d,body,doneFn){
     }).catch(()=>{});
     return;}
   body.innerHTML='<div class="loading"><span class="ld-star">✦</span>Krümel holt das Türchen …</div>';
-  api('door',{code:ST.code,deviceId:deviceId(),day:d}).then(res=>{
-    if(curDay!==d)return;
+  holTuer(d).then(res=>{
+    if(res.ok&&res.content)cacheDoor(d,res.content);if(curDay!==d)return;
     if(res.ok&&res.content){cacheDoor(d,res.content);show(res.content);return;}
     body.innerHTML='';
     if(res.ok)body.append(note('Це віконце ще готується. Зазирни трохи пізніше! ✦'));
@@ -2847,6 +2870,45 @@ function tillBanner(){const el=$('#till');if(!el)return;const nw=now(),m=nw.getM
 /* Word list: German forms | … | Ukrainian meaning. One word per line – edit or add lines freely. */
 const GL_SRC=`
 Kinderspiel|дитяча забава, дуже легка справа
+an deinem Himmel und ein Fenster im Dorf|на твоєму небі й віконце в селі (тут: на картинці на стартовій сторінці)
+Ich schon|а я – так!
+Jede Person zieht|кожен тягне (папірець з ім’ям)
+Sack|мішок
+feminin|жіночого роду (die)
+neutral|середнього роду (das)
+Verkleinerung|зменшувальна форма (der Platz → das Plätzchen)
+entscheidet|вирішує, визначає
+Lied|пісня
+solche|такі
+klappt|виходить, спрацьовує
+Gut zu wissen|варто знати
+wissen|знати
+ob|чи
+als ob|ніби, наче
+mutig geworden|стала сміливою / став сміливим
+schön geworden|вийшов гарним
+schau|подивися, глянь
+blühen|цвісти
+blühende|квітучі
+Rund um dieses Haus|навколо цього будинку
+Rund um den Adventskranz|усе про адвентський вінок
+Rund um den 21. Dezember|приблизно 21 грудня
+Pferd|Pferdes|кінь
+mit der Öffnung nach oben|отвором догори
+Blätter|Blättern|листочки
+selten|рідко
+Glück gehabt|пощастило
+Gesicht|обличчя
+dranbleiben|протримаються (тут: на вінку)
+Stoff|речовина
+Das Gift ist gefährlich|отрута небезпечна
+Buden|ятки, ларки (на ярмарку)
+Luftzug|протяг, подих вітру
+flackert|мерехтить, тремтить
+Lösung|розгадка, розв’язок
+dazwischen|між ними, посередині
+sich etwas wünschen|загадати бажання
+wünschen|бажати
 Abendessen|вечеря
 Abkühlen|охолодження; abkühlen – охолонути
 Achtung|увага!
@@ -3324,7 +3386,7 @@ function openModal(d){
   let touched=false;const mark=()=>{touched=true;};sh.addEventListener('touchstart',mark,{once:true,passive:true});sh.addEventListener('wheel',mark,{once:true,passive:true});
   [0,60,350,900].forEach(t=>setTimeout(()=>{if(!touched&&curDay===d)sh.scrollTop=0;},t));
 }
-function goDoor(d){if(uaFrage(()=>goDoor(d)))return;if(!ST.opened[d]){ST.opened[d]=1;save();refreshDoors();sfx('open');}openModal(d);}
+function goDoor(d){if(uaFrage(()=>goDoor(d)))return;if(!ST.opened[d]){ST.opened[d]=1;save();refreshDoors();sfx('open');}openModal(d);if(d>=3)setTimeout(()=>vorladen(d),900);}
 
 /* ============ Wort-Effekte (Türchen 11) ============ */
 function wordFx(kind,chip){
@@ -3613,6 +3675,19 @@ try{if(window.speechSynthesis)speechSynthesis.getVoices();}catch(e){}
  wrap(document.body);
  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)wrap(n);else if(n.nodeType===3&&n.parentNode)wrap(n.parentNode);}))).observe(document.body,{childList:true,subtree:true});
 })();
+
+/* Aufbau fertig: Stern ausblenden, sobald auch die Schrift da ist (höchstens 0,6 s warten). Danach Schriften und Türchen vorbereiten */
+(function(){const H=document.documentElement;let da=false;
+  const zeig=()=>{if(da)return;da=true;requestAnimationFrame(()=>{H.classList.add('da');setTimeout(()=>H.classList.remove('laedt','da'),450);});
+    setTimeout(async()=>{try{for(const f of ['400 16px Literata','600 16px Literata','italic 400 16px Literata','20px "IM Fell Double Pica"','italic 20px "IM Fell Double Pica"','20px "IM Fell English SC"','400 16px Kalam','700 16px Kalam','20px "Young Serif"','italic 16px "Noto Serif"'])await document.fonts.load(f,'Aäß Яії');}catch(e){}},900);
+    setTimeout(()=>vorladen(),700);};
+  const l=document.getElementById('schriften'),bereit=()=>setTimeout(()=>{document.fonts&&document.fonts.ready?document.fonts.ready.then(zeig):zeig();},40);
+  if(!l||l.media==='all')bereit();else{l.addEventListener('load',bereit,{once:true});l.addEventListener('error',zeig,{once:true});}
+  setTimeout(zeig,600);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>vorladen(),1500);});
+  setInterval(()=>vorladen(),25000);
+  /* Code gerade erst aktiviert (bezahlt, Geschenk, Eingabe)? Sofort anfangen, nicht erst beim nächsten Durchgang */
+  let alt=ST.code;setInterval(()=>{if(ST.code!==alt){alt=ST.code;if(alt)vorladen(3);}},400);})();
 
 /* das Bild im Fenster „Повна версія / Подарунок“ schon vorab laden, wenn der Browser gerade nichts zu tun hat */
 (window.requestIdleCallback||function(f){setTimeout(f,2500);})(()=>{try{const i=new Image();i.src='kalender-bild-2.webp';}catch(e){}});
