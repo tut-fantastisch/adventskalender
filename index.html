@@ -3777,7 +3777,8 @@ applyToggles();buildGrid();claimPending();claimGift();
 })();
 /* Vorschau der Code-Karte ohne Zahlung: #codekarte (Geschenk) oder #codekarte-ich */
 if(/^#codekarte/.test(location.hash))setTimeout(()=>showCodeCard(location.hash==='#codekarte-ich'?{code:'HDT-TEST-0000',mailLater:false}:location.hash==='#codekarte-hand'?{code:'HDT-TEST-0000',gift:true,hand:true}:{code:'HDT-TEST-0000',gift:true,to:'podruga@example.com'}),600);
-/* Als App installiert: Browser bitten, Code und Sterne nicht zu löschen, wenn der Speicher knapp wird */
+$('#howBtn').onclick=openHowTo;
+   /* Als App installiert: Browser bitten, Code und Sterne nicht zu löschen, wenn der Speicher knapp wird */
 try{if(matchMedia('(display-mode: standalone)').matches&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});}catch(e){}
 if(location.hash==='#zugang'&&!winter())setTimeout(openAccess,400);
 (function(){const qc=new URLSearchParams(location.search).get('code');const m=location.hash.match(/^#code=([A-Za-z0-9-]{8,20})$/)||(qc&&/^[A-Za-z0-9-]{8,20}$/.test(qc)?[0,qc]:null);if(!m)return;
